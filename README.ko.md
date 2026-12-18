@@ -5,7 +5,7 @@
 <br />
 <br />
 
-<img src="docs/assets/app-icon.png" alt="OpenRustBot macOS 앱 아이콘" width="84" />
+<img src="docs/assets/app-icon-preview.png" alt="OpenRustBot macOS 앱 아이콘" width="88" />
 
 # OpenRustBot
 
@@ -28,7 +28,7 @@
 
 ## 핵심 특장점 (Why Pure Rust?)
 
-대부분의 데스크톱 AI 에이전트 앱은 Electron(Chromium) + Node.js + 수백 MB의 `node_modules`를 함께 묶어 배포합니다. **OpenRustBot은 서버부터 Metal GPU 데스크톱 GUI까지 100% 순수 Rust 단일 워크스페이스(13개 크레이트, 227,638줄)로 구현해 메모리 `22.7배` 절감, 앱 크기 `21.6배` 축소, 기동 `3.8배` 단축을 달성했습니다.**
+대부분의 데스크톱 AI 에이전트 앱은 Electron(Chromium) + Node.js + 수백 MB의 `node_modules`를 함께 묶어 배포합니다. **OpenRustBot은 서버부터 Metal GPU 데스크톱 GUI까지 100% 순수 Rust 단일 워크스페이스(13개 크레이트, 227,638줄)로 구현해 메모리 `22.7배` 절감, 앱 크기 `21.9배` 축소, 기동 `3.8배` 단축을 달성했습니다.**
 
 <p align="center">
   <img src="docs/assets/multiplier-stats.png" alt="숫자로 보는 Pure Rust — 서버 메모리 22.7배 절감, macOS 앱 크기 21.6배 축소, 서버 기동 3.8배 단축" width="100%" />
@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/macos-app-size.png" alt="macOS 앱 번들 크기 비교 — OpenRustBot 36.3 MiB vs OpenMausBot 784.2 MiB vs OpenBot 651.7 MiB" width="100%" />
+  <img src="docs/assets/macos-app-size.png" alt="macOS 앱 번들 크기 비교 — OpenRustBot 35.8 MiB vs OpenMausBot 784.2 MiB vs OpenBot 651.7 MiB" width="100%" />
 </p>
 
 > OpenBot은 측정 당시 실행 중인 세션이라 서버 속도·메모리 비교에서 제외했습니다. 6회 비교(`12.5 MiB`)와 기존 5회 단독(`12.4 MiB`) 및 전체 측정 조건은 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)에 정리되어 있습니다.
@@ -52,7 +52,7 @@
 | --- | --- | --- | --- |
 | **서버 응답 준비 시간 (6회 비교)** | **`145 ms`** *(M4 Max 웜 스타트 6회 중앙값)* | `549 ms` | **`3.8배 빠름`** (`-73.5%`) |
 | **서버 유휴 메모리 RSS (6회 비교)** | **`12.5 MiB`** *(기존 5회 단독 실측 `12.4 MiB`)* | `282.9 MiB` | **`22.7배 적음`** (`-95.6%`) |
-| **macOS 앱 번들 크기 (비압축)** | **`36.3 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` | **`21.6배 작음`** *(OpenBot 대비 `18.0배`)* |
+| **macOS 앱 번들 크기 (비압축)** | **`35.8 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` | **`21.9배 작음`** *(OpenBot 대비 `18.2배`)* |
 | **독립 바이너리 크기** | **`23 MB`** 서버 + **`12 MB`** Metal GPU 앱 | Node + Chromium + `node_modules` | 단일 네이티브 바이너리 |
 | **Node.js / Chromium 자식 프로세스** | **`0개`** (`ps` 검증 완료) | 멀티 프로세스 | 브라우저 런타임 없음 |
 | **메모리 안전성** | 핵심 크레이트 `#![forbid(unsafe_code)]`, LTO 최적화 | GC 멈춤 및 런타임 브리지 | 컴파일 타임 안전성 |

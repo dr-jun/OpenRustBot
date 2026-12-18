@@ -5,7 +5,7 @@
 <br />
 <br />
 
-<img src="docs/assets/app-icon.png" alt="OpenRustBot macOS App Icon" width="84" />
+<img src="docs/assets/app-icon-preview.png" alt="OpenRustBot macOS App Icon" width="88" />
 
 # OpenRustBot
 
@@ -35,8 +35,8 @@
       A single <code>23 MB</code> static Rust binary (Axum + SQLite/FTS5 + Streamable HTTP MCP) using just <strong>12.5 MiB</strong> idle RSS (vs <code>282.9 MiB</code>) and <strong>0 Node.js subprocesses</strong>.
     </td>
     <td width="25%" valign="top">
-      <strong>⚡ 21.6× Smaller macOS App</strong><br/><br/>
-      <code>36.3 MiB</code> native <code>iced 0.14</code> + Metal <code>wgpu</code> app (vs <code>784.2 MiB</code> OpenMausBot · <code>651.7 MiB</code> OpenBot) — 13 native skins, GPU charts, SQL workbench, and zero-WebView HTML frame.
+      <strong>⚡ 21.9× Smaller macOS App</strong><br/><br/>
+      <code>35.8 MiB</code> native <code>iced 0.14</code> + Metal <code>wgpu</code> app (vs <code>784.2 MiB</code> OpenMausBot · <code>651.7 MiB</code> OpenBot) — 13 native skins, GPU charts, SQL workbench, and zero-WebView HTML frame.
     </td>
     <td width="25%" valign="top">
       <strong>🚀 3.8× Faster Server Startup</strong><br/><br/>
@@ -125,10 +125,10 @@ Most desktop AI agent platforms bundle an entire Chromium browser (Electron) plu
       <strong>3.8× faster</strong> readiness (<code>145 ms</code> vs <code>549 ms</code>) · <strong>22.7× less</strong> idle RAM (<code>12.5 MiB</code> vs <code>282.9 MiB</code>). No desktop UI or AI inference; OpenBot excluded because it was active on the test machine.
     </td>
     <td width="50%" valign="top">
-      <a href="docs/assets/macos-app-size.png"><img src="docs/assets/macos-app-size.png" alt="macOS App Bundle Size — OpenRustBot 36.3 MiB vs OpenMausBot 784.2 MiB vs OpenBot 651.7 MiB" width="100%" /></a>
+      <a href="docs/assets/macos-app-size.png"><img src="docs/assets/macos-app-size.png" alt="macOS App Bundle Size — OpenRustBot 35.8 MiB vs OpenMausBot 784.2 MiB vs OpenBot 651.7 MiB" width="100%" /></a>
       <br/>
       <strong>Uncompressed macOS <code>.app</code> Bundle Size</strong><br/>
-      <strong>21.6× smaller</strong> than OpenMausBot <code>0.1.181</code> (<code>36.3 MiB</code> vs <code>784.2 MiB</code>) and <strong>18.0× smaller</strong> than OpenBot <code>0.89.0</code> (<code>651.7 MiB</code>). Excludes user data; features vary.
+      <strong>21.9× smaller</strong> than OpenMausBot <code>0.1.181</code> (<code>35.8 MiB</code> vs <code>784.2 MiB</code>) and <strong>18.2× smaller</strong> than OpenBot <code>0.89.0</code> (<code>651.7 MiB</code>). Excludes user data; features vary.
     </td>
   </tr>
 </table>
@@ -139,7 +139,7 @@ Most desktop AI agent platforms bundle an entire Chromium browser (Electron) plu
 | --- | --- | --- | --- |
 | **Paired Server Readiness** | **`145 ms`** *(M4 Max, median of 6 warm starts)* | `549 ms` | **`3.8× faster`** (`-73.5%`) |
 | **Paired Server Idle RSS** | **`12.5 MiB`** *(6-run paired; `12.4 MiB` solo)* | `282.9 MiB` | **`22.7× less RAM`** (`-95.6%`) |
-| **Uncompressed macOS `.app` Size** | **`36.3 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` | **`21.6× smaller`** (`18.0×` vs OpenBot) |
+| **Uncompressed macOS `.app` Size** | **`35.8 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` | **`21.9× smaller`** (`18.2×` vs OpenBot) |
 | **Standalone Binaries** | **`23 MB`** server + **`12 MB`** Metal GPU UI | Node + Chromium + `node_modules` | Single native executables |
 | **Node.js / Chromium Subprocesses** | **`0`** (`ps` / `pgrep -P` verified) | Multi-process runtime | Zero browser runtime |
 | **Dynamic Server Dependencies** | `libSystem.B.dylib`, `libiconv.2.dylib` | Node.js, V8, ICU, Electron | OS system libs only |
@@ -260,7 +260,7 @@ Full verification evidence is published in [`docs/RELEASE-STATUS.md`](docs/RELEA
 | Full Workspace Server + Core Suite | **614+ passed · 0 failed** |
 | Server Paired Comparison (M4 Max, 6 warm runs) | **145 ms · 12.5 MiB RSS** vs OpenMausBot 549 ms · 282.9 MiB ([`BENCHMARKS.md`](docs/BENCHMARKS.md)) |
 | Server Standalone Run (M4 Max, 5 warm runs) | **145 ms · 12.4 MiB RSS** (server only) |
-| Uncompressed macOS `.app` Bundle Size | **36.3 MiB** vs OpenBot `651.7 MiB` vs OpenMausBot `784.2 MiB` |
+| Uncompressed macOS `.app` Bundle Size | **35.8 MiB** (`37,591,146 B`) vs OpenBot `651.7 MiB` vs OpenMausBot `784.2 MiB` |
 | Baseline HTTP Replay (518 cases, standalone zero-Node) | **510 / 518 pass · 0.0% fallback** |
 | Feature-Seeded Replay (33 suites) | **2,023 / 2,023 pass · 0.0% fallback** |
 | Differential State & SSE Probes (`main`, `hold`, `ask-user`, `bots-visibility`) | **967 / 967 calls · 2,538 / 2,538 SSE frames · 0 diffs** |

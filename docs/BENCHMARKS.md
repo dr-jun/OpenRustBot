@@ -19,11 +19,13 @@ Measurements were collected on December 18, 2026 on one Apple M4 Max running mac
 
 Regular file lengths inside each macOS `.app` bundle were summed and cross-checked with `find` and `stat` (excluding symlinks, user data, and separately downloaded runtimes). Features vary across apps.
 
-| macOS Application Bundle | Version | Uncompressed Size |
-| --- | --- | ---: |
-| **OpenRustBot.app** | `0.2.0-alpha` | **36.3 MiB** |
-| **OpenBot.app** | `0.89.0` | 651.7 MiB |
-| **OpenMausBot.app** | `0.1.181` | 784.2 MiB |
+| macOS Application Bundle | Version | Uncompressed Size | Ratio vs OpenRustBot |
+| --- | --- | ---: | ---: |
+| **OpenRustBot.app** *(borderless-icon refresh)* | `0.2.0-alpha` | **35.85 MiB** (`37,591,146 B`) | `1.0×` |
+| **OpenBot.app** | `0.89.0` | 651.7 MiB | `18.18×` (`18.2×`) |
+| **OpenMausBot.app** | `0.1.181` | 784.2 MiB | `21.87×` (`21.9×`) |
+
+> Note: The initial pre-borderless-icon `0.2.0-alpha` build measured `36.3 MiB` (`21.6×` smaller than OpenMausBot, `18.0×` smaller than OpenBot), which appears in the earlier `multiplier-stats.png` and `zero-electron-stack.png` overview graphics; the published `v0.2.0-alpha` release `.app.zip` uses the updated borderless macOS icon (`35.85 MiB`).
 
 ## 3. Separate Single-Server & Full-Desktop Observations
 
