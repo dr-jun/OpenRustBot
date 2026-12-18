@@ -31,16 +31,16 @@
 <table>
   <tr>
     <td width="25%" valign="top">
-      <strong>🦀 Bare-Metal Server (12.4 MiB RSS)</strong><br/><br/>
-      A single <code>23 MB</code> static Rust binary (Axum + SQLite/FTS5 + Streamable HTTP MCP) ready in <strong>145 ms</strong>, linking only <code>libSystem</code> and <code>libiconv</code> — <strong>0 Node.js subprocesses</strong>.
+      <strong>🦀 22.7× Less Server RAM</strong><br/><br/>
+      A single <code>23 MB</code> static Rust binary (Axum + SQLite/FTS5 + Streamable HTTP MCP) using just <strong>12.5 MiB</strong> idle RSS (vs <code>282.9 MiB</code>) and <strong>0 Node.js subprocesses</strong>.
     </td>
     <td width="25%" valign="top">
-      <strong>⚡ Native Metal GPU Desktop (12 MB)</strong><br/><br/>
-      Built on <code>iced 0.14</code> + <code>wgpu</code> + HarfBuzz shaping. GPU-rendered characters, 13 native skins, native charts, SQL workbench, and a zero-WebView HTML frame.
+      <strong>⚡ 21.6× Smaller macOS App</strong><br/><br/>
+      <code>36.3 MiB</code> native <code>iced 0.14</code> + Metal <code>wgpu</code> app (vs <code>784.2 MiB</code> OpenMausBot · <code>651.7 MiB</code> OpenBot) — 13 native skins, GPU charts, SQL workbench, and zero-WebView HTML frame.
     </td>
     <td width="25%" valign="top">
-      <strong>🛡️ Memory-Safe Autonomous Runtime</strong><br/><br/>
-      <code>227,638</code> lines of Rust 2024 with <code>#![forbid(unsafe_code)]</code> across core server, storage, auth, checkpoints, and UI. Shadow-Git checkpoints, live steering, and approval gates.
+      <strong>🚀 3.8× Faster Server Startup</strong><br/><br/>
+      Ready to respond in <strong>145 ms</strong> (vs <code>549 ms</code>) on Apple M4 Max. <code>227,638</code> lines of Rust 2024 with <code>#![forbid(unsafe_code)]</code> across core server, storage, auth, checkpoints, and UI.
     </td>
     <td width="25%" valign="top">
       <strong>✅ Proof Over Hype</strong><br/><br/>
@@ -48,6 +48,12 @@
     </td>
   </tr>
 </table>
+
+<br />
+
+<p align="center">
+  <img src="docs/assets/multiplier-stats.png" alt="Pure Rust by the numbers — 22.7× Less server RAM, 21.6× Smaller macOS app, 3.8× Faster startup on Apple M4 Max" width="100%" />
+</p>
 
 ---
 
@@ -94,11 +100,21 @@
   </tr>
 </table>
 
+<br />
+
+<p align="center">
+  <img src="docs/assets/feature-bento.png" alt="Built for Autonomous Speed — Live Steering & Checkpoints, Local SQL & Metal Charts, Local Vault & Approvals" width="100%" />
+</p>
+
 ---
 
 ## 🔥 Why Pure Rust?
 
 Most desktop AI agent platforms bundle an entire Chromium browser (Electron) plus a Node.js server plus hundreds of megabytes of `node_modules` just to stream JSON and render messages. **OpenRustBot replaces the entire stack with native, LTO-compiled Rust.**
+
+<p align="center">
+  <img src="docs/assets/zero-electron-stack.png" alt="Zero Electron. Zero Bloat. — 784.2 MiB Electron + Node.js stack vs 36.3 MiB Pure Rust OpenRustBot (21.6× smaller)" width="100%" />
+</p>
 
 <table>
   <tr>
@@ -106,29 +122,29 @@ Most desktop AI agent platforms bundle an entire Chromium browser (Electron) plu
       <a href="docs/assets/local-server-comparison.png"><img src="docs/assets/local-server-comparison.png" alt="Local Server Test — OpenRustBot 145 ms & 12.5 MiB RSS vs OpenMausBot 549 ms & 282.9 MiB RSS (Median of 6 warm starts on Apple M4 Max)" width="100%" /></a>
       <br/>
       <strong>Paired Local Server Benchmark (6 Warm Starts, M4 Max)</strong><br/>
-      <code>145 ms</code> vs <code>549 ms</code> readiness · <code>12.5 MiB</code> vs <code>282.9 MiB</code> idle RSS (no desktop UI or AI inference; OpenBot excluded because it was active on the test machine).
+      <strong>3.8× faster</strong> readiness (<code>145 ms</code> vs <code>549 ms</code>) · <strong>22.7× less</strong> idle RAM (<code>12.5 MiB</code> vs <code>282.9 MiB</code>). No desktop UI or AI inference; OpenBot excluded because it was active on the test machine.
     </td>
     <td width="50%" valign="top">
       <a href="docs/assets/macos-app-size.png"><img src="docs/assets/macos-app-size.png" alt="macOS App Bundle Size — OpenRustBot 36.3 MiB vs OpenMausBot 784.2 MiB vs OpenBot 651.7 MiB" width="100%" /></a>
       <br/>
       <strong>Uncompressed macOS <code>.app</code> Bundle Size</strong><br/>
-      <code>36.3 MiB</code> (OpenRustBot <code>0.2.0-alpha</code>) vs <code>651.7 MiB</code> (OpenBot <code>0.89.0</code>) vs <code>784.2 MiB</code> (OpenMausBot <code>0.1.181</code>). Excludes user data; features vary.
+      <strong>21.6× smaller</strong> than OpenMausBot <code>0.1.181</code> (<code>36.3 MiB</code> vs <code>784.2 MiB</code>) and <strong>18.0× smaller</strong> than OpenBot <code>0.89.0</code> (<code>651.7 MiB</code>). Excludes user data; features vary.
     </td>
   </tr>
 </table>
 
 > Full test conditions, methodology, and separate 5-start single-server (`145 ms` / `12.4 MiB`) and full-desktop (`128.2 MiB` UI + `14.8 MiB` server) readings are documented in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
-| Metric | **OpenRustBot (100% Pure Rust)** | **OpenMausBot (`0.1.181`, Node/Electron)** |
-| --- | --- | --- |
-| **Paired Server Readiness** | **`145 ms`** *(M4 Max, median of 6 warm starts)* | `549 ms` |
-| **Paired Server Idle RSS** | **`12.5 MiB`** *(6-run paired; `12.4 MiB` in 5-run solo)* | `282.9 MiB` |
-| **Uncompressed macOS `.app` Size** | **`36.3 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` |
-| **Standalone Binaries** | **`23 MB`** server + **`12 MB`** Metal GPU UI | Node + Chromium + `node_modules` |
-| **Node.js / Chromium Subprocesses** | **`0`** (`ps` / `pgrep -P` verified) | Multi-process runtime |
-| **Dynamic Server Dependencies** | `libSystem.B.dylib`, `libiconv.2.dylib` | Node.js, V8, ICU, Electron |
-| **Memory Safety** | Rust 2024 · `#![forbid(unsafe_code)]` in core | GC pauses + untyped runtime bridges |
-| **Process Tree Cleanup** | Native Unix process-group (`rustix`) teardown | Best-effort JS child kill |
+| Metric | **OpenRustBot (100% Pure Rust)** | **OpenMausBot (`0.1.181`)** | **Advantage** |
+| --- | --- | --- | --- |
+| **Paired Server Readiness** | **`145 ms`** *(M4 Max, median of 6 warm starts)* | `549 ms` | **`3.8× faster`** (`-73.5%`) |
+| **Paired Server Idle RSS** | **`12.5 MiB`** *(6-run paired; `12.4 MiB` solo)* | `282.9 MiB` | **`22.7× less RAM`** (`-95.6%`) |
+| **Uncompressed macOS `.app` Size** | **`36.3 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` | **`21.6× smaller`** (`18.0×` vs OpenBot) |
+| **Standalone Binaries** | **`23 MB`** server + **`12 MB`** Metal GPU UI | Node + Chromium + `node_modules` | Single native executables |
+| **Node.js / Chromium Subprocesses** | **`0`** (`ps` / `pgrep -P` verified) | Multi-process runtime | Zero browser runtime |
+| **Dynamic Server Dependencies** | `libSystem.B.dylib`, `libiconv.2.dylib` | Node.js, V8, ICU, Electron | OS system libs only |
+| **Memory Safety** | Rust 2024 · `#![forbid(unsafe_code)]` in core | GC pauses + untyped bridges | Compile-time safety |
+| **Process Tree Cleanup** | Native Unix process-group (`rustix`) teardown | Best-effort JS child kill | Zero orphan processes |
 
 ### Undeniable Proof: `otool -L target/release/openrustbot`
 
