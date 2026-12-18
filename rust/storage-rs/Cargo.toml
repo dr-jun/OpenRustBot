@@ -1,0 +1,16 @@
+[package]
+name = "openmausbot-storage"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "OpenRustBot storage in the on-disk formats of OpenMausBot v0.1.177 (f02fb41): messages.db (SQLite WAL, FTS5), the bots.json/groups.json registries, conversation pages and message search"
+
+[dependencies]
+rusqlite = { version = "0.35", features = ["bundled", "functions"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "raw_value"] }
+regex = "1"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

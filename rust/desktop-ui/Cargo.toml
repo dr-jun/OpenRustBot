@@ -1,0 +1,25 @@
+[package]
+name = "openmausbot-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "100% pure Rust native desktop GUI for OpenMausBot v0.1.177 (zero Electron, zero WebView, zero JS)"
+
+[dependencies]
+base64 = "0.22"
+iced = { version = "0.14", features = ["tokio", "advanced"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+futures-util = "0.3"
+pairing-code-rs = { path = "../pairing-code-rs" }
+approval-mode-rs = { path = "../approval-mode-rs" }
+mention-boundary-rs = { path = "../mention-boundary-rs" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

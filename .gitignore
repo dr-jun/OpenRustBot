@@ -1,0 +1,8 @@
+/target
+/dist
+/.openrustbot-data
+**/*.rs.bk
+*.pdb
+.DS_Store
+.env
+.env.*

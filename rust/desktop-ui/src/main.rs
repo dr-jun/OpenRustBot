@@ -1,0 +1,2633 @@
+//! OpenRustBot 100% Pure Rust Native Desktop GUI (`ADR-001`, `iced 0.14`).
+//!
+//! Zero Electron, zero Node.js, zero WebView, zero JavaScript.
+//! Renders natively on macOS Metal (`wgpu` with `tiny-skia` fallback) and `cosmic-text`
+//! HarfBuzz CJK/Korean shaping, connecting directly to the Rust Axum server over loopback
+//! HTTP + continuous SSE (`GET /api/events`) while calling Wave-0 domain crates in-process.
+//!
+//! Covers OpenMausBot v0.1.177 (`05_ui/screens.json` S01–S34 & `11_ui/skin-tokens.json`):
+//! - Chat & Multi-Thread Streaming (Markdown, tool chips, thinking, approval/question cards)
+//! - Inbox & Notifications (`S09`, `S34`)
+//! - Team Map & Bot Profile / SOUL.md / Approval Mode Editor (`S08`, `S11`, `S30`)
+//! - Automations: Routines & Webhooks (`S10`)
+//! - Data Sheet & SQL Editor + Native GPU Charts (`F29`)
+//! - Live HTML / Interactive App Frame Renderer (`F17`, `F31`, `S12` — zero WebView)
+//! - Remote / Local Computer & Browser Live Screen Viewer (`F18`, `F20`, `F21` — zero noVNC)
+//! - Settings Suite: 13 Skins, Usage & Spend Charts, MCP Servers (`S04`–`S23`)
+//! - Pairing Gate & Device Sessions (`S01`, `OM-01`) + Command Palette (`S29`)
+
+mod charts;
+mod client;
+mod html_frame;
+mod markdown_view;
+mod screen_viewer;
+mod search;
+mod sql_sheet;
+mod theme;
+
+use std::collections::BTreeMap;
+use std::time::Duration;
+
+use futures_util::StreamExt;
+use iced::futures::SinkExt;
+use iced::widget::{
+    Column, Row, button, column, container, pick_list, row, rule, scrollable, text, text_editor,
+    text_input,
+};
+use iced::{
+    Alignment, Background, Border, Color, Element, Fill, Font, Length, Size, Subscription, Task,
+    Theme,
+};
+use serde_json::Value;
+
+use charts::{ChartKind, ChartSpec, chart_widget};
+use client::{
+    BackendClient, BotSummary, ChatMessage, EditionInfo, HealthInfo, McpServerSummary,
+    NotificationItem, PublishedAppSummary, RoutineSummary, SessionSummary, UsageSummary,
+    WebhookSummary, classify_pairing_input_local, effective_approval_mode_local,
+};
+use html_frame::{
+    DomNode, HtmlEvent, HtmlFrameState, embedded_chart_preview, parse_html, sample_app_html,
+    view_html_frame,
+};
+use markdown_view::{MdBlock, parse_markdown, view_markdown};
+use screen_viewer::{ScreenEvent, ScreenViewerState};
+use sql_sheet::{DataTable, SqlEvent, SqlSheetState};
+use theme::{SkinId, SkinPalette};
+
+impl std::fmt::Display for SkinId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.label())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum NavTab {
+    Chat,
+    Inbox,
+    TeamMap,
+    Automations,
+    DataSql,
+    AppsHtml,
+    RemoteScreen,
+    Settings,
+    Pairing,
+}
+
+impl NavTab {
+    const ALL: [NavTab; 9] = [
+        NavTab::Chat,
+        NavTab::Inbox,
+        NavTab::TeamMap,
+        NavTab::Automations,
+        NavTab::DataSql,
+        NavTab::AppsHtml,
+        NavTab::RemoteScreen,
+        NavTab::Settings,
+        NavTab::Pairing,
+    ];
+
+    fn label(self) -> &'static str {
+        match self {
+            NavTab::Chat => "Chat",
+            NavTab::Inbox => "Inbox",
+            NavTab::TeamMap => "Team Map",
+            NavTab::Automations => "Automations",
+            NavTab::DataSql => "Data & SQL",
+            NavTab::AppsHtml => "Apps & HTML",
+            NavTab::RemoteScreen => "Remote Screen",
+            NavTab::Settings => "Settings",
+            NavTab::Pairing => "Pairing",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SettingsSection {
+    Appearance,
+    Spending,
+    McpServers,
+    BotProfile,
+}
+
+impl SettingsSection {
+    const ALL: [SettingsSection; 4] = [
+        SettingsSection::Appearance,
+        SettingsSection::Spending,
+        SettingsSection::McpServers,
+        SettingsSection::BotProfile,
+    ];
+
+    fn label(self) -> &'static str {
+        match self {
+            SettingsSection::Appearance => "Appearance (13 Skins)",
+            SettingsSection::Spending => "Usage & Spending",
+            SettingsSection::McpServers => "MCP Servers",
+            SettingsSection::BotProfile => "Bot Profile & SOUL",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+enum SseSignal {
+    Connected,
+    Frame(Value),
+    Disconnected(String),
+}
+
+struct RenderedMessage {
+    raw: ChatMessage,
+    blocks: Vec<MdBlock>,
+}
+
+pub fn main() -> iced::Result {
+    iced::application(DesktopApp::boot, DesktopApp::update, DesktopApp::view)
+        .title(DesktopApp::title)
+        .theme(DesktopApp::theme)
+        .subscription(DesktopApp::subscription)
+        .window_size(Size::new(1380.0, 880.0))
+        .run()
+}
+
+struct DesktopApp {
+    client: BackendClient,
+    active_tab: NavTab,
+    settings_section: SettingsSection,
+    command_palette_open: bool,
+    command_query: String,
+    search: search::Search,
+    skin: SkinId,
+    health: Option<HealthInfo>,
+    edition: Option<EditionInfo>,
+    bots: Vec<BotSummary>,
+    selected_bot_id: Option<String>,
+    selected_thread_id: Option<String>,
+    messages: Vec<RenderedMessage>,
+    streaming_buffer: String,
+    streaming_reasoning: String,
+    card_answer_input: String,
+    composer: String,
+    new_bot_name: String,
+    new_bot_title: String,
+    new_bot_mode: String,
+    profile_title_input: String,
+    profile_mode_input: String,
+    profile_soul_editor: text_editor::Content,
+    pairing_input: String,
+    pairing_feedback: String,
+    created_pairing_code: Option<String>,
+    stop_line_flag: Option<bool>,
+    all_paused: bool,
+    sse_status: String,
+    status_note: String,
+    send_counter: u64,
+    // Secondary views data
+    notifications: Vec<NotificationItem>,
+    routines: Vec<RoutineSummary>,
+    webhooks: Vec<WebhookSummary>,
+    mcp_servers: Vec<McpServerSummary>,
+    sessions: Vec<SessionSummary>,
+    published_apps: Vec<PublishedAppSummary>,
+    usage: Option<UsageSummary>,
+    spend_chart: ChartSpec,
+    // Rich Native Widgets
+    sql_sheet: SqlSheetState,
+    html_source: String,
+    html_dom: Vec<DomNode>,
+    html_state: HtmlFrameState,
+    html_editor_open: bool,
+    html_editor: text_editor::Content,
+    screen_viewer: ScreenViewerState,
+}
+
+#[derive(Debug, Clone)]
+enum Message {
+    Search(search::Event),
+    SelectTab(NavTab),
+    SelectSettingsSection(SettingsSection),
+    ToggleCommandPalette,
+    CommandQueryChanged(String),
+    BootstrapLoaded(Result<BootstrapPayload, String>),
+    Sse(SseSignal),
+    SkinSelected(SkinId),
+    SelectBot(String),
+    SelectThread(String),
+    CreateThreadPressed,
+    ThreadCreated(Result<String, String>),
+    NewBotNameChanged(String),
+    NewBotTitleChanged(String),
+    NewBotModeChanged(String),
+    CreateBotPressed,
+    BotCreated(Result<BotSummary, String>),
+    ProfileTitleChanged(String),
+    ProfileModeChanged(String),
+    ProfileSoulAction(text_editor::Action),
+    SaveBotProfilePressed,
+    ProfileSaved(Result<(), String>),
+    MessagesLoaded(Result<Vec<ChatMessage>, String>),
+    ComposerChanged(String),
+    SendPressed,
+    SendCompleted(Result<(u16, String), String>),
+    StopTurnPressed,
+    StopTurnCompleted(Result<u16, String>),
+    EmergencyStopAllPressed,
+    EmergencyStopCompleted(Result<u64, String>),
+    TogglePauseAllPressed,
+    PauseAllCompleted(Result<bool, String>),
+    #[allow(dead_code)]
+    CardAnswerChanged(String),
+    RespondCard {
+        request_id: String,
+        behavior: &'static str,
+        always: bool,
+    },
+    RespondCardOption {
+        request_id: String,
+        choice: String,
+    },
+    RespondCompleted(Result<String, String>),
+    StopLineChecked(Result<bool, String>),
+    MarkAllNotificationsRead,
+    NotificationsLoaded(Result<Vec<NotificationItem>, String>),
+    PairingInputChanged(String),
+    GeneratePairingPressed,
+    PairingCodeGenerated(Result<String, String>),
+    RefreshPressed,
+    SpendChartKindSelected(ChartKind),
+    // Rich widget events
+    Sql(SqlEvent),
+    BotSheetLoaded(Result<Vec<DataTable>, String>),
+    Html(HtmlEvent),
+    ToggleHtmlEditor,
+    HtmlEditorAction(text_editor::Action),
+    ApplyHtmlEditor,
+    SelectPublishedApp(usize),
+    Screen(ScreenEvent),
+    ScreenPngLoaded(Result<Vec<u8>, String>),
+}
+
+#[derive(Debug, Clone)]
+struct BootstrapPayload {
+    health: HealthInfo,
+    edition: EditionInfo,
+    bots: Vec<BotSummary>,
+    notifications: Vec<NotificationItem>,
+    routines: Vec<RoutineSummary>,
+    webhooks: Vec<WebhookSummary>,
+    mcp_servers: Vec<McpServerSummary>,
+    sessions: Vec<SessionSummary>,
+    published_apps: Vec<PublishedAppSummary>,
+    usage: UsageSummary,
+}
+
+impl DesktopApp {
+    fn new_with_url(base_url: String) -> Self {
+        let html_source = sample_app_html().to_owned();
+        let html_dom = parse_html(&html_source);
+        let html_editor = text_editor::Content::with_text(&html_source);
+        Self {
+            client: BackendClient::new(base_url),
+            active_tab: NavTab::Chat,
+            settings_section: SettingsSection::Appearance,
+            command_palette_open: false,
+            command_query: String::new(),
+            search: search::Search::default(),
+            skin: SkinId::Midnight,
+            health: None,
+            edition: None,
+            bots: Vec::new(),
+            selected_bot_id: None,
+            selected_thread_id: None,
+            messages: Vec::new(),
+            streaming_buffer: String::new(),
+            streaming_reasoning: String::new(),
+            card_answer_input: String::new(),
+            composer: String::new(),
+            new_bot_name: String::new(),
+            new_bot_title: "Assistant".into(),
+            new_bot_mode: "ask".into(),
+            profile_title_input: String::new(),
+            profile_mode_input: "ask".into(),
+            profile_soul_editor: text_editor::Content::new(),
+            pairing_input: String::new(),
+            pairing_feedback: "12-char code (e.g. 7KQ2-M9XD-H4TP)".to_string(),
+            created_pairing_code: None,
+            stop_line_flag: None,
+            all_paused: false,
+            sse_status: "connecting SSE...".to_string(),
+            status_note: "Booting 100% Pure Rust desktop client...".to_string(),
+            send_counter: 0,
+            notifications: Vec::new(),
+            routines: Vec::new(),
+            webhooks: Vec::new(),
+            mcp_servers: Vec::new(),
+            sessions: Vec::new(),
+            published_apps: Vec::new(),
+            usage: None,
+            spend_chart: ChartSpec::sample_spend_chart(),
+            sql_sheet: SqlSheetState::default(),
+            html_source,
+            html_dom,
+            html_state: HtmlFrameState::default(),
+            html_editor_open: false,
+            html_editor,
+            screen_viewer: ScreenViewerState::default(),
+        }
+    }
+
+    fn boot() -> (Self, Task<Message>) {
+        let base_url = std::env::var("OPENMAUSBOT_URL")
+            .unwrap_or_else(|_| "http://127.0.0.1:8080".to_string());
+        let app = Self::new_with_url(base_url);
+        let bootstrap = Self::load_bootstrap_task(app.client.clone());
+        (app, bootstrap)
+    }
+
+    fn subscription(&self) -> Subscription<Message> {
+        let base_url = self.client.base_url().to_owned();
+        Subscription::run_with(base_url, sse_stream).map(Message::Sse)
+    }
+
+    fn load_bootstrap_task(client: BackendClient) -> Task<Message> {
+        Task::perform(
+            async move {
+                let health = client.health().await?;
+                let edition = client.edition().await.unwrap_or(EditionInfo {
+                    edition: "personal".into(),
+                    features: Vec::new(),
+                });
+                let bots = client.list_bots().await?;
+                let notifications = client.list_notifications().await.unwrap_or_default();
+                let routines = client.list_routines().await.unwrap_or_default();
+                let webhooks = client.list_webhooks().await.unwrap_or_default();
+                let mcp_servers = client.list_mcp_servers().await.unwrap_or_default();
+                let sessions = client.list_sessions().await.unwrap_or_default();
+                let published_apps = client.list_published_apps().await.unwrap_or_default();
+                let usage = client.usage_summary().await.unwrap_or(UsageSummary {
+                    total_cost_usd: 0.0,
+                    input_tokens: 0,
+                    output_tokens: 0,
+                    turns: 0,
+                });
+                Ok(BootstrapPayload {
+                    health,
+                    edition,
+                    bots,
+                    notifications,
+                    routines,
+                    webhooks,
+                    mcp_servers,
+                    sessions,
+                    published_apps,
+                    usage,
+                })
+            },
+            Message::BootstrapLoaded,
+        )
+    }
+
+    fn title(&self) -> String {
+        match self.selected_bot() {
+            Some(bot) if self.active_tab == NavTab::Chat => {
+                format!("OpenRustBot — {}", bot.name)
+            }
+            _ => "OpenRustBot".to_string(),
+        }
+    }
+
+    fn theme(&self) -> Theme {
+        self.skin.iced_theme()
+    }
+
+    fn selected_bot(&self) -> Option<&BotSummary> {
+        let id = self.selected_bot_id.as_deref()?;
+        self.bots.iter().find(|b| b.id == id)
+    }
+
+    fn sync_profile_editor(&mut self) {
+        if let Some(bot) = self.selected_bot().cloned() {
+            self.profile_title_input = bot.title.unwrap_or_default();
+            self.profile_mode_input = effective_approval_mode_local(bot.approval_mode.as_deref())
+                .unwrap_or_else(|_| "ask".into());
+            self.profile_soul_editor =
+                text_editor::Content::with_text(bot.soul.as_deref().unwrap_or(""));
+        }
+    }
+
+    fn active_thread_id(&self) -> Option<String> {
+        self.selected_thread_id
+            .clone()
+            .or_else(|| self.selected_bot().and_then(|b| b.thread_id.clone()))
+    }
+
+    fn reload_messages_task(&self) -> Task<Message> {
+        if let Some(tid) = self.active_thread_id() {
+            let client = self.client.clone();
+            Task::perform(
+                async move { client.thread_messages(&tid).await },
+                Message::MessagesLoaded,
+            )
+        } else {
+            Task::none()
+        }
+    }
+
+    fn update(&mut self, message: Message) -> Task<Message> {
+        match message {
+            Message::Search(event) => self
+                .search
+                .update(event, self.client.clone())
+                .map(Message::Search),
+            Message::SelectTab(tab) => {
+                self.active_tab = tab;
+                self.command_palette_open = false;
+                if tab == NavTab::DataSql
+                    && let Some(bot_id) = self.selected_bot_id.clone()
+                {
+                    let client = self.client.clone();
+                    return Task::perform(
+                        async move { client.load_bot_data_sheet(&bot_id).await },
+                        Message::BotSheetLoaded,
+                    );
+                }
+                Task::none()
+            }
+            Message::SelectSettingsSection(sec) => {
+                self.settings_section = sec;
+                if sec == SettingsSection::BotProfile {
+                    self.sync_profile_editor();
+                }
+                Task::none()
+            }
+            Message::ToggleCommandPalette => {
+                self.command_palette_open = !self.command_palette_open;
+                if self.command_palette_open {
+                    self.command_query.clear();
+                }
+                Task::none()
+            }
+            Message::CommandQueryChanged(q) => {
+                self.command_query = q;
+                Task::none()
+            }
+            Message::BootstrapLoaded(Ok(payload)) => {
+                self.health = Some(payload.health);
+                self.edition = Some(payload.edition);
+                self.notifications = payload.notifications;
+                self.routines = payload.routines;
+                self.webhooks = payload.webhooks;
+                self.mcp_servers = payload.mcp_servers;
+                self.sessions = payload.sessions;
+                self.published_apps = payload.published_apps;
+                self.usage = Some(payload.usage);
+                self.status_note = format!(
+                    "Connected to {} ({} bots · {} routines · {} MCP)",
+                    self.client.base_url(),
+                    payload.bots.len(),
+                    self.routines.len(),
+                    self.mcp_servers.len(),
+                );
+                let first = payload
+                    .bots
+                    .first()
+                    .map(|b| (b.id.clone(), b.thread_id.clone()));
+                self.bots = payload.bots;
+                if self.selected_bot_id.is_none()
+                    && let Some((bot_id, thread_id)) = first
+                {
+                    self.selected_bot_id = Some(bot_id);
+                    self.selected_thread_id = thread_id;
+                    self.sync_profile_editor();
+                    return self.reload_messages_task();
+                }
+                Task::none()
+            }
+            Message::BootstrapLoaded(Err(err)) => {
+                self.status_note =
+                    format!("Backend unreachable ({}): {err}", self.client.base_url());
+                Task::none()
+            }
+            Message::Sse(signal) => match signal {
+                SseSignal::Connected => {
+                    self.sse_status = "SSE live".into();
+                    Task::none()
+                }
+                SseSignal::Disconnected(err) => {
+                    self.sse_status = format!("SSE reconnecting ({err})");
+                    Task::none()
+                }
+                SseSignal::Frame(frame) => self.handle_sse_frame(frame),
+            },
+            Message::SkinSelected(skin) => {
+                self.skin = skin;
+                let client = self.client.clone();
+                let slug = skin.slug().to_owned();
+                Task::perform(
+                    async move {
+                        let _ = client.save_skin_preference(&slug).await;
+                    },
+                    |()| Message::StopLineChecked(Ok(false)),
+                )
+            }
+            Message::SelectBot(bot_id) => {
+                self.selected_bot_id = Some(bot_id.clone());
+                self.selected_thread_id = self
+                    .bots
+                    .iter()
+                    .find(|b| b.id == bot_id)
+                    .and_then(|b| b.thread_id.clone());
+                self.streaming_buffer.clear();
+                self.streaming_reasoning.clear();
+                self.sync_profile_editor();
+                self.active_tab = NavTab::Chat;
+                self.command_palette_open = false;
+                self.reload_messages_task()
+            }
+            Message::SelectThread(tid) => {
+                self.selected_thread_id = Some(tid);
+                self.streaming_buffer.clear();
+                self.streaming_reasoning.clear();
+                self.reload_messages_task()
+            }
+            Message::CreateThreadPressed => {
+                let Some(bot_id) = self.selected_bot_id.clone() else {
+                    return Task::none();
+                };
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.create_task(&bot_id, "New Thread").await },
+                    Message::ThreadCreated,
+                )
+            }
+            Message::ThreadCreated(Ok(tid)) => {
+                self.selected_thread_id = Some(tid);
+                self.messages.clear();
+                self.status_note = "Created new thread".into();
+                Self::load_bootstrap_task(self.client.clone())
+            }
+            Message::ThreadCreated(Err(err)) => {
+                self.status_note = format!("New thread failed: {err}");
+                Task::none()
+            }
+            Message::NewBotNameChanged(v) => {
+                self.new_bot_name = v;
+                Task::none()
+            }
+            Message::NewBotTitleChanged(v) => {
+                self.new_bot_title = v;
+                Task::none()
+            }
+            Message::NewBotModeChanged(v) => {
+                self.new_bot_mode = v;
+                Task::none()
+            }
+            Message::CreateBotPressed => {
+                let name = if self.new_bot_name.trim().is_empty() {
+                    format!("bot_{}", self.bots.len() + 1)
+                } else {
+                    self.new_bot_name.trim().to_owned()
+                };
+                let title = if self.new_bot_title.trim().is_empty() {
+                    "Rust Desktop Bot".to_owned()
+                } else {
+                    self.new_bot_title.trim().to_owned()
+                };
+                let mode = self.new_bot_mode.clone();
+                self.new_bot_name.clear();
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.create_bot(&name, &title, &mode).await },
+                    Message::BotCreated,
+                )
+            }
+            Message::BotCreated(Ok(bot)) => {
+                self.status_note = format!("Created bot {}", bot.name);
+                self.selected_bot_id = Some(bot.id.clone());
+                self.selected_thread_id = bot.thread_id.clone();
+                self.bots.push(bot);
+                self.messages.clear();
+                self.sync_profile_editor();
+                self.active_tab = NavTab::Chat;
+                Task::none()
+            }
+            Message::BotCreated(Err(err)) => {
+                self.status_note = format!("Create bot failed: {err}");
+                Task::none()
+            }
+            Message::ProfileTitleChanged(v) => {
+                self.profile_title_input = v;
+                Task::none()
+            }
+            Message::ProfileModeChanged(v) => {
+                self.profile_mode_input = v;
+                Task::none()
+            }
+            Message::ProfileSoulAction(act) => {
+                self.profile_soul_editor.perform(act);
+                Task::none()
+            }
+            Message::SaveBotProfilePressed => {
+                let Some(bot_id) = self.selected_bot_id.clone() else {
+                    return Task::none();
+                };
+                let title = self.profile_title_input.clone();
+                let soul = self.profile_soul_editor.text();
+                let mode = self.profile_mode_input.clone();
+                let client = self.client.clone();
+                Task::perform(
+                    async move {
+                        client
+                            .update_bot_profile(&bot_id, &title, &soul, &mode)
+                            .await
+                    },
+                    Message::ProfileSaved,
+                )
+            }
+            Message::ProfileSaved(Ok(())) => {
+                self.status_note = "Saved bot profile & SOUL.md".into();
+                Self::load_bootstrap_task(self.client.clone())
+            }
+            Message::ProfileSaved(Err(err)) => {
+                self.status_note = format!("Save profile failed: {err}");
+                Task::none()
+            }
+            Message::MessagesLoaded(Ok(msgs)) => {
+                self.messages = msgs
+                    .into_iter()
+                    .map(|raw| {
+                        let blocks = parse_markdown(&raw.text);
+                        RenderedMessage { raw, blocks }
+                    })
+                    .collect();
+                Task::none()
+            }
+            Message::MessagesLoaded(Err(err)) => {
+                self.status_note = format!("Failed to load messages: {err}");
+                Task::none()
+            }
+            Message::ComposerChanged(value) => {
+                self.composer = value.clone();
+                if value.trim().is_empty() {
+                    self.stop_line_flag = None;
+                    return Task::none();
+                }
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.check_stop_line(&value).await },
+                    Message::StopLineChecked,
+                )
+            }
+            Message::StopLineChecked(Ok(is_stop)) => {
+                if !self.composer.trim().is_empty() {
+                    self.stop_line_flag = Some(is_stop);
+                }
+                Task::none()
+            }
+            Message::StopLineChecked(Err(_)) => {
+                self.stop_line_flag = None;
+                Task::none()
+            }
+            Message::SendPressed => {
+                let text_to_send = self.composer.trim().to_string();
+                if text_to_send.is_empty() {
+                    return Task::none();
+                }
+                let Some(bot_id) = self.selected_bot_id.clone() else {
+                    self.status_note = "Select a bot first".to_string();
+                    return Task::none();
+                };
+                let thread_id = self.active_thread_id();
+                self.send_counter += 1;
+                let send_id = format!("00000000-0000-4000-8000-{:012x}", self.send_counter);
+                self.composer.clear();
+                self.stop_line_flag = None;
+                let client = self.client.clone();
+                Task::perform(
+                    async move {
+                        client
+                            .send_message(&bot_id, thread_id.as_deref(), &text_to_send, &send_id)
+                            .await
+                    },
+                    Message::SendCompleted,
+                )
+            }
+            Message::SendCompleted(Ok((status, body))) => {
+                self.status_note = if status < 300 {
+                    format!("Message accepted (HTTP {status})")
+                } else {
+                    format!(
+                        "Server replied HTTP {status}: {}",
+                        body.chars().take(120).collect::<String>()
+                    )
+                };
+                self.reload_messages_task()
+            }
+            Message::SendCompleted(Err(err)) => {
+                self.status_note = format!("Send failed: {err}");
+                Task::none()
+            }
+            Message::StopTurnPressed => {
+                let Some(bot_id) = self.selected_bot_id.clone() else {
+                    return Task::none();
+                };
+                let tid = self.active_thread_id();
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.interrupt_bot(&bot_id, tid.as_deref()).await },
+                    Message::StopTurnCompleted,
+                )
+            }
+            Message::StopTurnCompleted(Ok(status)) => {
+                self.status_note = format!("Stop signal sent (HTTP {status})");
+                self.streaming_buffer.clear();
+                self.streaming_reasoning.clear();
+                self.reload_messages_task()
+            }
+            Message::StopTurnCompleted(Err(err)) => {
+                self.status_note = format!("Stop failed: {err}");
+                Task::none()
+            }
+            Message::EmergencyStopAllPressed => {
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.stop_all_turns().await },
+                    Message::EmergencyStopCompleted,
+                )
+            }
+            Message::EmergencyStopCompleted(Ok(n)) => {
+                self.status_note = format!("Emergency stop completed ({n} turn(s) stopped)");
+                self.reload_messages_task()
+            }
+            Message::EmergencyStopCompleted(Err(err)) => {
+                self.status_note = format!("Emergency stop failed: {err}");
+                Task::none()
+            }
+            Message::TogglePauseAllPressed => {
+                let target = !self.all_paused;
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.set_paused_all(target).await },
+                    Message::PauseAllCompleted,
+                )
+            }
+            Message::PauseAllCompleted(Ok(paused)) => {
+                self.all_paused = paused;
+                self.status_note = if paused {
+                    "All bots paused".into()
+                } else {
+                    "Resumed all bots".into()
+                };
+                Task::none()
+            }
+            Message::PauseAllCompleted(Err(err)) => {
+                self.status_note = format!("Pause toggle failed: {err}");
+                Task::none()
+            }
+            Message::CardAnswerChanged(v) => {
+                self.card_answer_input = v;
+                Task::none()
+            }
+            Message::RespondCard {
+                request_id,
+                behavior,
+                always,
+            } => {
+                let (Some(bot_id), Some(thread_id)) =
+                    (self.selected_bot_id.clone(), self.active_thread_id())
+                else {
+                    return Task::none();
+                };
+                let msg = if behavior == "answer" && !self.card_answer_input.trim().is_empty() {
+                    Some(self.card_answer_input.trim().to_owned())
+                } else {
+                    None
+                };
+                self.card_answer_input.clear();
+                let client = self.client.clone();
+                Task::perform(
+                    async move {
+                        client
+                            .respond_to_card(
+                                &bot_id,
+                                &thread_id,
+                                &request_id,
+                                behavior,
+                                msg.as_deref(),
+                                always,
+                            )
+                            .await
+                    },
+                    Message::RespondCompleted,
+                )
+            }
+            Message::RespondCardOption { request_id, choice } => {
+                let (Some(bot_id), Some(thread_id)) =
+                    (self.selected_bot_id.clone(), self.active_thread_id())
+                else {
+                    return Task::none();
+                };
+                let client = self.client.clone();
+                Task::perform(
+                    async move {
+                        client
+                            .respond_to_card(
+                                &bot_id,
+                                &thread_id,
+                                &request_id,
+                                "answer",
+                                Some(&choice),
+                                false,
+                            )
+                            .await
+                    },
+                    Message::RespondCompleted,
+                )
+            }
+            Message::RespondCompleted(Ok(_)) => {
+                self.status_note = "Card response delivered".into();
+                self.reload_messages_task()
+            }
+            Message::RespondCompleted(Err(err)) => {
+                self.status_note = format!("Card response failed: {err}");
+                Task::none()
+            }
+            Message::MarkAllNotificationsRead => {
+                let client = self.client.clone();
+                Task::perform(
+                    async move {
+                        let _ = client.mark_all_notifications_read().await;
+                        client.list_notifications().await
+                    },
+                    Message::NotificationsLoaded,
+                )
+            }
+            Message::NotificationsLoaded(Ok(items)) => {
+                self.notifications = items;
+                self.status_note = "Notifications updated".into();
+                Task::none()
+            }
+            Message::NotificationsLoaded(Err(err)) => {
+                self.status_note = format!("Notifications failed: {err}");
+                Task::none()
+            }
+            Message::PairingInputChanged(raw) => {
+                self.pairing_input = raw.clone();
+                self.pairing_feedback = match classify_pairing_input_local(&raw) {
+                    Ok(v) => {
+                        let kind = v.get("kind").and_then(|k| k.as_str()).unwrap_or("unknown");
+                        match kind {
+                            "empty" => "Enter 12-char pairing code".to_string(),
+                            "code" => format!(
+                                "Valid code: {}",
+                                v.get("code").and_then(|c| c.as_str()).unwrap_or("")
+                            ),
+                            "credential" => "Valid QR pairing credential".to_string(),
+                            "wrong" => format!(
+                                "Rejected ({})",
+                                v.get("problem")
+                                    .and_then(|p| p.as_str())
+                                    .unwrap_or("notACode")
+                            ),
+                            _ => kind.to_string(),
+                        }
+                    }
+                    Err(e) => format!("Error: {e}"),
+                };
+                Task::none()
+            }
+            Message::GeneratePairingPressed => {
+                let client = self.client.clone();
+                Task::perform(
+                    async move { client.create_pairing("Native Rust Desktop").await },
+                    Message::PairingCodeGenerated,
+                )
+            }
+            Message::PairingCodeGenerated(Ok(code)) => {
+                self.created_pairing_code = Some(code.clone());
+                self.status_note = format!("Generated pairing code: {code}");
+                Task::none()
+            }
+            Message::PairingCodeGenerated(Err(err)) => {
+                self.status_note = format!("Generate pairing failed: {err}");
+                Task::none()
+            }
+            Message::RefreshPressed => Self::load_bootstrap_task(self.client.clone()),
+            Message::SpendChartKindSelected(kind) => {
+                self.spend_chart.kind = kind;
+                Task::none()
+            }
+            Message::Sql(ev) => {
+                let reload = matches!(ev, SqlEvent::ReloadFromServer);
+                self.sql_sheet.update(ev);
+                if reload && let Some(bot_id) = self.selected_bot_id.clone() {
+                    let client = self.client.clone();
+                    return Task::perform(
+                        async move { client.load_bot_data_sheet(&bot_id).await },
+                        Message::BotSheetLoaded,
+                    );
+                }
+                Task::none()
+            }
+            Message::BotSheetLoaded(Ok(tables)) => {
+                let count = tables.len();
+                if count > 0 {
+                    self.sql_sheet
+                        .load_tables(tables, format!("Loaded {count} live table(s) from server"));
+                } else {
+                    self.sql_sheet.status =
+                        "Bot has no saved tables yet — showing workspace sample tables".into();
+                }
+                Task::none()
+            }
+            Message::BotSheetLoaded(Err(err)) => {
+                self.sql_sheet.status = format!("Sheet reload note: {err}");
+                Task::none()
+            }
+            Message::Html(ev) => {
+                self.html_state.apply(&ev);
+                if let HtmlEvent::Action { action, label } = ev {
+                    self.status_note = format!("App Frame action triggered: {action} ({label})");
+                }
+                Task::none()
+            }
+            Message::ToggleHtmlEditor => {
+                self.html_editor_open = !self.html_editor_open;
+                Task::none()
+            }
+            Message::HtmlEditorAction(act) => {
+                self.html_editor.perform(act);
+                Task::none()
+            }
+            Message::ApplyHtmlEditor => {
+                self.html_source = self.html_editor.text();
+                self.html_dom = parse_html(&self.html_source);
+                self.status_note = "Re-rendered pure-Rust HTML App Frame".into();
+                Task::none()
+            }
+            Message::SelectPublishedApp(idx) => {
+                if let Some(app) = self.published_apps.get(idx) {
+                    let src = app.html.clone().unwrap_or_else(|| {
+                        format!(
+                            "<main><h1>{}</h1><p>Slug: <code>{}</code></p><p>Published OpenRustBot App rendered natively without WebView.</p></main>",
+                            app.title, app.slug
+                        )
+                    });
+                    self.html_source = src.clone();
+                    self.html_editor = text_editor::Content::with_text(&src);
+                    self.html_dom = parse_html(&src);
+                }
+                Task::none()
+            }
+            Message::Screen(ev) => {
+                let refresh = matches!(ev, ScreenEvent::RefreshFrame);
+                self.screen_viewer.apply(&ev);
+                if refresh && let Some(bot_id) = self.selected_bot_id.clone() {
+                    let client = self.client.clone();
+                    return Task::perform(
+                        async move { client.fetch_screen_png(&bot_id).await },
+                        Message::ScreenPngLoaded,
+                    );
+                }
+                Task::none()
+            }
+            Message::ScreenPngLoaded(Ok(bytes)) => {
+                match screen_viewer::ScreenFrame::from_png(&bytes, "Live Remote Screen") {
+                    Ok(frame) => {
+                        self.screen_viewer.frame = frame;
+                        self.screen_viewer.last_event =
+                            format!("Decoded live PNG ({} bytes)", bytes.len());
+                    }
+                    Err(err) => {
+                        self.screen_viewer.last_event = format!("PNG decode note: {err}");
+                    }
+                }
+                Task::none()
+            }
+            Message::ScreenPngLoaded(Err(err)) => {
+                self.screen_viewer.last_event = format!("Live screen offline ({err})");
+                Task::none()
+            }
+        }
+    }
+
+    fn handle_sse_frame(&mut self, frame: Value) -> Task<Message> {
+        let kind = frame.get("kind").and_then(Value::as_str).unwrap_or("");
+        match kind {
+            "runtime" => {
+                let ev = frame.get("event");
+                let ev_type = ev
+                    .and_then(|e| e.get("type"))
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
+                let ev_thread = ev
+                    .and_then(|e| e.get("threadId"))
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
+                let is_active = self.active_thread_id().as_deref() == Some(ev_thread);
+                if is_active {
+                    match ev_type {
+                        "content.delta" => {
+                            let stream = ev
+                                .and_then(|e| e.get("streamKind"))
+                                .and_then(Value::as_str)
+                                .unwrap_or("assistant_text");
+                            let delta = ev
+                                .and_then(|e| e.get("delta"))
+                                .and_then(Value::as_str)
+                                .unwrap_or("");
+                            if stream == "reasoning_text" {
+                                self.streaming_reasoning.push_str(delta);
+                            } else {
+                                self.streaming_buffer.push_str(delta);
+                            }
+                            return Task::none();
+                        }
+                        "turn.completed" | "item.completed" | "request.opened"
+                        | "request.resolved" => {
+                            if ev_type == "turn.completed" {
+                                self.streaming_buffer.clear();
+                                self.streaming_reasoning.clear();
+                            }
+                            return self.reload_messages_task();
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            "message" | "message_patched" => {
+                let tid = frame.get("threadId").and_then(Value::as_str).unwrap_or("");
+                if self.active_thread_id().as_deref() == Some(tid) {
+                    return self.reload_messages_task();
+                }
+            }
+            "bot" | "bots" | "bot_removed" | "task" | "notifications" => {
+                return Self::load_bootstrap_task(self.client.clone());
+            }
+            "theme" => {
+                if let Some(slug) = frame.get("skin").and_then(Value::as_str)
+                    && let Some(skin) = SkinId::from_slug(slug)
+                {
+                    self.skin = skin;
+                }
+            }
+            _ => {}
+        }
+        Task::none()
+    }
+
+    fn view(&self) -> Element<'_, Message> {
+        let p = self.skin.palette();
+        let sidebar = self.view_sidebar(p);
+        let main_body = match self.active_tab {
+            NavTab::Chat => self.view_chat(p),
+            NavTab::Inbox => self.view_inbox(p),
+            NavTab::TeamMap => self.view_team_map(p),
+            NavTab::Automations => self.view_automations(p),
+            NavTab::DataSql => self.view_data_sql(p),
+            NavTab::AppsHtml => self.view_apps_html(p),
+            NavTab::RemoteScreen => self.view_remote_screen(p),
+            NavTab::Settings => self.view_settings(p),
+            NavTab::Pairing => self.view_pairing(p),
+        };
+
+        let workspace = if self.command_palette_open {
+            column![
+                container(self.view_command_palette(p))
+                    .padding([14, 28])
+                    .width(Fill),
+                main_body,
+            ]
+            .spacing(0)
+            .width(Fill)
+            .height(Fill)
+        } else {
+            column![main_body].width(Fill).height(Fill)
+        };
+
+        let right = container(workspace)
+            .width(Fill)
+            .height(Fill)
+            .style(move |_| container::Style {
+                background: Some(Background::Color(p.app)),
+                ..Default::default()
+            });
+
+        row![sidebar, right].width(Fill).height(Fill).into()
+    }
+
+    fn view_sidebar(&self, p: SkinPalette) -> Element<'_, Message> {
+        let unread_count = self.notifications.iter().filter(|n| !n.read).count();
+
+        let mut nav_col = Column::new().spacing(2);
+        for tab in NavTab::ALL {
+            let active = self.active_tab == tab;
+            let label = if tab == NavTab::Inbox && unread_count > 0 {
+                format!("Inbox  ({unread_count})")
+            } else {
+                tab.label().to_owned()
+            };
+            nav_col = nav_col.push(
+                button(
+                    row![
+                        container(text("●").size(6).color(if active {
+                            p.accent_border
+                        } else {
+                            iced::Color::TRANSPARENT
+                        })),
+                        text(label)
+                            .size(13)
+                            .color(if active { p.ink } else { p.muted }),
+                    ]
+                    .spacing(8)
+                    .align_y(Alignment::Center),
+                )
+                .width(Fill)
+                .padding([7, 10])
+                .style(p.nav_button_style(active))
+                .on_press(Message::SelectTab(tab)),
+            );
+        }
+
+        // Group bots by sidebar section (`sidebar-sections`)
+        let mut grouped: BTreeMap<String, Vec<&BotSummary>> = BTreeMap::new();
+        for bot in &self.bots {
+            let sec = bot
+                .section
+                .as_deref()
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or("Workspace")
+                .to_owned();
+            grouped.entry(sec).or_default().push(bot);
+        }
+
+        let mut bot_list = Column::new().spacing(3);
+        for (_sec, members) in grouped {
+            for bot in members {
+                let is_selected = self.selected_bot_id.as_deref() == Some(bot.id.as_str())
+                    && self.active_tab == NavTab::Chat;
+                let avatar_color = if bot.busy {
+                    p.warning
+                } else {
+                    p.identity_for(&bot.id)
+                };
+                let initial = bot
+                    .name
+                    .chars()
+                    .next()
+                    .unwrap_or('B')
+                    .to_ascii_uppercase()
+                    .to_string();
+                let avatar = container(text(initial).size(11).color(avatar_color))
+                    .width(Length::Fixed(24.0))
+                    .height(Length::Fixed(24.0))
+                    .center_x(Length::Fixed(24.0))
+                    .center_y(Length::Fixed(24.0))
+                    .style(p.avatar_style(avatar_color));
+                let subtitle = bot.title.as_deref().unwrap_or("Autonomous Agent");
+                let short_sub: String = subtitle.chars().take(24).collect();
+                let row_inner = row![
+                    avatar,
+                    column![
+                        text(&bot.name)
+                            .size(13)
+                            .color(if is_selected { p.ink } else { p.muted }),
+                        text(short_sub).size(10.5).color(p.tertiary),
+                    ]
+                    .spacing(1)
+                    .width(Fill),
+                ]
+                .spacing(10)
+                .align_y(Alignment::Center);
+                bot_list = bot_list.push(
+                    button(row_inner)
+                        .width(Fill)
+                        .padding([6, 8])
+                        .style(p.nav_button_style(is_selected))
+                        .on_press(Message::SelectBot(bot.id.clone())),
+                );
+            }
+        }
+
+        let sse_dot = if self.sse_status == "SSE live" {
+            p.success
+        } else {
+            p.warning
+        };
+
+        let brand_mark = container(text("R").size(13).color(p.accent_ink))
+            .width(Length::Fixed(26.0))
+            .height(Length::Fixed(26.0))
+            .center_x(Length::Fixed(26.0))
+            .center_y(Length::Fixed(26.0))
+            .style(move |_| container::Style {
+                background: Some(Background::Color(p.accent)),
+                border: Border {
+                    color: p.accent_border,
+                    width: 1.0,
+                    radius: 8.0.into(),
+                },
+                ..Default::default()
+            });
+
+        container(
+            column![
+                row![
+                    brand_mark,
+                    column![
+                        text("OpenRustBot").size(15.5).color(p.ink),
+                        row![
+                            text("●").size(7).color(sse_dot),
+                            text("Pure Rust · Zero Node").size(10.5).color(p.tertiary),
+                        ]
+                        .spacing(5)
+                        .align_y(Alignment::Center),
+                    ]
+                    .spacing(1)
+                    .width(Fill),
+                    button(text("⌘K").size(11).color(p.muted))
+                        .padding([4, 8])
+                        .style(p.subtle_button_style())
+                        .on_press(Message::ToggleCommandPalette),
+                ]
+                .spacing(10)
+                .align_y(Alignment::Center),
+                self.search.input(p).map(Message::Search),
+                if self.search.active() {
+                    self.search.results(p).map(Message::Search)
+                } else {
+                    column![
+                        text("WORKSPACE").size(10).color(p.tertiary),
+                        nav_col,
+                        container(rule::horizontal(1)).padding([4, 0]),
+                        row![
+                            text(format!("AGENTS · {}", self.bots.len()))
+                                .size(10)
+                                .color(p.tertiary)
+                                .width(Fill),
+                            button(text("↻").size(12).color(p.tertiary))
+                                .padding([2, 6])
+                                .style(p.ghost_button_style())
+                                .on_press(Message::RefreshPressed),
+                        ]
+                        .align_y(Alignment::Center),
+                        scrollable(bot_list).height(Fill),
+                    ]
+                    .spacing(8)
+                    .height(Fill)
+                    .into()
+                },
+                container(rule::horizontal(1)).padding([2, 0]),
+                row![
+                    pick_list(&SkinId::ALL[..], Some(self.skin), Message::SkinSelected)
+                        .width(Fill)
+                        .text_size(12)
+                        .padding([6, 10])
+                        .style(p.pick_list_style()),
+                    button(text(if self.all_paused { "Resume" } else { "Pause" }).size(11.5))
+                        .padding([6, 9])
+                        .style(p.ghost_button_style())
+                        .on_press(Message::TogglePauseAllPressed),
+                    button(text("Stop").size(11.5))
+                        .padding([6, 9])
+                        .style(p.danger_button_style())
+                        .on_press(Message::EmergencyStopAllPressed),
+                ]
+                .spacing(6)
+                .align_y(Alignment::Center),
+            ]
+            .spacing(12)
+            .height(Fill),
+        )
+        .width(Length::Fixed(256.0))
+        .height(Fill)
+        .padding([16, 14])
+        .style(p.panel_style())
+        .into()
+    }
+
+    fn view_command_palette(&self, p: SkinPalette) -> Element<'_, Message> {
+        let q = self.command_query.trim().to_ascii_lowercase();
+        let mut results = Row::new().spacing(6);
+        for tab in NavTab::ALL {
+            if q.is_empty() || tab.label().to_ascii_lowercase().contains(&q) {
+                results = results.push(
+                    button(text(tab.label()).size(12))
+                        .style(p.subtle_button_style())
+                        .on_press(Message::SelectTab(tab)),
+                );
+            }
+        }
+        for bot in &self.bots {
+            if q.is_empty() || bot.name.to_ascii_lowercase().contains(&q) {
+                results = results.push(
+                    button(text(format!("Bot: {}", bot.name)).size(12))
+                        .style(p.primary_button_style())
+                        .on_press(Message::SelectBot(bot.id.clone())),
+                );
+            }
+        }
+        container(
+            column![
+                row![
+                    text("Command Palette").size(13).color(p.accent_text),
+                    text_input("Jump to screen or bot...", &self.command_query)
+                        .on_input(Message::CommandQueryChanged)
+                        .size(13)
+                        .width(Fill),
+                    button(text("Close").size(11.5))
+                        .style(p.subtle_button_style())
+                        .on_press(Message::ToggleCommandPalette),
+                ]
+                .spacing(8)
+                .align_y(Alignment::Center),
+                scrollable(results),
+            ]
+            .spacing(8),
+        )
+        .padding(10)
+        .width(Fill)
+        .style(p.card_style())
+        .into()
+    }
+
+    fn view_chat(&self, p: SkinPalette) -> Element<'_, Message> {
+        let bot = self.selected_bot();
+        let bot_name = bot.map(|b| b.name.as_str()).unwrap_or("Assistant");
+        let bot_title = bot
+            .and_then(|b| b.title.as_deref())
+            .filter(|s| !s.trim().is_empty())
+            .unwrap_or("Autonomous Rust Agent");
+        let bot_mode = bot
+            .and_then(|b| effective_approval_mode_local(b.approval_mode.as_deref()).ok())
+            .unwrap_or_else(|| "ask".into());
+        let bot_color = bot
+            .map(|b| p.identity_for(&b.id))
+            .unwrap_or(p.accent_border);
+        let bot_initial = bot_name
+            .chars()
+            .next()
+            .unwrap_or('A')
+            .to_ascii_uppercase()
+            .to_string();
+
+        let header_avatar = container(text(bot_initial).size(13).color(bot_color))
+            .width(Length::Fixed(32.0))
+            .height(Length::Fixed(32.0))
+            .center_x(Length::Fixed(32.0))
+            .center_y(Length::Fixed(32.0))
+            .style(p.avatar_style(bot_color));
+
+        // Sleek pill thread tabs
+        let mut thread_tabs = Row::new().spacing(4).align_y(Alignment::Center);
+        if let Some(b) = bot {
+            for t in &b.tasks {
+                let active = self.active_thread_id().as_deref() == Some(t.thread_id.as_str());
+                let label = if t.title.trim().is_empty() {
+                    format!("Thread {}", &t.thread_id[..t.thread_id.len().min(6)])
+                } else {
+                    t.title.clone()
+                };
+                thread_tabs = thread_tabs.push(
+                    button(text(label).size(12))
+                        .padding([5, 12])
+                        .style(p.pill_button_style(active))
+                        .on_press(Message::SelectThread(t.thread_id.clone())),
+                );
+            }
+            thread_tabs = thread_tabs.push(
+                button(text("+").size(13).color(p.muted))
+                    .padding([4, 9])
+                    .style(p.ghost_button_style())
+                    .on_press(Message::CreateThreadPressed),
+            );
+        }
+
+        let header = container(
+            row![
+                header_avatar,
+                column![
+                    row![
+                        text(bot_name).size(15.5).color(p.ink),
+                        container(text(format!("{bot_mode} access")).size(10.5).color(p.muted))
+                            .padding([2, 8])
+                            .style(p.badge_style(p.muted)),
+                    ]
+                    .spacing(8)
+                    .align_y(Alignment::Center),
+                    text(bot_title).size(11.5).color(p.tertiary),
+                ]
+                .spacing(2),
+                container(thread_tabs)
+                    .width(Fill)
+                    .align_x(iced::alignment::Horizontal::Center),
+                button(text("Profile").size(12))
+                    .padding([6, 12])
+                    .style(p.ghost_button_style())
+                    .on_press(Message::SelectTab(NavTab::Settings)),
+                button(text("Stop").size(12))
+                    .padding([6, 12])
+                    .style(p.danger_button_style())
+                    .on_press(Message::StopTurnPressed),
+            ]
+            .spacing(12)
+            .align_y(Alignment::Center),
+        )
+        .padding([12, 24])
+        .width(Fill)
+        .style(move |_| container::Style {
+            background: Some(Background::Color(p.app)),
+            border: Border {
+                color: p.border,
+                width: 0.0,
+                radius: 0.0.into(),
+            },
+            ..Default::default()
+        });
+
+        let mut timeline = Column::new().spacing(18).width(Fill);
+        if self.messages.is_empty() && self.streaming_buffer.is_empty() {
+            timeline = timeline.push(
+                container(
+                    column![
+                        text(format!("Start a conversation with {bot_name}"))
+                            .size(20)
+                            .color(p.ink),
+                        text("100% Pure Rust native Metal runtime. Markdown, syntax blocks, live GPU charts, tool traces, and approval cards stream over zero-Node SSE.")
+                            .size(13.5)
+                            .color(p.muted),
+                    ]
+                    .spacing(8),
+                )
+                .padding([36, 28])
+                .width(Fill)
+                .style(p.card_style()),
+            );
+        } else {
+            for item in &self.messages {
+                timeline = timeline.push(self.view_message_card(item, p));
+            }
+        }
+
+        // Live streaming preview
+        if !self.streaming_reasoning.is_empty() {
+            timeline = timeline.push(
+                container(
+                    column![
+                        text("Reasoning").size(11).color(p.tertiary),
+                        text(&self.streaming_reasoning).size(12.5).color(p.muted),
+                    ]
+                    .spacing(4),
+                )
+                .padding([10, 14])
+                .width(Fill)
+                .style(p.inset_style()),
+            );
+        }
+        if !self.streaming_buffer.is_empty() {
+            timeline = timeline.push(
+                column![
+                    text(format!("{bot_name} · streaming"))
+                        .size(11.5)
+                        .color(p.accent_text),
+                    text(format!("{}▌", self.streaming_buffer))
+                        .size(14.5)
+                        .color(p.ink),
+                ]
+                .spacing(6),
+            );
+        }
+
+        let centered_timeline = container(
+            container(timeline)
+                .max_width(840.0)
+                .width(Fill)
+                .padding([22, 28]),
+        )
+        .center_x(Fill)
+        .width(Fill);
+
+        let stop_badge = match self.stop_line_flag {
+            Some(true) => "Stop directive detected",
+            _ => "",
+        };
+
+        let composer_placeholder = format!("Message {bot_name}… (steer mid-turn or press ⌘K)");
+        let composer_dock = container(
+            column![
+                text_input(&composer_placeholder, &self.composer)
+                    .on_input(Message::ComposerChanged)
+                    .on_submit(Message::SendPressed)
+                    .size(14.5)
+                    .padding([6, 4])
+                    .style(p.borderless_input_style())
+                    .width(Fill),
+                row![
+                    row![
+                        container(text("●").size(7).color(p.success)),
+                        text("claudeAgent").size(11.5).color(p.muted),
+                        text("·").size(11.5).color(p.tertiary),
+                        text("Metal GPU").size(11.5).color(p.tertiary),
+                        text("·").size(11.5).color(p.tertiary),
+                        text(if !stop_badge.is_empty() {
+                            stop_badge
+                        } else {
+                            "0 Node.js"
+                        })
+                        .size(11.5)
+                        .color(if !stop_badge.is_empty() {
+                            p.warning
+                        } else {
+                            p.tertiary
+                        }),
+                    ]
+                    .spacing(6)
+                    .align_y(Alignment::Center)
+                    .width(Fill),
+                    button(text("Send  ↑").size(12.5))
+                        .padding([7, 16])
+                        .style(p.primary_button_style())
+                        .on_press(Message::SendPressed),
+                ]
+                .spacing(8)
+                .align_y(Alignment::Center),
+            ]
+            .spacing(10),
+        )
+        .padding([12, 16])
+        .max_width(840.0)
+        .width(Fill)
+        .style(p.composer_dock_style());
+
+        let composer_wrap = container(composer_dock)
+            .center_x(Fill)
+            .width(Fill)
+            .padding([8, 28]);
+
+        column![
+            header,
+            rule::horizontal(1),
+            scrollable(centered_timeline).height(Fill),
+            composer_wrap,
+            container(text("")).height(Length::Fixed(10.0)),
+        ]
+        .spacing(0)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_message_card<'a>(
+        &'a self,
+        item: &'a RenderedMessage,
+        p: SkinPalette,
+    ) -> Element<'a, Message> {
+        let msg = &item.raw;
+        // Sleek collapsible-style tool execution pill
+        if let Some(tool) = &msg.tool {
+            let status_color = match tool.ok {
+                Some(true) => p.success,
+                Some(false) => p.danger,
+                None => p.warning,
+            };
+            let status_txt = match tool.ok {
+                Some(true) => "✓",
+                Some(false) => "✕",
+                None => "…",
+            };
+            let mut col = column![
+                row![
+                    container(text(status_txt).size(10.5).color(status_color))
+                        .padding([2, 7])
+                        .style(p.badge_style(status_color)),
+                    text(&tool.name).size(12.5).color(p.ink),
+                    text(tool.summary.as_deref().unwrap_or(""))
+                        .size(11.5)
+                        .font(Font::MONOSPACE)
+                        .color(p.tertiary),
+                ]
+                .spacing(8)
+                .align_y(Alignment::Center),
+            ]
+            .spacing(6);
+            if let Some(out) = tool.output.as_deref().filter(|s| !s.is_empty()) {
+                col = col.push(
+                    text(out.chars().take(240).collect::<String>())
+                        .size(11.5)
+                        .font(Font::MONOSPACE)
+                        .color(p.muted),
+                );
+            }
+            return container(col)
+                .padding([10, 14])
+                .width(Fill)
+                .style(p.inset_style())
+                .into();
+        }
+
+        // Elevated Big-Tech Approval / Decision Card (`F14`)
+        if let Some(card) = &msg.card {
+            let req_id = card.request_id.clone().unwrap_or_default();
+            let answered = !card.answered.is_null() && card.answered != Value::Bool(false);
+            let mut col = column![
+                row![
+                    container(text("APPROVAL").size(10).color(p.accent_text))
+                        .padding([3, 8])
+                        .style(p.badge_style(p.accent)),
+                    text(card.title.as_deref().unwrap_or("Action Confirmation"))
+                        .size(14.5)
+                        .color(p.ink),
+                ]
+                .spacing(10)
+                .align_y(Alignment::Center),
+                text(card.summary.as_deref().unwrap_or(&msg.text))
+                    .size(13)
+                    .color(p.muted),
+            ]
+            .spacing(10);
+            if answered || card.dismissed {
+                col = col.push(
+                    text(if card.dismissed {
+                        "Dismissed"
+                    } else {
+                        "Approved"
+                    })
+                    .size(12)
+                    .color(p.success),
+                );
+            } else if !req_id.is_empty() {
+                let mut actions = Row::new().spacing(8).align_y(Alignment::Center);
+                if !card.options.is_empty()
+                    && card.options.iter().any(|o| o != "Allow" && o != "Deny")
+                {
+                    for (idx, opt) in card.options.iter().enumerate() {
+                        let btn = button(text(opt).size(12.5)).padding([7, 14]).on_press(
+                            Message::RespondCardOption {
+                                request_id: req_id.clone(),
+                                choice: opt.clone(),
+                            },
+                        );
+                        actions = actions.push(if idx == 0 {
+                            btn.style(p.primary_button_style())
+                        } else {
+                            btn.style(p.subtle_button_style())
+                        });
+                    }
+                } else {
+                    actions = actions
+                        .push(
+                            button(text("Allow Once").size(12.5))
+                                .padding([7, 14])
+                                .style(p.primary_button_style())
+                                .on_press(Message::RespondCard {
+                                    request_id: req_id.clone(),
+                                    behavior: "allow",
+                                    always: false,
+                                }),
+                        )
+                        .push(
+                            button(text("Always Allow").size(12.5))
+                                .padding([7, 14])
+                                .style(p.subtle_button_style())
+                                .on_press(Message::RespondCard {
+                                    request_id: req_id.clone(),
+                                    behavior: "allow",
+                                    always: true,
+                                }),
+                        );
+                }
+                actions = actions.push(
+                    button(text("Deny").size(12.5))
+                        .padding([7, 14])
+                        .style(p.danger_button_style())
+                        .on_press(Message::RespondCard {
+                            request_id: req_id,
+                            behavior: "deny",
+                            always: false,
+                        }),
+                );
+                col = col.push(actions);
+            }
+            return container(col)
+                .padding([16, 18])
+                .width(Fill)
+                .style(move |_| container::Style {
+                    background: Some(Background::Color(p.card)),
+                    border: Border {
+                        color: iced::Color {
+                            a: 0.42,
+                            ..p.accent_border
+                        },
+                        width: 1.0,
+                        radius: p.radius_lg.into(),
+                    },
+                    shadow: iced::Shadow {
+                        color: iced::Color::from_rgba(0.0, 0.0, 0.0, 0.28),
+                        offset: iced::Vector::new(0.0, 4.0),
+                        blur_radius: 16.0,
+                    },
+                    ..Default::default()
+                })
+                .into();
+        }
+
+        // Standard user bubble (right-aligned sleek pill) or borderless editorial bot prose
+        let is_user = msg.role == "user";
+        if is_user {
+            let body = view_markdown(&item.blocks, p, Some(p.bubble_user_ink));
+            let bubble = container(body)
+                .padding([11, 16])
+                .max_width(600.0)
+                .style(p.user_bubble_style());
+            return row![container(text("")).width(Fill), bubble]
+                .width(Fill)
+                .into();
+        }
+
+        let bot = self.selected_bot();
+        let bot_name = bot.map(|b| b.name.as_str()).unwrap_or("OpenRustBot");
+        let bot_color = bot
+            .map(|b| p.identity_for(&b.id))
+            .unwrap_or(p.accent_border);
+        let initial = bot_name
+            .chars()
+            .next()
+            .unwrap_or('A')
+            .to_ascii_uppercase()
+            .to_string();
+        let mini_avatar = container(text(initial).size(10.5).color(bot_color))
+            .width(Length::Fixed(22.0))
+            .height(Length::Fixed(22.0))
+            .center_x(Length::Fixed(22.0))
+            .center_y(Length::Fixed(22.0))
+            .style(p.avatar_style(bot_color));
+
+        let body = view_markdown(&item.blocks, p, None);
+        let mut header_row = row![
+            mini_avatar,
+            text(bot_name).size(13).color(p.ink),
+            text("Pure Rust · 0 Node").size(11).color(p.tertiary),
+        ]
+        .spacing(8)
+        .align_y(Alignment::Center);
+        if let Some(react) = &msg.reaction {
+            header_row = header_row.push(text(react).size(12).color(p.accent_text));
+        }
+
+        column![header_row, body].spacing(10).width(Fill).into()
+    }
+
+    fn view_inbox(&self, p: SkinPalette) -> Element<'_, Message> {
+        let mut list = Column::new().spacing(8).width(Fill);
+        if self.notifications.is_empty() {
+            list = list.push(
+                container(
+                    text("No notifications yet — all clear.")
+                        .size(13.5)
+                        .color(p.muted),
+                )
+                .padding(16)
+                .width(Fill)
+                .style(p.card_style()),
+            );
+        } else {
+            for n in &self.notifications {
+                let badge = if n.read { "Read" } else { "Unread" };
+                let badge_col = if n.read { p.tertiary } else { p.accent };
+                let mut row_top = row![
+                    container(text(badge).size(10.5).color(p.ink))
+                        .padding([2, 7])
+                        .style(p.badge_style(badge_col)),
+                    text(&n.title).size(14).color(p.ink),
+                ]
+                .spacing(8)
+                .align_y(Alignment::Center);
+                if let Some(bot_id) = &n.bot_id {
+                    row_top = row_top.push(
+                        button(text("Open Chat").size(11.5))
+                            .style(p.subtle_button_style())
+                            .on_press(Message::SelectBot(bot_id.clone())),
+                    );
+                }
+                list = list.push(
+                    container(column![row_top, text(&n.body).size(13).color(p.muted)].spacing(6))
+                        .padding(12)
+                        .width(Fill)
+                        .style(p.card_style()),
+                );
+            }
+        }
+        column![
+            row![
+                text("Inbox & Notifications").size(19).color(p.ink),
+                button(text("Mark All Read").size(12))
+                    .style(p.subtle_button_style())
+                    .on_press(Message::MarkAllNotificationsRead),
+            ]
+            .spacing(12)
+            .align_y(Alignment::Center),
+            scrollable(list).height(Fill),
+        ]
+        .spacing(12)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_team_map(&self, p: SkinPalette) -> Element<'_, Message> {
+        let create_bar = container(
+            row![
+                text_input("Agent name…", &self.new_bot_name)
+                    .on_input(Message::NewBotNameChanged)
+                    .size(13)
+                    .padding([8, 12])
+                    .style(p.input_style())
+                    .width(Length::Fixed(180.0)),
+                text_input("Role / specialty…", &self.new_bot_title)
+                    .on_input(Message::NewBotTitleChanged)
+                    .size(13)
+                    .padding([8, 12])
+                    .style(p.input_style())
+                    .width(Fill),
+                text_input("ask | full", &self.new_bot_mode)
+                    .on_input(Message::NewBotModeChanged)
+                    .size(13)
+                    .padding([8, 12])
+                    .style(p.input_style())
+                    .width(Length::Fixed(110.0)),
+                button(text("+ New Agent").size(13))
+                    .padding([8, 16])
+                    .style(p.primary_button_style())
+                    .on_press(Message::CreateBotPressed),
+            ]
+            .spacing(10)
+            .align_y(Alignment::Center),
+        )
+        .padding([14, 16])
+        .width(Fill)
+        .style(p.card_style());
+
+        let mut cards = Column::new().spacing(10).width(Fill);
+        for bot in &self.bots {
+            let color = p.identity_for(&bot.id);
+            let mode = effective_approval_mode_local(bot.approval_mode.as_deref())
+                .unwrap_or_else(|_| "ask".into());
+            let initial = bot
+                .name
+                .chars()
+                .next()
+                .unwrap_or('A')
+                .to_ascii_uppercase()
+                .to_string();
+            let avatar = container(text(initial).size(15).color(color))
+                .width(Length::Fixed(38.0))
+                .height(Length::Fixed(38.0))
+                .center_x(Length::Fixed(38.0))
+                .center_y(Length::Fixed(38.0))
+                .style(p.avatar_style(color));
+            cards = cards.push(
+                container(
+                    row![
+                        avatar,
+                        column![
+                            row![
+                                text(&bot.name).size(15.5).color(p.ink),
+                                container(text(format!("{mode} access")).size(10.5).color(p.muted))
+                                    .padding([2, 8])
+                                    .style(p.badge_style(color)),
+                            ]
+                            .spacing(8)
+                            .align_y(Alignment::Center),
+                            text(format!(
+                                "{} · {} active thread(s)",
+                                bot.title.as_deref().unwrap_or("Autonomous Rust Agent"),
+                                bot.tasks.len().max(1),
+                            ))
+                            .size(12.5)
+                            .color(p.muted),
+                        ]
+                        .spacing(4)
+                        .width(Fill),
+                        button(text("Open Chat  →").size(12.5))
+                            .padding([7, 14])
+                            .style(p.subtle_button_style())
+                            .on_press(Message::SelectBot(bot.id.clone())),
+                    ]
+                    .spacing(14)
+                    .align_y(Alignment::Center),
+                )
+                .padding([14, 18])
+                .width(Fill)
+                .style(p.card_style()),
+            );
+        }
+
+        container(
+            column![
+                column![
+                    text("Team Map").size(22).color(p.ink),
+                    text("Orchestrate isolated pure-Rust agents with per-agent workspaces, SOUL personas, and tiered tool permissions.")
+                        .size(13)
+                        .color(p.muted),
+                ]
+                .spacing(4),
+                create_bar,
+                scrollable(cards).height(Fill),
+            ]
+            .spacing(16)
+            .max_width(980.0)
+            .height(Fill),
+        )
+        .padding([24, 32])
+        .center_x(Fill)
+        .width(Fill)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_automations(&self, p: SkinPalette) -> Element<'_, Message> {
+        let mut r_col = Column::new().spacing(6).width(Fill);
+        if self.routines.is_empty() {
+            r_col = r_col.push(
+                text("No scheduled routines configured.")
+                    .size(13)
+                    .color(p.muted),
+            );
+        } else {
+            for r in &self.routines {
+                r_col = r_col.push(
+                    container(
+                        row![
+                            text(&r.name).size(13.5).color(p.ink).width(Fill),
+                            text(r.schedule.as_deref().unwrap_or("manual"))
+                                .size(12)
+                                .color(p.muted),
+                            container(text(if r.enabled { "Enabled" } else { "Paused" }).size(11))
+                                .padding([2, 8])
+                                .style(p.badge_style(if r.enabled {
+                                    p.success
+                                } else {
+                                    p.warning
+                                })),
+                        ]
+                        .spacing(8)
+                        .align_y(Alignment::Center),
+                    )
+                    .padding(10)
+                    .width(Fill)
+                    .style(p.inset_style()),
+                );
+            }
+        }
+
+        let mut w_col = Column::new().spacing(6).width(Fill);
+        if self.webhooks.is_empty() {
+            w_col = w_col.push(text("No webhooks configured.").size(13).color(p.muted));
+        } else {
+            for w in &self.webhooks {
+                w_col = w_col.push(
+                    container(
+                        row![
+                            text(&w.name).size(13.5).color(p.ink).width(Fill),
+                            text(&w.id)
+                                .size(11.5)
+                                .font(Font::MONOSPACE)
+                                .color(p.tertiary),
+                            container(text(if w.enabled { "Active" } else { "Off" }).size(11))
+                                .padding([2, 8])
+                                .style(p.badge_style(if w.enabled {
+                                    p.success
+                                } else {
+                                    p.tertiary
+                                })),
+                        ]
+                        .spacing(8)
+                        .align_y(Alignment::Center),
+                    )
+                    .padding(10)
+                    .width(Fill)
+                    .style(p.inset_style()),
+                );
+            }
+        }
+
+        column![
+            text("Automations — Routines & Webhooks")
+                .size(19)
+                .color(p.ink),
+            container(column![text("Routines").size(15).color(p.accent_text), r_col].spacing(8))
+                .padding(14)
+                .width(Fill)
+                .style(p.card_style()),
+            container(column![text("Webhooks").size(15).color(p.accent_text), w_col].spacing(8))
+                .padding(14)
+                .width(Fill)
+                .style(p.card_style()),
+        ]
+        .spacing(12)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_data_sql(&self, p: SkinPalette) -> Element<'_, Message> {
+        container(
+            column![
+                row![
+                    column![
+                        text("Data & SQL Workbench").size(22).color(p.ink),
+                        text("Query workspace SQLite tables and plot native Metal GPU charts with zero JavaScript.")
+                            .size(13)
+                            .color(p.muted),
+                    ]
+                    .spacing(4)
+                    .width(Fill),
+                    container(text("SQLite · Metal GPU").size(11).color(p.accent_text))
+                        .padding([4, 10])
+                        .style(p.badge_style(p.accent)),
+                ]
+                .align_y(Alignment::Center),
+                self.sql_sheet.view(p).map(Message::Sql),
+            ]
+            .spacing(16)
+            .height(Fill),
+        )
+        .padding([24, 32])
+        .width(Fill)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_apps_html(&self, p: SkinPalette) -> Element<'_, Message> {
+        let mut apps_bar = Row::new().spacing(8).align_y(Alignment::Center);
+        apps_bar = apps_bar.push(
+            button(
+                text(if self.html_editor_open {
+                    "Hide Source"
+                } else {
+                    "View HTML Source"
+                })
+                .size(12),
+            )
+            .padding([6, 12])
+            .style(p.subtle_button_style())
+            .on_press(Message::ToggleHtmlEditor),
+        );
+        for (idx, app) in self.published_apps.iter().enumerate() {
+            apps_bar = apps_bar.push(
+                button(text(&app.title).size(12))
+                    .padding([6, 12])
+                    .style(p.subtle_button_style())
+                    .on_press(Message::SelectPublishedApp(idx)),
+            );
+        }
+        if let Some(last) = &self.html_state.last_action {
+            apps_bar = apps_bar.push(text(format!("Event: {last}")).size(12).color(p.success));
+        }
+
+        let mut col = column![
+            row![
+                column![
+                    text("Native HTML App Frame").size(22).color(p.ink),
+                    text("Renders interactive agent dashboards directly to Metal GPU widgets — zero WebView, zero Chromium, zero JS.")
+                        .size(13)
+                        .color(p.muted),
+                ]
+                .spacing(4)
+                .width(Fill),
+                container(text("Zero WebView").size(11).color(p.success))
+                    .padding([4, 10])
+                    .style(p.badge_style(p.success)),
+                apps_bar,
+            ]
+            .spacing(12)
+            .align_y(Alignment::Center),
+        ]
+        .spacing(16)
+        .height(Fill);
+
+        if self.html_editor_open {
+            col = col.push(
+                container(
+                    column![
+                        text_editor(&self.html_editor)
+                            .font(Font::MONOSPACE)
+                            .size(12.5)
+                            .height(Length::Fixed(140.0))
+                            .on_action(Message::HtmlEditorAction),
+                        button(text("Render Native DOM").size(12.5))
+                            .padding([7, 14])
+                            .style(p.primary_button_style())
+                            .on_press(Message::ApplyHtmlEditor),
+                    ]
+                    .spacing(8),
+                )
+                .padding(14)
+                .width(Fill)
+                .style(p.inset_style()),
+            );
+        }
+
+        col = col.push(
+            container(
+                column![
+                    view_html_frame(&self.html_dom, &self.html_state, p).map(Message::Html),
+                    embedded_chart_preview(&self.spend_chart, p).map(Message::Html),
+                ]
+                .spacing(14)
+                .height(Fill),
+            )
+            .padding(20)
+            .width(Fill)
+            .height(Fill)
+            .style(p.card_style()),
+        );
+        container(col)
+            .padding([24, 32])
+            .width(Fill)
+            .height(Fill)
+            .into()
+    }
+
+    fn view_remote_screen(&self, p: SkinPalette) -> Element<'_, Message> {
+        column![
+            text("Remote / Local Computer & Browser Live Screen (Pure Rust)")
+                .size(19)
+                .color(p.ink),
+            self.screen_viewer.view(p).map(Message::Screen),
+        ]
+        .spacing(10)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_settings(&self, p: SkinPalette) -> Element<'_, Message> {
+        let mut sub_nav = Row::new().spacing(6);
+        for sec in SettingsSection::ALL {
+            sub_nav = sub_nav.push(
+                button(text(sec.label()).size(12.5))
+                    .padding([6, 14])
+                    .style(p.pill_button_style(self.settings_section == sec))
+                    .on_press(Message::SelectSettingsSection(sec)),
+            );
+        }
+
+        let body: Element<'_, Message> = match self.settings_section {
+            SettingsSection::Appearance => {
+                let mut rows = Column::new().spacing(12).width(Fill);
+                for chunk in SkinId::ALL.chunks(4) {
+                    let mut r = Row::new().spacing(12).width(Fill);
+                    for &skin in chunk {
+                        let sp = skin.palette();
+                        let active = self.skin == skin;
+                        // Mini desktop window preview swatch
+                        let mini_preview = container(
+                            row![
+                                container(text(""))
+                                    .width(Length::Fixed(28.0))
+                                    .height(Length::Fixed(52.0))
+                                    .style(move |_| container::Style {
+                                        background: Some(Background::Color(sp.panel)),
+                                        border: Border {
+                                            color: sp.border,
+                                            width: 0.5,
+                                            radius: 6.0.into(),
+                                        },
+                                        ..Default::default()
+                                    }),
+                                column![
+                                    container(text(""))
+                                        .width(Fill)
+                                        .height(Length::Fixed(10.0))
+                                        .style(move |_| container::Style {
+                                            background: Some(Background::Color(sp.card)),
+                                            border: Border {
+                                                color: Color::TRANSPARENT,
+                                                width: 0.0,
+                                                radius: 4.0.into(),
+                                            },
+                                            ..Default::default()
+                                        }),
+                                    container(text(""))
+                                        .width(Length::Fixed(54.0))
+                                        .height(Length::Fixed(10.0))
+                                        .style(move |_| container::Style {
+                                            background: Some(Background::Color(sp.accent)),
+                                            border: Border {
+                                                color: Color::TRANSPARENT,
+                                                width: 0.0,
+                                                radius: 99.0.into(),
+                                            },
+                                            ..Default::default()
+                                        }),
+                                    container(text(""))
+                                        .width(Fill)
+                                        .height(Length::Fixed(18.0))
+                                        .style(move |_| container::Style {
+                                            background: Some(Background::Color(sp.raised)),
+                                            border: Border {
+                                                color: Color::TRANSPARENT,
+                                                width: 0.0,
+                                                radius: 5.0.into(),
+                                            },
+                                            ..Default::default()
+                                        }),
+                                ]
+                                .spacing(6)
+                                .width(Fill),
+                            ]
+                            .spacing(8),
+                        )
+                        .padding(8)
+                        .width(Fill)
+                        .style(move |_| container::Style {
+                            background: Some(Background::Color(sp.app)),
+                            border: Border {
+                                color: sp.border,
+                                width: 1.0,
+                                radius: 8.0.into(),
+                            },
+                            ..Default::default()
+                        });
+
+                        r = r.push(
+                            button(
+                                column![
+                                    mini_preview,
+                                    row![
+                                        text(skin.label()).size(13.5).color(p.ink).width(Fill),
+                                        text(if active {
+                                            "Active"
+                                        } else if skin.is_dark() {
+                                            "Dark"
+                                        } else {
+                                            "Light"
+                                        })
+                                        .size(11)
+                                        .color(if active { p.accent_text } else { p.tertiary }),
+                                    ]
+                                    .align_y(Alignment::Center),
+                                ]
+                                .spacing(10),
+                            )
+                            .width(Length::FillPortion(1))
+                            .padding(12)
+                            .style(p.skin_card_style(active))
+                            .on_press(Message::SkinSelected(skin)),
+                        );
+                    }
+                    rows = rows.push(r);
+                }
+                scrollable(rows).height(Fill).into()
+            }
+            SettingsSection::Spending => {
+                let summary = self.usage.as_ref();
+                let kpis = row![
+                    kpi_card(
+                        "Total Spend",
+                        &format!("${:.4}", summary.map_or(0.0, |u| u.total_cost_usd)),
+                        p
+                    ),
+                    kpi_card(
+                        "Input Tokens",
+                        &format!("{}", summary.map_or(0, |u| u.input_tokens)),
+                        p
+                    ),
+                    kpi_card(
+                        "Output Tokens",
+                        &format!("{}", summary.map_or(0, |u| u.output_tokens)),
+                        p
+                    ),
+                    kpi_card("Turns", &format!("{}", summary.map_or(0, |u| u.turns)), p),
+                ]
+                .spacing(10)
+                .width(Fill);
+
+                column![
+                    kpis,
+                    row![
+                        text("Chart Mode:").size(13).color(p.muted),
+                        pick_list(
+                            &ChartKind::ALL[..],
+                            Some(self.spend_chart.kind),
+                            Message::SpendChartKindSelected
+                        )
+                        .text_size(12.5),
+                    ]
+                    .spacing(8)
+                    .align_y(Alignment::Center),
+                    chart_widget(&self.spend_chart, p, 280.0),
+                ]
+                .spacing(12)
+                .into()
+            }
+            SettingsSection::McpServers => {
+                let mut col = Column::new().spacing(8).width(Fill);
+                if self.mcp_servers.is_empty() {
+                    col = col.push(
+                        container(
+                            text("No custom MCP servers registered yet.")
+                                .size(13)
+                                .color(p.muted),
+                        )
+                        .padding(14)
+                        .width(Fill)
+                        .style(p.card_style()),
+                    );
+                } else {
+                    for s in &self.mcp_servers {
+                        col = col.push(
+                            container(
+                                row![
+                                    text(&s.name).size(14).color(p.ink).width(Fill),
+                                    text(&s.transport).size(12).color(p.muted),
+                                    container(
+                                        text(if s.enabled { "Enabled" } else { "Disabled" })
+                                            .size(11)
+                                    )
+                                    .padding([2, 8])
+                                    .style(p.badge_style(
+                                        if s.enabled { p.success } else { p.tertiary }
+                                    )),
+                                ]
+                                .spacing(8),
+                            )
+                            .padding(12)
+                            .width(Fill)
+                            .style(p.card_style()),
+                        );
+                    }
+                }
+                scrollable(col).height(Fill).into()
+            }
+            SettingsSection::BotProfile => {
+                let name = self
+                    .selected_bot()
+                    .map(|b| b.name.as_str())
+                    .unwrap_or("(no bot selected)");
+                container(
+                    column![
+                        text(format!("Editing Bot: {name}"))
+                            .size(15)
+                            .color(p.accent_text),
+                        row![
+                            text("Title")
+                                .size(12.5)
+                                .color(p.muted)
+                                .width(Length::Fixed(100.0)),
+                            text_input("Bot title", &self.profile_title_input)
+                                .on_input(Message::ProfileTitleChanged)
+                                .size(13)
+                                .width(Fill),
+                        ]
+                        .spacing(8)
+                        .align_y(Alignment::Center),
+                        row![
+                            text("Approval")
+                                .size(12.5)
+                                .color(p.muted)
+                                .width(Length::Fixed(100.0)),
+                            text_input("ask | edits | auto | full", &self.profile_mode_input)
+                                .on_input(Message::ProfileModeChanged)
+                                .size(13)
+                                .width(Length::Fixed(200.0)),
+                        ]
+                        .spacing(8)
+                        .align_y(Alignment::Center),
+                        text("SOUL.md / System Instructions")
+                            .size(12.5)
+                            .color(p.muted),
+                        container(
+                            text_editor(&self.profile_soul_editor)
+                                .font(Font::MONOSPACE)
+                                .size(13)
+                                .height(Length::Fixed(220.0))
+                                .on_action(Message::ProfileSoulAction),
+                        )
+                        .padding(6)
+                        .style(p.inset_style()),
+                        button(text("Save Bot Profile").size(13))
+                            .style(p.primary_button_style())
+                            .on_press(Message::SaveBotProfilePressed),
+                    ]
+                    .spacing(10),
+                )
+                .padding(14)
+                .width(Fill)
+                .style(p.card_style())
+                .into()
+            }
+        };
+
+        container(
+            column![
+                column![
+                    text("Settings").size(22).color(p.ink),
+                    text("Customize native Metal themes, token usage, MCP tool servers, and agent personas.")
+                        .size(13)
+                        .color(p.muted),
+                ]
+                .spacing(4),
+                sub_nav,
+                rule::horizontal(1),
+                body,
+            ]
+            .spacing(14)
+            .max_width(1020.0)
+            .height(Fill),
+        )
+        .padding([24, 32])
+        .center_x(Fill)
+        .width(Fill)
+        .height(Fill)
+        .into()
+    }
+
+    fn view_pairing(&self, p: SkinPalette) -> Element<'_, Message> {
+        let mut sessions_col = Column::new().spacing(6).width(Fill);
+        if self.sessions.is_empty() {
+            sessions_col = sessions_col.push(
+                text("No paired remote sessions active.")
+                    .size(13)
+                    .color(p.muted),
+            );
+        } else {
+            for s in &self.sessions {
+                sessions_col = sessions_col.push(
+                    container(
+                        row![
+                            text(&s.label).size(13.5).color(p.ink).width(Fill),
+                            text(s.scopes.join(", ")).size(12).color(p.accent_text),
+                            text(&s.id).size(11).font(Font::MONOSPACE).color(p.tertiary),
+                        ]
+                        .spacing(8),
+                    )
+                    .padding(10)
+                    .width(Fill)
+                    .style(p.inset_style()),
+                );
+            }
+        }
+
+        column![
+            text("Pairing Gate & Device Sessions").size(19).color(p.ink),
+            container(
+                column![
+                    text("In-Process Pairing Code Validation (pairing-code-rs)")
+                        .size(14)
+                        .color(p.accent_text),
+                    text_input("7KQ2-M9XD-H4TP", &self.pairing_input)
+                        .on_input(Message::PairingInputChanged)
+                        .size(14),
+                    text(&self.pairing_feedback).size(13).color(p.ink),
+                    row![
+                        button(text("Generate New Pairing Code").size(13))
+                            .style(p.primary_button_style())
+                            .on_press(Message::GeneratePairingPressed),
+                        text(
+                            self.created_pairing_code
+                                .as_deref()
+                                .map(|c| format!("Active code: {c}"))
+                                .unwrap_or_default()
+                        )
+                        .size(14)
+                        .font(Font::MONOSPACE)
+                        .color(p.success),
+                    ]
+                    .spacing(12)
+                    .align_y(Alignment::Center),
+                ]
+                .spacing(10),
+            )
+            .padding(14)
+            .width(Fill)
+            .style(p.card_style()),
+            container(
+                column![
+                    text(format!("Paired Sessions ({})", self.sessions.len()))
+                        .size(14)
+                        .color(p.accent_text),
+                    sessions_col,
+                ]
+                .spacing(8),
+            )
+            .padding(14)
+            .width(Fill)
+            .style(p.card_style()),
+        ]
+        .spacing(12)
+        .height(Fill)
+        .into()
+    }
+}
+
+fn kpi_card<'a>(label: &'a str, value: &str, p: SkinPalette) -> Element<'a, Message> {
+    container(
+        column![
+            text(label).size(11.5).color(p.muted),
+            text(value.to_owned()).size(18).color(p.ink),
+        ]
+        .spacing(4),
+    )
+    .padding(12)
+    .width(Length::FillPortion(1))
+    .style(p.card_style())
+    .into()
+}
+
+/// Continuous auto-reconnecting SSE subscription (`GET /api/events`).
+#[allow(clippy::ptr_arg)]
+fn sse_stream(
+    base_url: &String,
+) -> std::pin::Pin<Box<dyn iced::futures::Stream<Item = SseSignal> + Send>> {
+    let url = base_url.clone();
+    Box::pin(iced::stream::channel(
+        64,
+        move |mut output: iced::futures::channel::mpsc::Sender<SseSignal>| async move {
+            let client = BackendClient::new(url);
+            loop {
+                match client.open_sse_response().await {
+                    Ok(resp) => {
+                        let _ = output.send(SseSignal::Connected).await;
+                        let mut stream = resp.bytes_stream();
+                        let mut buf = String::new();
+                        while let Some(chunk) = stream.next().await {
+                            match chunk {
+                                Ok(bytes) => {
+                                    buf.push_str(&String::from_utf8_lossy(&bytes));
+                                    while let Some(idx) = buf.find("\n\n") {
+                                        let block = buf[..idx].to_owned();
+                                        buf = buf[idx + 2..].to_owned();
+                                        let data: String = block
+                                            .lines()
+                                            .filter_map(|line| line.strip_prefix("data:"))
+                                            .map(str::trim)
+                                            .collect::<Vec<_>>()
+                                            .join("\n");
+                                        if !data.is_empty()
+                                            && let Ok(val) = serde_json::from_str::<Value>(&data)
+                                        {
+                                            let _ = output.send(SseSignal::Frame(val)).await;
+                                        }
+                                    }
+                                }
+                                Err(err) => {
+                                    let _ =
+                                        output.send(SseSignal::Disconnected(err.to_string())).await;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    Err(err) => {
+                        let _ = output.send(SseSignal::Disconnected(err)).await;
+                    }
+                }
+                tokio::time::sleep(Duration::from_secs(2)).await;
+            }
+        },
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn all_13_skins_have_valid_palettes_and_slug_roundtrip() {
+        assert_eq!(SkinId::ALL.len(), 13);
+        for skin in SkinId::ALL {
+            let p = skin.palette();
+            assert_eq!(SkinId::from_slug(skin.slug()), Some(skin));
+            assert!(p.ink.a > 0.0);
+            assert!(p.app.a > 0.0);
+            assert!(p.accent.a > 0.0);
+            let _theme = skin.iced_theme();
+        }
+    }
+
+    #[test]
+    fn in_process_wave0_pairing_and_approval_work_without_js() {
+        let valid = classify_pairing_input_local("7KQ2-M9XD-H4TP").expect("pairing ok");
+        assert_eq!(valid["kind"], "code");
+        let wrong = classify_pairing_input_local("bad").expect("pairing check");
+        assert_eq!(wrong["kind"], "wrong");
+        assert_eq!(effective_approval_mode_local(None).unwrap(), "full");
+        assert_eq!(effective_approval_mode_local(Some("ask")).unwrap(), "ask");
+        assert_eq!(effective_approval_mode_local(Some("full")).unwrap(), "full");
+    }
+
+    #[test]
+    fn desktop_app_switches_tabs_and_updates_rich_widgets() {
+        let mut app = DesktopApp::new_with_url("http://127.0.0.1:8080".into());
+        assert_eq!(app.active_tab, NavTab::Chat);
+        let _ = app.update(Message::SelectTab(NavTab::DataSql));
+        assert_eq!(app.active_tab, NavTab::DataSql);
+        assert!(app.sql_sheet.show_chart);
+        let _ = app.update(Message::Sql(SqlEvent::ToggleChart));
+        assert!(!app.sql_sheet.show_chart);
+        let _ = app.update(Message::Sql(SqlEvent::ToggleChart));
+        assert!(app.sql_sheet.show_chart);
+        let _ = app.update(Message::SelectTab(NavTab::AppsHtml));
+        assert_eq!(app.active_tab, NavTab::AppsHtml);
+        assert!(!app.html_dom.is_empty());
+        let _ = app.update(Message::SelectTab(NavTab::RemoteScreen));
+        assert_eq!(app.active_tab, NavTab::RemoteScreen);
+    }
+}

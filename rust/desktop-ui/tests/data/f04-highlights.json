@@ -1,0 +1,95 @@
+[
+  {
+    "id": "S2-02",
+    "featureIds": [
+      "F04"
+    ],
+    "phase": "http",
+    "status": "observed",
+    "sources": [
+      "server/routes/threads.ts",
+      "server/message-search-query.ts"
+    ],
+    "input": {
+      "q": "울역"
+    },
+    "observed": {
+      "status": 200,
+      "hits": [
+        {
+          "bot": "$a",
+          "thread": "$a.main",
+          "message": "$literal",
+          "kind": "text",
+          "snippet": "OmbStorageProbe 🚇 서울역 東京都 ÉCOLE 10%_\\ fee",
+          "matchStart": 20,
+          "matchLength": 2,
+          "highlight": "울역",
+          "onActivePath": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "S2-03",
+    "featureIds": [
+      "F04"
+    ],
+    "phase": "http",
+    "status": "observed",
+    "sources": [
+      "server/routes/threads.ts",
+      "server/message-search-query.ts"
+    ],
+    "input": {
+      "q": "京都"
+    },
+    "observed": {
+      "status": 200,
+      "hits": [
+        {
+          "bot": "$a",
+          "thread": "$a.main",
+          "message": "$literal",
+          "kind": "text",
+          "snippet": "OmbStorageProbe 🚇 서울역 東京都 ÉCOLE 10%_\\ fee",
+          "matchStart": 24,
+          "matchLength": 2,
+          "highlight": "京都",
+          "onActivePath": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "S2-04",
+    "featureIds": [
+      "F04"
+    ],
+    "phase": "http",
+    "status": "observed",
+    "sources": [
+      "server/routes/threads.ts",
+      "server/message-search-query.ts"
+    ],
+    "input": {
+      "q": "école 10%_\\"
+    },
+    "observed": {
+      "status": 200,
+      "hits": [
+        {
+          "bot": "$a",
+          "thread": "$a.main",
+          "message": "$literal",
+          "kind": "text",
+          "snippet": "OmbStorageProbe 🚇 서울역 東京都 ÉCOLE 10%_\\ fee",
+          "matchStart": 27,
+          "matchLength": 11,
+          "highlight": "ÉCOLE 10%_\\",
+          "onActivePath": true
+        }
+      ]
+    }
+  }
+]

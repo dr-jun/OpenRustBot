@@ -1,0 +1,362 @@
+[
+ [
+  "",
+  ""
+ ],
+ [
+  "short",
+  "short"
+ ],
+ [
+  "hello from fake claude",
+  "hello from fake claude"
+ ],
+ [
+  "Basic configuration is fine",
+  "Basic configuration is fine"
+ ],
+ [
+  "password: leave blank if unsure",
+  "password: leave blank if unsure"
+ ],
+ [
+  "sk-ant-abcdefghijklmnop1234",
+  "«redacted 27 chars»"
+ ],
+ [
+  "한글sk-proj-abcdefghijklmnop1234 뒤",
+  "한글«redacted 28 chars» 뒤"
+ ],
+ [
+  "xsk-ant-abcdefghijklmnop1234",
+  "xsk-ant-abcdefghijklmnop1234"
+ ],
+ [
+  "sk_live_abcdefghijklmnop1234 rk_test_abcdefghijklmnop1234",
+  "«redacted 28 chars» «redacted 28 chars»"
+ ],
+ [
+  "xai-abcdefghijklmnopqrstuv",
+  "«redacted 26 chars»"
+ ],
+ [
+  "gsk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "«redacted 44 chars»"
+ ],
+ [
+  "hf_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "«redacted 33 chars»"
+ ],
+ [
+  "ghp_cccccccccccccccccccc and github_pat_dddddddddddddddddddddd",
+  "«redacted 24 chars» and «redacted 33 chars»"
+ ],
+ [
+  "glpat-eeeeeeeeeeeeeeeeeeee.01.ab",
+  "«redacted 32 chars»"
+ ],
+ [
+  "xoxb-111111111111111111111111",
+  "«redacted 29 chars»"
+ ],
+ [
+  "xapp-1-ffffffffffffffffffffff",
+  "«redacted 29 chars»"
+ ],
+ [
+  "AKIAABCDEFGHIJKLMNOP",
+  "«redacted 20 chars»"
+ ],
+ [
+  "AKIAABCDEFGHIJKLMNOPQ",
+  "AKIAABCDEFGHIJKLMNOPQ"
+ ],
+ [
+  "AIzagggggggggggggggggggggggggggggg",
+  "«redacted 34 chars»"
+ ],
+ [
+  "npm_hhhhhhhhhhhhhhhhhhhh",
+  "«redacted 24 chars»"
+ ],
+ [
+  "ntn_iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+  "«redacted 50 chars»"
+ ],
+ [
+  "pplx-jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+  "«redacted 53 chars»"
+ ],
+ [
+  "whsec_kkkkkkkkkkkkkkkkkkkk",
+  "«redacted 26 chars»"
+ ],
+ [
+  "SG.llllllllllllllllllllll.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "«redacted 69 chars»"
+ ],
+ [
+  "bak_mmmmmmmmmmmmmmmmmmmm",
+  "«redacted 24 chars»"
+ ],
+ [
+  "omd_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "«redacted 47 chars»"
+ ],
+ [
+  "omd_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAx",
+  "omd_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAx"
+ ],
+ [
+  "LLM|1234567|abcdefghijklmnop",
+  "«redacted 28 chars»"
+ ],
+ [
+  "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+  "«redacted 92 chars»"
+ ],
+ [
+  "xeyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+  "xeyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+ ],
+ [
+  "eyJhbGciOiJIUzI1NiJ9.short.x and eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghij--",
+  "eyJhbGciOiJIUzI1NiJ9.short.x and «redacted 59 chars»--"
+ ],
+ [
+  "-----BEGIN RSA PRIVATE KEY-----\nMIIEow\nIBAAKC\n-----END RSA PRIVATE KEY-----\ntrailing",
+  "-----BEGIN RSA PRIVATE KEY-----\n«redacted 13 chars»\n-----END RSA PRIVATE KEY-----\ntrailing"
+ ],
+ [
+  "-----BEGIN PRIVATE KEY-----\nno end here",
+  "-----BEGIN PRIVATE KEY-----\nno end here"
+ ],
+ [
+  "Authorization: Bearer abcdef123456.ghi",
+  "Authorization: Bearer «redacted 16 chars»"
+ ],
+ [
+  "bearer abcdefghijklmnop",
+  "bearer abcdefghijklmnop"
+ ],
+ [
+  "curl -H 'Authorization: Basic dXNlcjpwYXNz' https://x",
+  "curl -H 'Authorization: Basic «redacted 12 chars»' https://x"
+ ],
+ [
+  "authorization=Basic dXNlcjpwYXNz=",
+  "authorization=Basic «redacted 13 chars»"
+ ],
+ [
+  "API_KEY=abcdefgh1234",
+  "API_KEY=«redacted 12 chars»"
+ ],
+ [
+  "MY_SERVICE_API_KEY=abcdefgh1234",
+  "MY_SERVICE_API_KEY=«redacted 12 chars»"
+ ],
+ [
+  "x-token: 'abcdefgh1234'",
+  "x-token: '«redacted 12 chars»'"
+ ],
+ [
+  "password=\"hunter2hunter2\"",
+  "password=\"«redacted 14 chars»\""
+ ],
+ [
+  "passwords = abcdefgh",
+  "passwords = «redacted 8 chars»"
+ ],
+ [
+  "secret:short",
+  "secret:short"
+ ],
+ [
+  "token=abcdefg",
+  "token=abcdefg"
+ ],
+ [
+  "apikey: abcdefgh, next",
+  "apikey: «redacted 8 chars», next"
+ ],
+ [
+  "XAI_KEY=abc",
+  "XAI_KEY=«redacted 3 chars»"
+ ],
+ [
+  "xai-key=\"v\"",
+  "xai-key=\"«redacted 1 chars»\""
+ ],
+ [
+  "MY_KEYS=abcdef",
+  "MY_KEY=«redacted 6 chars»"
+ ],
+ [
+  "hotkey=ctrl keyboard=us",
+  "hotkey=ctrl keyboard=us"
+ ],
+ [
+  "--token abc --flag",
+  "--token «redacted 3 chars» --flag"
+ ],
+ [
+  "--password=abc123",
+  "--password=«redacted 6 chars»"
+ ],
+ [
+  "--api-key -notvalue",
+  "--api-key -notvalue"
+ ],
+ [
+  "--secret 'quoted-value'",
+  "--secret '«redacted 12 chars»'"
+ ],
+ [
+  "postgres://user:s3cretpass@db.internal:5432/app",
+  "postgres://user:«redacted 10 chars»@db.internal:5432/app"
+ ],
+ [
+  "https://example.com/path:not@secret",
+  "https://example.com/path:not@secret"
+ ],
+ [
+  "HTTPS://Admin:P%40ss@host",
+  "HTTPS://Admin:«redacted 6 chars»@host"
+ ],
+ [
+  "token=«redacted 12 chars»",
+  "token=«redacted 12 chars»"
+ ],
+ [
+  "Bearer «redacted 12 chars»",
+  "Bearer «redacted 12 chars»"
+ ],
+ [
+  "🚇 token=abcdefgh1234 서울역",
+  "🚇 token=«redacted 12 chars» 서울역"
+ ],
+ [
+  "echo hi",
+  "echo hi"
+ ],
+ [
+  "export OPENAI_API_KEY=sk-proj-abcdefghijklmnopqrstu && run",
+  "export OPENAI_API_KEY=«redacted 29 chars» && run"
+ ],
+ [
+  "Bearer﻿abcdefghijkl1234",
+  "Bearer﻿«redacted 16 chars»"
+ ],
+ [
+  "Bearerabcdefghijkl1234",
+  "Bearerabcdefghijkl1234"
+ ],
+ [
+  "Bearer 　 abcdefghijkl1234",
+  "Bearer 　 «redacted 16 chars»"
+ ],
+ [
+  "Bearer᠎abcdefghijkl1234",
+  "Bearer᠎abcdefghijkl1234"
+ ],
+ [
+  "Bearer​abcdefghijkl1234",
+  "Bearer​abcdefghijkl1234"
+ ],
+ [
+  "Authorization: Basic﻿dXNlcjpwYXNz",
+  "Authorization: Basic﻿«redacted 12 chars»"
+ ],
+ [
+  "Authorization: BasicdXNlcjpwYXNz",
+  "Authorization: BasicdXNlcjpwYXNz"
+ ],
+ [
+  "Authorization﻿: Basic dXNlcjpwYXNz",
+  "Authorization﻿: Basic «redacted 12 chars»"
+ ],
+ [
+  "Authorization: Basic dXNlcjpwYXNz",
+  "Authorization: Basic dXNlcjpwYXNz"
+ ],
+ [
+  "token﻿= abcdefgh12345678",
+  "token﻿= «redacted 16 chars»"
+ ],
+ [
+  "token=abcdefgh12345678",
+  "token=abcdefgh12345678"
+ ],
+ [
+  "password:abcdefgh12345678",
+  "password:abcdefgh12345678"
+ ],
+ [
+  "--token﻿abcdefgh",
+  "--token﻿«redacted 8 chars»"
+ ],
+ [
+  "--tokenabcdefgh",
+  "--tokenabcdefgh"
+ ],
+ [
+  "--password  'abcdefgh'",
+  "--password  '«redacted 8 chars»'"
+ ],
+ [
+  "https://user:password@host",
+  "https://user:«redacted 9 chars»@host"
+ ],
+ [
+  "https://user:pass﻿word@host",
+  "https://user:pass﻿word@host"
+ ],
+ [
+  "https://user:password@host",
+  "https://user:«redacted 8 chars»@host"
+ ],
+ [
+  "https://us﻿er:password@host",
+  "https://us﻿er:password@host"
+ ],
+ [
+  "-----BEGIN PRIVATE KEY-----\n«redacted ٣ chars»\n-----END PRIVATE KEY-----",
+  "-----BEGIN PRIVATE KEY-----\n«redacted 18 chars»\n-----END PRIVATE KEY-----"
+ ],
+ [
+  "-----BEGIN PRIVATE KEY-----\n«redacted 3 chars»\n-----END PRIVATE KEY-----",
+  "-----BEGIN PRIVATE KEY-----\n«redacted 3 chars»\n-----END PRIVATE KEY-----"
+ ],
+ [
+  "-----BEGIN PRIVATE KEY-----﻿abc﻿-----END PRIVATE KEY-----",
+  "-----BEGIN PRIVATE KEY-----\n«redacted 5 chars»\n-----END PRIVATE KEY-----"
+ ],
+ [
+  "LLM|١٢٣٤٥٦|abcdefghijklmnop",
+  "LLM|١٢٣٤٥٦|abcdefghijklmnop"
+ ],
+ [
+  "xapp-١-abcdefghijklmnopqrst",
+  "xapp-١-abcdefghijklmnopqrst"
+ ],
+ [
+  "TOKENſ=abcdefgh12345678",
+  "TOKENſ=abcdefgh12345678"
+ ],
+ [
+  "toKen=abcdefgh12345678 my_Key=abc",
+  "toKen=abcdefgh12345678 my_Key=abc"
+ ],
+ [
+  "Authorization: Baſic dXNlcjpwYXNz",
+  "Authorization: Baſic dXNlcjpwYXNz"
+ ],
+ [
+  "--Koken abcdefgh --paſſword abcdefgh",
+  "--Koken abcdefgh --paſſword abcdefgh"
+ ],
+ [
+  "HTTPſ://user:password@host",
+  "HTTPſ://user:password@host"
+ ]
+]

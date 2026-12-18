@@ -1,0 +1,896 @@
+[
+ [
+  "",
+  "",
+  "",
+  ""
+ ],
+ [
+  " ",
+  "",
+  "",
+  ""
+ ],
+ [
+  "hello from fake claude",
+  "hello from fake claude",
+  "hello from fake claude",
+  "hello from fake cla…"
+ ],
+ [
+  "  two   spaces\tand\ttabs  ",
+  "two spaces and tabs",
+  "two spaces and tabs",
+  "two spaces and tabs"
+ ],
+ [
+  "line one\nline two\r\nline three\rline four",
+  "line one line two line three line four",
+  "line one line two line three line four",
+  "line one line two l…"
+ ],
+ [
+  "﻿ bom and nbsp end 　",
+  "bom and nbsp end",
+  "bom and nbsp end",
+  "bom and nbsp end"
+ ],
+ [
+  "서울역 東京都 かな カタカナ ÉCOLE İstanbul",
+  "서울역 東京都 かな カタカナ ÉCOLE İstanbul",
+  "서울역 東京都 かな カタカナ ÉCOLE İstanbul",
+  "서울역 東京都 かな カタカナ ÉCO…"
+ ],
+ [
+  "x y z",
+  "x y z",
+  "x y z",
+  "x y z"
+ ],
+ [
+  "ab",
+  "ab",
+  "ab",
+  "ab"
+ ],
+ [
+  "\\*not bold\\* and \\_not italic\\_",
+  "*not bold* and _not italic_",
+  "*not bold* and _not italic_",
+  "*not bold* and _not…"
+ ],
+ [
+  "a \\# b \\> c \\| d \\~ e \\` f \\\\ g",
+  "a # b > c | d ~ e ` f \\ g",
+  "a # b > c | d ~ e ` f \\ g",
+  "a # b > c | d ~ e `…"
+ ],
+ [
+  "\\[text\\](url) \\!\\[img\\]",
+  "[text](url) ![img]",
+  "[text](url) ![img]",
+  "[text](url) ![img]"
+ ],
+ [
+  "path\\to\\file and \\q",
+  "path\\to\\file and \\q",
+  "path\\to\\file and \\q",
+  "path\\to\\file and \\q"
+ ],
+ [
+  "`code \\* stays`",
+  "code \\* stays",
+  "code \\* stays",
+  "code \\* stays"
+ ],
+ [
+  "see ```rm -rf /``` now",
+  "see rm -rf / now",
+  "see now",
+  "see now"
+ ],
+ [
+  "before\n```js\nconst a = 1;\n```\nafter",
+  "before const a = 1; after",
+  "before after",
+  "before after"
+ ],
+ [
+  "~~~\ntilde fence\n~~~",
+  "tilde fence",
+  "tilde fence",
+  "tilde fence"
+ ],
+ [
+  "```\nunclosed fence\nstill code",
+  "unclosed fence still code",
+  "unclosed fence still code",
+  "unclosed fence stil…"
+ ],
+ [
+  "````\n```\ninner\n```\n````\nend",
+  "``` inner ``` end",
+  "inner ` end",
+  "inner ` end"
+ ],
+ [
+  "   ```sh\n   indented\n   ```",
+  "indented",
+  "",
+  ""
+ ],
+ [
+  "```\nA\n```\n```\nB\n```",
+  "A B",
+  "",
+  ""
+ ],
+ [
+  "text ```inline fence``` text",
+  "text inline fence text",
+  "text text",
+  "text text"
+ ],
+ [
+  "`a` and ``b ` c`` and ```d```",
+  "a and b c and d`",
+  "a and b c` and",
+  "a and b c` and"
+ ],
+ [
+  "an `unclosed tick",
+  "an `unclosed tick",
+  "an `unclosed tick",
+  "an `unclosed tick"
+ ],
+ [
+  "``",
+  "",
+  "",
+  ""
+ ],
+ [
+  "` `",
+  "",
+  "",
+  ""
+ ],
+ [
+  "a ` b `` c",
+  "a b ` c",
+  "a b ` c",
+  "a b ` c"
+ ],
+ [
+  "```\n**bold in code**\n```",
+  "**bold in code**",
+  "",
+  ""
+ ],
+ [
+  "`**bold in code**` and **bold**",
+  "**bold in code** and bold",
+  "**bold in code** and bold",
+  "**bold in code** an…"
+ ],
+ [
+  "~~~js\n\\*escaped in code\\*\n~~~",
+  "\\*escaped in code\\*",
+  "\\*escaped in code\\*",
+  "\\*escaped in code\\*"
+ ],
+ [
+  "[label](https://example.com)",
+  "label",
+  "label",
+  "label"
+ ],
+ [
+  "[label](https://example.com/a(b)c) tail",
+  "label tail",
+  "label tail",
+  "label tail"
+ ],
+ [
+  "![alt](pic.png) and ![](empty.png)",
+  "alt and",
+  "alt and",
+  "alt and"
+ ],
+ [
+  "[ref text][id] and ![img ref][id2]",
+  "ref text and img ref",
+  "ref text and img ref",
+  "ref text and img ref"
+ ],
+ [
+  "[a][] [b][c]",
+  "a b",
+  "a b",
+  "a b"
+ ],
+ [
+  "[id]: https://example.com \"Title\"\ntext after",
+  "text after",
+  "text after",
+  "text after"
+ ],
+ [
+  "   [id]: <https://example.com>",
+  "",
+  "",
+  ""
+ ],
+ [
+  "    [id]: four spaces is no definition",
+  "[id]: four spaces is no definition",
+  "[id]: four spaces is no definition",
+  "[id]: four spaces i…"
+ ],
+ [
+  "[not a link] and [also](",
+  "[not a link] and [also](",
+  "[not a link] and [also](",
+  "[not a link] and [a…"
+ ],
+ [
+  "[]() and [x]()",
+  "[]() and x",
+  "[]() and x",
+  "[]() and x"
+ ],
+ [
+  "<https://example.com/a?b=c> and <mailto:someone@example.com> and <HTTP://UP.example>",
+  "https://example.com/a?b=c and mailto:someone@example.com and HTTP://UP.example",
+  "https://example.com/a?b=c and mailto:someone@example.com and HTTP://UP.example",
+  "https://example.com…"
+ ],
+ [
+  "<notalink> <ftp://x>",
+  "<notalink> <ftp://x>",
+  "<notalink> <ftp://x>",
+  "<notalink> <ftp://x>"
+ ],
+ [
+  "[one](a) [two](b) [three](c)",
+  "one two three",
+  "one two three",
+  "one two three"
+ ],
+ [
+  "[outer [inner](x)](y)",
+  "outer [inner](y)",
+  "outer [inner](y)",
+  "outer [inner](y)"
+ ],
+ [
+  "a<br>b<br/>c<BR />d",
+  "a b c d",
+  "a b c d",
+  "a b c d"
+ ],
+ [
+  "<b>bold</b> <strong class=\"x\">strong</strong> <i>i</i><em>em</em>",
+  "bold strong iem",
+  "bold strong iem",
+  "bold strong iem"
+ ],
+ [
+  "<span style=\"color:red\">red</span> <div>d</div><p>p</p>",
+  "red dp",
+  "red dp",
+  "red dp"
+ ],
+ [
+  "<kbd>Ctrl</kbd>+<kbd>C</kbd> x<sub>2</sub> y<sup>3</sup>",
+  "Ctrl+C x2 y3",
+  "Ctrl+C x2 y3",
+  "Ctrl+C x2 y3"
+ ],
+ [
+  "<script>alert(1)</script> <a href=\"x\">link</a> <img src=x>",
+  "<script>alert(1)</script> <a href=\"x\">link</a> <img src=x>",
+  "<script>alert(1)</script> <a href=\"x\">link</a> <img src=x>",
+  "<script>alert(1)</s…"
+ ],
+ [
+  "<bold>not a tag</bold> <pre>kept</pre> <ins>in</ins><del>out</del><mark>m</mark><small>s</small><u>u</u><s>s</s><code>c</code>",
+  "<bold>not a tag</bold> <pre>kept</pre> inoutmsusc",
+  "<bold>not a tag</bold> <pre>kept</pre> inoutmsusc",
+  "<bold>not a tag</bo…"
+ ],
+ [
+  "a < b and c > d",
+  "a < b and c > d",
+  "a < b and c > d",
+  "a < b and c > d"
+ ],
+ [
+  "# Title",
+  "Title",
+  "Title",
+  "Title"
+ ],
+ [
+  "###### Six\n####### Seven",
+  "Six ####### Seven",
+  "Six ####### Seven",
+  "Six ####### Seven"
+ ],
+ [
+  "#NoSpace",
+  "#NoSpace",
+  "#NoSpace",
+  "#NoSpace"
+ ],
+ [
+  "   ## Indented three",
+  "Indented three",
+  "Indented three",
+  "Indented three"
+ ],
+ [
+  "    ## Indented four",
+  "## Indented four",
+  "## Indented four",
+  "## Indented four"
+ ],
+ [
+  "## Trailing hashes ##",
+  "Trailing hashes ##",
+  "Trailing hashes ##",
+  "Trailing hashes ##"
+ ],
+ [
+  "#\n##  \ntext",
+  "text",
+  "text",
+  "text"
+ ],
+ [
+  "Report\n======\nBody\n--\nend",
+  "Report Body end",
+  "Report Body end",
+  "Report Body end"
+ ],
+ [
+  "> quote",
+  "quote",
+  "quote",
+  "quote"
+ ],
+ [
+  "> > nested\n>> again\n>not spaced",
+  "nested again not spaced",
+  "nested again not spaced",
+  "nested again not sp…"
+ ],
+ [
+  "  > indented quote",
+  "indented quote",
+  "indented quote",
+  "indented quote"
+ ],
+ [
+  "- - -",
+  "",
+  "",
+  ""
+ ],
+ [
+  "***",
+  "",
+  "",
+  ""
+ ],
+ [
+  "___",
+  "",
+  "",
+  ""
+ ],
+ [
+  " * * * ",
+  "",
+  "",
+  ""
+ ],
+ [
+  "--",
+  "",
+  "",
+  ""
+ ],
+ [
+  "----",
+  "",
+  "",
+  ""
+ ],
+ [
+  "== =",
+  "== =",
+  "== =",
+  "== ="
+ ],
+ [
+  "text\n---\nmore",
+  "text more",
+  "text more",
+  "text more"
+ ],
+ [
+  "a\n\n***bold-italic***\n\nb",
+  "a bold-italic b",
+  "a bold-italic b",
+  "a bold-italic b"
+ ],
+ [
+  "- one\n- two\n* three\n+ four",
+  "one two three four",
+  "one two three four",
+  "one two three four"
+ ],
+ [
+  "1. first\n2) second\n123456789. nine digits\n1234567890. ten digits",
+  "first second nine digits 1234567890. ten digits",
+  "first second nine digits 1234567890. ten digits",
+  "first second nine d…"
+ ],
+ [
+  "- [ ] todo\n- [x] done\n- [X] DONE\n- [y] not a box",
+  "todo done DONE [y] not a box",
+  "todo done DONE [y] not a box",
+  "todo done DONE [y]…"
+ ],
+ [
+  "  - nested\n    - deeper",
+  "nested deeper",
+  "nested deeper",
+  "nested deeper"
+ ],
+ [
+  "-no space",
+  "-no space",
+  "-no space",
+  "-no space"
+ ],
+ [
+  "1.no space",
+  "1.no space",
+  "1.no space",
+  "1.no space"
+ ],
+ [
+  "- ",
+  "",
+  "",
+  ""
+ ],
+ [
+  "-\ttab",
+  "tab",
+  "tab",
+  "tab"
+ ],
+ [
+  "| a | b |\n|---|---|\n| 1 | 2 |",
+  "a b 1 2",
+  "a b 1 2",
+  "a b 1 2"
+ ],
+ [
+  "a | b\n--- | ---\n1 | 2",
+  "a | b 1 | 2",
+  "a | b 1 | 2",
+  "a | b 1 | 2"
+ ],
+ [
+  "|:--|--:|:-:|",
+  ":-- --: :-:",
+  ":-- --: :-:",
+  ":-- --: :-:"
+ ],
+ [
+  "| only | one | row |",
+  "only one row",
+  "only one row",
+  "only one row"
+ ],
+ [
+  "| a || b |",
+  "a b",
+  "a b",
+  "a b"
+ ],
+ [
+  "|x|",
+  "x",
+  "x",
+  "x"
+ ],
+ [
+  "||",
+  "",
+  "",
+  ""
+ ],
+ [
+  "| spaced |  ",
+  "spaced",
+  "spaced",
+  "spaced"
+ ],
+ [
+  "not | a | table",
+  "not | a | table",
+  "not | a | table",
+  "not | a | table"
+ ],
+ [
+  "|---|",
+  "",
+  "",
+  ""
+ ],
+ [
+  "| --- |",
+  "",
+  "",
+  ""
+ ],
+ [
+  "|--|",
+  "--",
+  "--",
+  "--"
+ ],
+ [
+  "**bold** *italic* ***both***",
+  "bold italic both",
+  "bold italic both",
+  "bold italic both"
+ ],
+ [
+  "__bold__ _italic_ ___both___",
+  "bold italic both",
+  "bold italic both",
+  "bold italic both"
+ ],
+ [
+  "snake_case_name and _leading and trailing_",
+  "snake_case_name and _leading and trailing_",
+  "snake_case_name and _leading and trailing_",
+  "snake_case_name and…"
+ ],
+ [
+  "2 * 3 * 4",
+  "2 * 3 * 4",
+  "2 * 3 * 4",
+  "2 * 3 * 4"
+ ],
+ [
+  "a*b*c",
+  "abc",
+  "abc",
+  "abc"
+ ],
+ [
+  "**unclosed",
+  "unclosed",
+  "unclosed",
+  "unclosed"
+ ],
+ [
+  "* spaced * stars",
+  "spaced * stars",
+  "spaced * stars",
+  "spaced * stars"
+ ],
+ [
+  "__init__.py",
+  "init.py",
+  "init.py",
+  "init.py"
+ ],
+ [
+  "_한글_ and 한_글_자",
+  "한글 and 한_글_자",
+  "한글 and 한_글_자",
+  "한글 and 한_글_자"
+ ],
+ [
+  "_a_b",
+  "_a_b",
+  "_a_b",
+  "_a_b"
+ ],
+ [
+  "a_b_",
+  "a_b_",
+  "a_b_",
+  "a_b_"
+ ],
+ [
+  "file_name_.txt _x_1",
+  "file_name_.txt _x_1",
+  "file_name_.txt _x_1",
+  "file_name_.txt _x_1"
+ ],
+ [
+  "~~gone~~ and ~~ spaced ~~",
+  "gone and spaced",
+  "gone and spaced",
+  "gone and spaced"
+ ],
+ [
+  "~~a",
+  "a",
+  "a",
+  "a"
+ ],
+ [
+  "**a ~~b~~ c**",
+  "a b c",
+  "a b c",
+  "a b c"
+ ],
+ [
+  "****",
+  "",
+  "",
+  ""
+ ],
+ [
+  "** **",
+  "",
+  "",
+  ""
+ ],
+ [
+  "*a **b** c*",
+  "a *b* c",
+  "a *b* c",
+  "a *b* c"
+ ],
+ [
+  "**bold\nacross\nlines**",
+  "bold across lines",
+  "bold across lines",
+  "bold across lines"
+ ],
+ [
+  "_ a _",
+  "_ a _",
+  "_ a _",
+  "_ a _"
+ ],
+ [
+  "***",
+  "",
+  "",
+  ""
+ ],
+ [
+  "word*",
+  "word*",
+  "word*",
+  "word*"
+ ],
+ [
+  "*",
+  "*",
+  "*",
+  "*"
+ ],
+ [
+  "_",
+  "_",
+  "_",
+  "_"
+ ],
+ [
+  "~",
+  "~",
+  "~",
+  "~"
+ ],
+ [
+  "`",
+  "`",
+  "`",
+  "`"
+ ],
+ [
+  "1 **two** `three` [four](x) ~~five~~ <b>six</b> # seven",
+  "1 two three four five six # seven",
+  "1 two three four five six # seven",
+  "1 two three four fi…"
+ ],
+ [
+  "## Summary\n\n- **Done**: fixed `parse()`\n- See [PR #12](https://github.com/a/b/pull/12)\n\n> note: _draft_\n\n```rs\nfn main() {}\n```\n| k | v |\n|---|---|\n| a | 1 |",
+  "Summary Done: fixed parse() See PR #12 note: draft fn main() {} k v a 1",
+  "Summary Done: fixed parse() See PR #12 note: draft k v a 1",
+  "Summary Done: fixed…"
+ ],
+ [
+  "Opened https://github.com/acme/widgets/pull/42 for review.",
+  "Opened https://github.com/acme/widgets/pull/42 for review.",
+  "Opened https://github.com/acme/widgets/pull/42 for review.",
+  "Opened https://gith…"
+ ],
+ [
+  "the key is sk-ant-abcdefghijklmnop1234 ok",
+  "the key is sk-ant-abcdefghijklmnop1234 ok",
+  "the key is sk-ant-abcdefghijklmnop1234 ok",
+  "the key is sk-ant-a…"
+ ],
+ [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx…"
+ ],
+ [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx…"
+ ],
+ [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+  "xxxxxxxxxxxxxxxxxxx…"
+ ],
+ [
+  "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+  "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word",
+  "word word word word word word word word word word word word word word word word word word word word word word word word word word word word…",
+  "word word word word…"
+ ],
+ [
+  "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+  "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+  "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가…",
+  "가가가가가가가가가가가가가가가가가가가…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b c d",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b c d",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbb",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbb",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦tail",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦tail",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦tail",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦tail",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa🇰🇷🇯🇵 flags",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa🇰🇷🇯🇵 flags",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaé́ combining",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaé́ combining",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa한 jamo",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa한 jamo",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦",
+  "aaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦",
+  "aaaaaaaaaaaaaaaaaa👨‍👩‍👧‍👦",
+  "aaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaa🚇 metro",
+  "aaaaaaaaaaaaaaaaaaa🚇 metro",
+  "aaaaaaaaaaaaaaaaaaa🚇 metro",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaa👍🏽 skin",
+  "aaaaaaaaaaaaaaaaa👍🏽 skin",
+  "aaaaaaaaaaaaaaaaa👍🏽 skin",
+  "aaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaa\r\n crlf",
+  "aaaaaaaaaaaaaaaaaa crlf",
+  "aaaaaaaaaaaaaaaaaa crlf",
+  "aaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "aaaaaaaaaaaaaaaaaaa  spaces before the cut",
+  "aaaaaaaaaaaaaaaaaaa spaces before the cut",
+  "aaaaaaaaaaaaaaaaaaa spaces before the cut",
+  "aaaaaaaaaaaaaaaaaaa…"
+ ],
+ [
+  "**bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb**",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb…",
+  "bbbbbbbbbbbbbbbbbbb…"
+ ],
+ [
+  "[llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll](https://example.com)",
+  "llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
+  "lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll…",
+  "lllllllllllllllllll…"
+ ],
+ [
+  "```\ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n```tttttttttt",
+  "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc ```tttttttttt",
+  "tttttttttt",
+  "tttttttttt"
+ ],
+ [
+  "0 private use",
+  "private use",
+  "private use",
+  "private use"
+ ],
+ [
+  "0",
+  "",
+  "",
+  ""
+ ],
+ [
+  "\\* then 0",
+  "* then *",
+  "* then *",
+  "* then *"
+ ],
+ [
+  "tab\tin\ttext",
+  "tab in text",
+  "tab in text",
+  "tab in text"
+ ],
+ [
+  "trailing space   \n",
+  "trailing space",
+  "trailing space",
+  "trailing space"
+ ],
+ [
+  "\n\n\n",
+  "",
+  "",
+  ""
+ ],
+ [
+  "a​b zero width",
+  "a​b zero width",
+  "a​b zero width",
+  "a​b zero width"
+ ],
+ [
+  "a­b soft hyphen",
+  "a­b soft hyphen",
+  "a­b soft hyphen",
+  "a­b soft hyphen"
+ ]
+]

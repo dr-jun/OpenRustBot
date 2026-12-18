@@ -1,0 +1,27 @@
+[package]
+name = "checkpoints-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "The per-turn workspace checkpoints of OpenMausBot v0.1.177 (f02fb41, `server/checkpoints.ts`) in Rust: a shadow git repository per bot and folder, driven through the system `git` with `GIT_DIR`/`GIT_WORK_TREE` overrides, so the user's own `.git` is never read, written or locked"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["io-util", "macros", "process", "rt", "sync", "time"] }
+unicode-normalization = "0.1"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "process"] }
+
+[dev-dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

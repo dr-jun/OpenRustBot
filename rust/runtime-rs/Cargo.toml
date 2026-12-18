@@ -1,0 +1,24 @@
+[package]
+name = "openmausbot-runtime"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "OpenMausBot v0.1.177 (f02fb41) send idempotency, stop receipts and SSE replay/fanout in Rust"
+
+[features]
+default = ["http"]
+http = ["dep:axum"]
+
+[dependencies]
+axum = { version = "0.8", optional = true }
+futures-util = "0.3"
+ryu-js = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints.rust]
+unsafe_code = "forbid"

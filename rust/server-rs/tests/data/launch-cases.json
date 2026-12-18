@@ -1,0 +1,1648 @@
+{
+  "constants": {
+    "bashMaxTimeoutMs": 86400000,
+    "bashMaxTimeoutText": "86400000, which is 1440 minutes, unless a lower limit is set here",
+    "builtInsNoBotCanUse": [
+      "Workflow",
+      "ScheduleWakeup",
+      "ReportFindings",
+      "ListAgents"
+    ],
+    "claudeAccountEnvKeys": [
+      "CLAUDE_CODE_OAUTH_TOKEN",
+      "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
+      "CLAUDE_CODE_OAUTH_SCOPES",
+      "CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR",
+      "CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR",
+      "ANTHROPIC_API_KEY",
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "ANTHROPIC_CUSTOM_HEADERS",
+      "CLAUDE_CODE_USE_BEDROCK",
+      "CLAUDE_CODE_USE_VERTEX",
+      "CLAUDE_CODE_USE_FOUNDRY"
+    ],
+    "workspaceCredentialEnv": [
+      "XAI_API_KEY",
+      "MISTRAL_API_KEY",
+      "CEREBRAS_API_KEY",
+      "OMB_GROQ_API_KEY",
+      "OMB_GREENFERENCE_API_KEY",
+      "OMB_MODELGO_API_KEY",
+      "OMB_META_API_KEY",
+      "OMB_DEEPSEEK_API_KEY",
+      "OMB_ANTHROPIC_API_KEY",
+      "OMB_ANTHROPIC_API_URL",
+      "OMB_HOSTED_MODEL_TOKEN",
+      "OMB_HOSTED_MODELS",
+      "OPENAI_COMPAT_API_KEY",
+      "OPENAI_COMPAT_URL",
+      "OMB_OPENAI_API_KEY",
+      "OMB_OPENROUTER_API_KEY",
+      "BOX_TOKEN",
+      "OPENCODE_API_KEY",
+      "OMB_TTS_KEY",
+      "OMB_FISH_AUDIO_API_KEY",
+      "OMB_GEMINI_API_KEY",
+      "OMB_JEV_API_KEY",
+      "OMB_OPENROUTER_DECIDER_KEY",
+      "OMB_WORKERS_AI_TOKEN",
+      "OMB_CUSTOM_DECIDER_KEY",
+      "OMB_OPENAI_IMAGE_KEY",
+      "OMB_CUSTOM_IMAGE_KEY",
+      "OMB_GEMINI_IMAGE_KEY",
+      "OMB_OPENAI_LIVE_KEY",
+      "OMB_TREG_KEY",
+      "OMB_POSTIZ_API_KEY",
+      "COMPOSIO_API_KEY",
+      "OMB_COMPOSIO_BROKER_TOKEN",
+      "OMB_CLOUD_BOAT_TOKEN",
+      "OMB_CLOUD_VOICE_TOKEN",
+      "OMB_CLOUD_DECIDER_TOKEN",
+      "OMB_CLOUD_AI_TOKEN",
+      "OMB_CLOUD_X_TOKEN",
+      "OMB_CLOUD_HOSTING_TOKEN",
+      "OMB_CLOUD_CONNECTED_APPS_GRANT",
+      "OMB_BROWSER_CONNECTION",
+      "OMB_USER_DATA",
+      "OMB_BOAT_API"
+    ],
+    "controlPlaneEnv": [
+      "OMB_LICENSE_KEY",
+      "OMB_INSTALLATION_CREDENTIAL"
+    ],
+    "controlPlaneEnvPrefix": "OMB_CLOUD_",
+    "claudeOwnMemoryOff": {
+      "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+    },
+    "claudeFlagFloors": {
+      "--strict-mcp-config": [
+        1,
+        0,
+        60
+      ],
+      "--setting-sources": [
+        1,
+        0,
+        122
+      ],
+      "--autocompact": [
+        2,
+        1,
+        122
+      ],
+      "--system-prompt-snapshot": [
+        2,
+        1,
+        267
+      ],
+      "--restricted": [
+        2,
+        1,
+        257
+      ],
+      "--fork-session": [
+        2,
+        1,
+        0
+      ],
+      "--no-session-persistence": [
+        2,
+        1,
+        0
+      ],
+      "--tools": [
+        2,
+        1,
+        257
+      ]
+    },
+    "claudeReplayFloor": [
+      2,
+      1,
+      282
+    ]
+  },
+  "autoCompactCases": [
+    {
+      "raw": null,
+      "model": null,
+      "out": "200000"
+    },
+    {
+      "raw": "",
+      "model": "claude-sonnet-5",
+      "out": "200000"
+    },
+    {
+      "raw": "   ",
+      "model": "claude-opus-5-5[1m]",
+      "out": "1000000"
+    },
+    {
+      "raw": null,
+      "model": "CLAUDE-OPUS-5-5[1M]",
+      "out": "1000000"
+    },
+    {
+      "raw": "off",
+      "model": "claude-sonnet-5",
+      "out": null
+    },
+    {
+      "raw": "  OFF  ",
+      "model": "claude-opus-5-5[1m]",
+      "out": null
+    },
+    {
+      "raw": "auto",
+      "model": "claude-sonnet-5",
+      "out": "auto"
+    },
+    {
+      "raw": "  Auto\t",
+      "model": "claude-opus-5-5[1m]",
+      "out": "auto"
+    },
+    {
+      "raw": "50000",
+      "model": "claude-sonnet-5",
+      "out": "100000"
+    },
+    {
+      "raw": "99999.9",
+      "model": "claude-sonnet-5",
+      "out": "100000"
+    },
+    {
+      "raw": "100000",
+      "model": "claude-sonnet-5",
+      "out": "100000"
+    },
+    {
+      "raw": "250000.9",
+      "model": "claude-sonnet-5",
+      "out": "250000"
+    },
+    {
+      "raw": "1000000",
+      "model": "claude-sonnet-5",
+      "out": "1000000"
+    },
+    {
+      "raw": "2500000",
+      "model": "claude-sonnet-5",
+      "out": "1000000"
+    },
+    {
+      "raw": "0",
+      "model": "claude-sonnet-5",
+      "out": "200000"
+    },
+    {
+      "raw": "-50000",
+      "model": "claude-sonnet-5",
+      "out": "200000"
+    },
+    {
+      "raw": "NaN",
+      "model": "claude-sonnet-5",
+      "out": "200000"
+    },
+    {
+      "raw": "Infinity",
+      "model": "claude-opus-5-5[1m]",
+      "out": "1000000"
+    },
+    {
+      "raw": "not-a-number",
+      "model": "claude-sonnet-5",
+      "out": "200000"
+    },
+    {
+      "raw": "3e5",
+      "model": "claude-sonnet-5",
+      "out": "300000"
+    },
+    {
+      "raw": "0x30d40",
+      "model": "claude-sonnet-5",
+      "out": "200000"
+    }
+  ],
+  "versionParseCases": [
+    {
+      "input": "",
+      "out": null
+    },
+    {
+      "input": "2.1.232 (Claude Code)",
+      "out": [
+        2,
+        1,
+        232
+      ]
+    },
+    {
+      "input": "claude 2.1.282-beta.1",
+      "out": [
+        2,
+        1,
+        282
+      ]
+    },
+    {
+      "input": "1.0.60",
+      "out": [
+        1,
+        0,
+        60
+      ]
+    },
+    {
+      "input": "v0.9.10",
+      "out": [
+        0,
+        9,
+        10
+      ]
+    },
+    {
+      "input": "no version here",
+      "out": null
+    },
+    {
+      "input": "1.2",
+      "out": null
+    },
+    {
+      "input": "02.001.0122",
+      "out": [
+        2,
+        1,
+        122
+      ]
+    },
+    {
+      "input": "prefix 10.20.30 suffix 40.50.60",
+      "out": [
+        10,
+        20,
+        30
+      ]
+    }
+  ],
+  "versionSupportCases": [
+    {
+      "version": null,
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": true,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": true
+    },
+    {
+      "version": [
+        1,
+        0,
+        59
+      ],
+      "flags": {
+        "--strict-mcp-config": false,
+        "--setting-sources": false,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": false,
+        "--no-session-persistence": false,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        1,
+        0,
+        60
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": false,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": false,
+        "--no-session-persistence": false,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        1,
+        0,
+        121
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": false,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": false,
+        "--no-session-persistence": false,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        1,
+        0,
+        122
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": false,
+        "--no-session-persistence": false,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        0,
+        999
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": false,
+        "--no-session-persistence": false,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        0
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        121
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": false,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        122
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        232
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        256
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": false,
+        "--restricted": false,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": false
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        257
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": false,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        266
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": false,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        267
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": true,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        281
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": true,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": false
+    },
+    {
+      "version": [
+        2,
+        1,
+        282
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": true,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": true
+    },
+    {
+      "version": [
+        3,
+        0,
+        0
+      ],
+      "flags": {
+        "--strict-mcp-config": true,
+        "--setting-sources": true,
+        "--autocompact": true,
+        "--system-prompt-snapshot": true,
+        "--restricted": true,
+        "--fork-session": true,
+        "--no-session-persistence": true,
+        "--tools": true
+      },
+      "replaysUserMessages": true
+    }
+  ],
+  "unusableBuiltInsCases": [
+    {
+      "input": {
+        "isolated": true,
+        "listsTools": false,
+        "guest": false
+      },
+      "out": [
+        "Workflow",
+        "ScheduleWakeup",
+        "ReportFindings",
+        "ListAgents"
+      ]
+    },
+    {
+      "input": {
+        "isolated": false,
+        "listsTools": false,
+        "guest": false
+      },
+      "out": []
+    },
+    {
+      "input": {
+        "isolated": true,
+        "listsTools": true,
+        "guest": false
+      },
+      "out": []
+    },
+    {
+      "input": {
+        "isolated": true,
+        "listsTools": false,
+        "guest": true
+      },
+      "out": []
+    },
+    {
+      "input": {
+        "isolated": false,
+        "listsTools": true,
+        "guest": true
+      },
+      "out": []
+    }
+  ],
+  "toolSearchValueCases": [
+    {
+      "raw": null,
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "AUTO",
+      "value": "AUTO",
+      "on": true
+    },
+    {
+      "raw": "true",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "false",
+      "value": "false",
+      "on": false
+    },
+    {
+      "raw": "0",
+      "value": "0",
+      "on": false
+    },
+    {
+      "raw": "off",
+      "value": "off",
+      "on": false
+    },
+    {
+      "raw": "no",
+      "value": "no",
+      "on": false
+    },
+    {
+      "raw": "auto:0",
+      "value": "auto:0",
+      "on": true
+    },
+    {
+      "raw": "auto:1",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:10",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:99",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:100",
+      "value": "auto:100",
+      "on": false
+    },
+    {
+      "raw": "auto:101",
+      "value": "auto:101",
+      "on": false
+    },
+    {
+      "raw": "auto:-1",
+      "value": "auto:-1",
+      "on": true
+    },
+    {
+      "raw": "auto:1e1",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:1e2",
+      "value": "auto:1e2",
+      "on": false
+    },
+    {
+      "raw": "auto:1.5e1",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:1.5e0",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:1_000",
+      "value": "auto:1_000",
+      "on": false
+    },
+    {
+      "raw": "auto:1,000",
+      "value": "auto:1,000",
+      "on": false
+    },
+    {
+      "raw": "auto:1 000",
+      "value": "auto:1 000",
+      "on": false
+    },
+    {
+      "raw": "auto:1 000",
+      "value": "auto:1 000",
+      "on": false
+    },
+    {
+      "raw": "auto:1 000",
+      "value": "auto:1 000",
+      "on": false
+    },
+    {
+      "raw": "auto:12px",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:abc",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:  50  ",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:1_00",
+      "value": "true",
+      "on": true
+    },
+    {
+      "raw": "auto:1_000,000",
+      "value": "true",
+      "on": true
+    }
+  ],
+  "stripWorkspaceCredentialEnvCase": {
+    "input": {
+      "KEEP_ME": "1",
+      "OMB_CLOUDFLARED_PATH": "/usr/local/bin/cloudflared",
+      "OMB_LICENSE_KEY": "lic",
+      "omb_license_key": "lic-lower",
+      "OMB_INSTALLATION_CREDENTIAL": "cred",
+      "OMB_CLOUD_ANYTHING": "secret",
+      "omb_cloud_lower": "secret2",
+      "OMB_USER_DATA": "/tmp/ud",
+      "XAI_API_KEY": "xai",
+      "BOX_TOKEN": "box",
+      "OMB_ANTHROPIC_API_KEY": "anth",
+      "ANTHROPIC_API_KEY": "stays-after-workspace-strip"
+    },
+    "out": {
+      "KEEP_ME": "1",
+      "OMB_CLOUDFLARED_PATH": "/usr/local/bin/cloudflared",
+      "ANTHROPIC_API_KEY": "stays-after-workspace-strip"
+    }
+  },
+  "withBotSettingsCases": [
+    {
+      "bot": {},
+      "own": {
+        "env": {
+          "ENABLE_TOOL_SEARCH": "true",
+          "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+        },
+        "claudeMdExcludes": [
+          "/home/u/.claude/CLAUDE.md",
+          "/home/u/.claude/rules/**"
+        ]
+      },
+      "out": {
+        "env": {
+          "ENABLE_TOOL_SEARCH": "true",
+          "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+        },
+        "claudeMdExcludes": [
+          "/home/u/.claude/CLAUDE.md",
+          "/home/u/.claude/rules/**"
+        ]
+      }
+    },
+    {
+      "bot": {
+        "env": {
+          "FOO": "bar",
+          "ENABLE_TOOL_SEARCH": "false"
+        },
+        "permissions": {
+          "allow": [
+            "Bash(ls:*)"
+          ]
+        }
+      },
+      "own": {
+        "env": {
+          "ENABLE_TOOL_SEARCH": "true",
+          "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+        },
+        "claudeMdExcludes": [
+          "/home/u/.claude/CLAUDE.md",
+          "/home/u/.claude/rules/**"
+        ]
+      },
+      "out": {
+        "env": {
+          "FOO": "bar",
+          "ENABLE_TOOL_SEARCH": "true",
+          "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+        },
+        "permissions": {
+          "allow": [
+            "Bash(ls:*)"
+          ]
+        },
+        "claudeMdExcludes": [
+          "/home/u/.claude/CLAUDE.md",
+          "/home/u/.claude/rules/**"
+        ]
+      }
+    },
+    {
+      "bot": {
+        "claudeMdExcludes": [
+          "/a",
+          "/b"
+        ],
+        "enabledPlugins": {
+          "p@m": true
+        }
+      },
+      "own": {
+        "claudeMdExcludes": [
+          "/b",
+          "/c"
+        ],
+        "env": {
+          "ENABLE_TOOL_SEARCH": "true"
+        }
+      },
+      "out": {
+        "claudeMdExcludes": [
+          "/a",
+          "/b",
+          "/c"
+        ],
+        "enabledPlugins": {
+          "p@m": true
+        },
+        "env": {
+          "ENABLE_TOOL_SEARCH": "true"
+        }
+      }
+    },
+    {
+      "bot": {
+        "hooks": {
+          "PostToolUse": [
+            {
+              "matcher": "Write",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo bot-own"
+                }
+              ]
+            }
+          ],
+          "PreCompact": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo bot-compact"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "own": {
+        "hooks": {
+          "PostToolUse": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 60,
+                  "async": true
+                }
+              ]
+            }
+          ],
+          "PostToolUseFailure": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 5
+                }
+              ]
+            }
+          ],
+          "PreCompact": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 5
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "compact",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "out": {
+        "hooks": {
+          "PostToolUse": [
+            {
+              "matcher": "Write",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo bot-own"
+                }
+              ]
+            },
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 60,
+                  "async": true
+                }
+              ]
+            }
+          ],
+          "PreCompact": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo bot-compact"
+                }
+              ]
+            },
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 5
+                }
+              ]
+            }
+          ],
+          "PostToolUseFailure": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 5
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "compact",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "'/bin/orb' 'omb-hook'",
+                  "timeout": 5
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bot": {
+        "hooks": {
+          "PreCompact": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo same",
+                  "timeout": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "own": {
+        "hooks": {
+          "PreCompact": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo same",
+                  "timeout": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "out": {
+        "hooks": {
+          "PreCompact": [
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo same",
+                  "timeout": 5
+                }
+              ]
+            },
+            {
+              "matcher": "",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo same",
+                  "timeout": 5
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "botSettingsForCases": {
+    "filtered": {
+      "hooks": {
+        "PostToolUse": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "echo hi"
+              }
+            ]
+          }
+        ]
+      },
+      "enabledPlugins": {
+        "okBool": true,
+        "okArr": [
+          "a",
+          "b"
+        ]
+      },
+      "extraKnownMarketplaces": {
+        "m1": {
+          "source": "x"
+        }
+      },
+      "permissions": {
+        "allow": [
+          "Read"
+        ],
+        "deny": [
+          "Bash"
+        ]
+      },
+      "env": {
+        "BOT_ONLY": "v1"
+      }
+    },
+    "sameCwd": {},
+    "symlink": {}
+  },
+  "toolSearchPrecedence": {
+    "fromUser": "false",
+    "fromProject": "auto:100",
+    "fromCwdLocal": "true",
+    "fromRepoLocal": "0"
+  },
+  "hookSettingsCases": [
+    {
+      "exe": "/usr/local/bin/node",
+      "arg": "omb-hook",
+      "win": false,
+      "out": {
+        "PostToolUse": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' 'omb-hook'",
+                "timeout": 60,
+                "async": true
+              }
+            ]
+          }
+        ],
+        "PostToolUseFailure": [
+          {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' 'omb-hook'",
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "PreCompact": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' 'omb-hook'",
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "compact",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' 'omb-hook'",
+                "timeout": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "exe": "/usr/local/bin/node",
+      "arg": "/tmp/path with 'quote'/omb-hook.ts",
+      "win": false,
+      "out": {
+        "PostToolUse": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' '/tmp/path with '\\''quote'\\''/omb-hook.ts'",
+                "timeout": 60,
+                "async": true
+              }
+            ]
+          }
+        ],
+        "PostToolUseFailure": [
+          {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' '/tmp/path with '\\''quote'\\''/omb-hook.ts'",
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "PreCompact": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' '/tmp/path with '\\''quote'\\''/omb-hook.ts'",
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "compact",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "'/usr/local/bin/node' '/tmp/path with '\\''quote'\\''/omb-hook.ts'",
+                "timeout": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "exe": "/usr/local/bin/node",
+      "arg": "C:\\Program Files\\omb-hook.ts",
+      "win": true,
+      "out": {
+        "PostToolUse": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "/usr/local/bin/node",
+                "args": [
+                  "C:\\Program Files\\omb-hook.ts"
+                ],
+                "timeout": 60,
+                "async": true
+              }
+            ]
+          }
+        ],
+        "PostToolUseFailure": [
+          {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "/usr/local/bin/node",
+                "args": [
+                  "C:\\Program Files\\omb-hook.ts"
+                ],
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "PreCompact": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "/usr/local/bin/node",
+                "args": [
+                  "C:\\Program Files\\omb-hook.ts"
+                ],
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "compact",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "/usr/local/bin/node",
+                "args": [
+                  "C:\\Program Files\\omb-hook.ts"
+                ],
+                "timeout": 5
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shellTimeoutCases": [
+    {
+      "payload": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ffmpeg -i talk.mp3 talk.wav"
+        },
+        "error": "Exit code 143\nCommand timed out after 2m 0s"
+      },
+      "out": {
+        "ok": true,
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUseFailure",
+          "additionalContext": "That command hit the shell time limit and its output was lost. Do not rerun it the same way. If it needs longer, rerun it with a larger `timeout` (in milliseconds, up to 86400000, which is 1440 minutes, unless a lower limit is set here) and keep it in the foreground until it exits. Split very long media jobs into shorter pieces."
+        }
+      }
+    },
+    {
+      "payload": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "find / -iname 'ggml-*.bin'"
+        },
+        "error": "Exit code 143\nCommand timed out after 2m 0s"
+      },
+      "out": {
+        "ok": true,
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUseFailure",
+          "additionalContext": "That command hit the shell time limit and its output was lost. Do not rerun it the same way. Do not search the whole disk: use `mdfind -name <name>` on macOS, or `find` in a specific folder (your workspace, home, /Applications) with -maxdepth."
+        }
+      }
+    },
+    {
+      "payload": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "echo x; sudo find / -name foo"
+        },
+        "error": "Command timed out after 10s"
+      },
+      "out": {
+        "ok": true,
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUseFailure",
+          "additionalContext": "That command hit the shell time limit and its output was lost. Do not rerun it the same way. Do not search the whole disk: use `mdfind -name <name>` on macOS, or `find` in a specific folder (your workspace, home, /Applications) with -maxdepth."
+        }
+      }
+    },
+    {
+      "payload": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "find /tmp -maxdepth 2"
+        },
+        "error": "Command timed out after 10s"
+      },
+      "out": {
+        "ok": true,
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUseFailure",
+          "additionalContext": "That command hit the shell time limit and its output was lost. Do not rerun it the same way. If it needs longer, rerun it with a larger `timeout` (in milliseconds, up to 86400000, which is 1440 minutes, unless a lower limit is set here) and keep it in the foreground until it exits. Split very long media jobs into shorter pieces."
+        }
+      }
+    },
+    {
+      "payload": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "false"
+        },
+        "error": "Exit code 1"
+      },
+      "out": {
+        "ok": true,
+        "ignored": "tool failure without a hint"
+      }
+    },
+    {
+      "payload": {
+        "tool_name": "Read",
+        "tool_input": {
+          "command": "find /"
+        },
+        "error": "Command timed out after 2m 0s"
+      },
+      "out": {
+        "ok": true,
+        "ignored": "tool failure without a hint"
+      }
+    },
+    {
+      "payload": {
+        "tool_name": "Bash",
+        "tool_input": null,
+        "error": "Command timed out after 1m"
+      },
+      "out": {
+        "ok": true,
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUseFailure",
+          "additionalContext": "That command hit the shell time limit and its output was lost. Do not rerun it the same way. If it needs longer, rerun it with a larger `timeout` (in milliseconds, up to 86400000, which is 1440 minutes, unless a lower limit is set here) and keep it in the foreground until it exits. Split very long media jobs into shorter pieces."
+        }
+      }
+    }
+  ],
+  "internalBodyRefusalCases": [
+    {
+      "body": {
+        "botId": "b1",
+        "threadId": "t1"
+      },
+      "botId": "b1",
+      "threadId": "t1",
+      "out": null
+    },
+    {
+      "body": {
+        "fromBotId": "b2",
+        "threadId": "t1"
+      },
+      "botId": "b1",
+      "threadId": "t1",
+      "out": {
+        "status": 403,
+        "error": "the internal capability belongs to a different bot"
+      }
+    },
+    {
+      "body": {
+        "botId": "b2"
+      },
+      "botId": "b1",
+      "threadId": "t1",
+      "out": {
+        "status": 403,
+        "error": "the internal capability belongs to a different bot"
+      }
+    },
+    {
+      "body": {
+        "botId": null
+      },
+      "botId": "b1",
+      "threadId": "t1",
+      "out": {
+        "status": 403,
+        "error": "the internal capability belongs to a different bot"
+      }
+    },
+    {
+      "body": {
+        "botId": 123
+      },
+      "botId": "123",
+      "threadId": "t1",
+      "out": null
+    },
+    {
+      "body": {
+        "fromThreadId": "t2"
+      },
+      "botId": "b1",
+      "threadId": "t1",
+      "out": {
+        "status": 403,
+        "error": "the internal capability belongs to a different conversation"
+      }
+    },
+    {
+      "body": {
+        "threadId": 99
+      },
+      "botId": "b1",
+      "threadId": "t1",
+      "out": {
+        "status": 403,
+        "error": "the internal capability belongs to a different conversation"
+      }
+    },
+    {
+      "body": [
+        1,
+        2,
+        3
+      ],
+      "botId": "b1",
+      "threadId": "t1",
+      "out": null
+    },
+    {
+      "body": "text",
+      "botId": "b1",
+      "threadId": "t1",
+      "out": null
+    },
+    {
+      "body": null,
+      "botId": "b1",
+      "threadId": "t1",
+      "out": null
+    }
+  ],
+  "spillCases": [
+    {
+      "key": "t1:turn1:tu-1",
+      "text": "short text",
+      "max": 10,
+      "full": true,
+      "content": "short text"
+    },
+    {
+      "key": "t1:turn1:tu-2",
+      "text": "exactlen10",
+      "max": 10,
+      "full": true,
+      "content": "exactlen10"
+    },
+    {
+      "key": "t1:turn1:tu-3",
+      "text": "0123456789abcdef",
+      "max": 10,
+      "full": false,
+      "content": "0123456789\n[… 6 more characters omitted]"
+    },
+    {
+      "key": "t1:turn1:tu-4",
+      "text": "a🚇bcdef",
+      "max": 4,
+      "full": false,
+      "content": "a🚇b\n[… 4 more characters omitted]"
+    }
+  ],
+  "digestHookCases": {
+    "fullDigest": {
+      "turnId": "T1",
+      "botId": "B1",
+      "threadId": "TH1",
+      "at": 1795575734878,
+      "durationMs": 42,
+      "tools": [
+        {
+          "name": "Bash",
+          "count": 1,
+          "failed": 0,
+          "sample": "echo hi"
+        },
+        {
+          "name": "Read",
+          "count": 1,
+          "failed": 1,
+          "sample": "a.ts"
+        }
+      ],
+      "toolCalls": 2,
+      "memory": [],
+      "reply": "All good.",
+      "hookCoverage": "full"
+    },
+    "fullPromptLine": "[What Helper did in an earlier turn: · tools: Bash ×1, Read ×1 (1 failed) · reply: All good.]",
+    "previewPromptLine": "[What Helper did in an earlier turn: · tools: Bash ×1 (from tool previews) · reply: Done.]",
+    "lateCompleted": {
+      "id": "d1",
+      "digest": {
+        "turnId": "T1",
+        "botId": "B1",
+        "threadId": "TH1",
+        "at": 1795575734878,
+        "durationMs": 42,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 1,
+            "failed": 0,
+            "sample": "echo hi"
+          }
+        ],
+        "toolCalls": 1,
+        "memory": [],
+        "reply": "Done.",
+        "hookCoverage": "full"
+      },
+      "text": "[digest] · tools: Bash ×1 · reply: Done."
+    }
+  }
+}

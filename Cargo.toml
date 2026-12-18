@@ -1,0 +1,22 @@
+# OpenRustBot — 100% Pure Rust AI Agent Operating System & Native Desktop App.
+# Zero Electron, zero Node.js, zero WebView, zero JavaScript.
+[workspace]
+resolver = "3"
+members = [
+  "rust/app",
+  "rust/storage-rs",
+  "rust/runtime-rs",
+  "rust/server-rs",
+  "rust/data-dir-lease-rs",
+  "rust/doctor-rs",
+  "rust/auth-rs",
+  "rust/desktop-ui",
+  "rust/pairing-code-rs",
+  "rust/mention-boundary-rs",
+  "rust/approval-mode-rs",
+  "rust/pairing-link-rs",
+  "rust/checkpoints-rs",
+]
+
+[profile.release]
+lto = true

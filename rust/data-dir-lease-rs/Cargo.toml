@@ -1,0 +1,21 @@
+[package]
+name = "data-dir-lease-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "The data-directory lease of OpenMausBot v0.1.177 (f02fb41) in Rust: one live server per data directory, in the record format and protocol of `electron/data-dir-lease.mjs`, so either program respects and recovers the other's lease"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "process", "system", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

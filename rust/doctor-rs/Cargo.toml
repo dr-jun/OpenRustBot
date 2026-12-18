@@ -1,0 +1,22 @@
+[package]
+name = "doctor-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "The data-folder doctor of OpenMausBot v0.1.177 (f02fb41, `server/doctor`) in Rust: nine checks of a server's data folder, the repairs that cannot lose data, the copies kept before each, the run at a version's first start and the `doctor --data` report"
+
+[dependencies]
+rusqlite = { version = "0.35", features = ["bundled"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+uuid = { version = "1", features = ["v4"] }
+data-dir-lease-rs = { path = "../data-dir-lease-rs" }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "process", "fs"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

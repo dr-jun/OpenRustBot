@@ -1,0 +1,84 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "launch-isolated-server",
+  "commands": [],
+  "units": [
+    {
+      "name": "pairing-code",
+      "crate": "pairing-code-rs",
+      "path": "../pairing-code-rs",
+      "commands": [],
+      "routes": [
+        "POST /api/auth/pair"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_PAIRING_CODE"
+    },
+    {
+      "name": "mention-boundary",
+      "crate": "mention-boundary-rs",
+      "path": "../mention-boundary-rs",
+      "commands": [],
+      "routes": [
+        "POST /api/stop-line"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_MENTION_BOUNDARY"
+    },
+    {
+      "name": "openmausbot-storage",
+      "crate": "openmausbot-storage",
+      "path": "../storage-rs",
+      "commands": [],
+      "routes": [
+        "GET /api/search",
+        "GET /api/threads/{id}/messages"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_OPENMAUSBOT_STORAGE"
+    },
+    {
+      "name": "openrustbot-server",
+      "crate": "openrustbot-server",
+      "path": "../server-rs",
+      "commands": [],
+      "routes": [
+        "GET /api/bots",
+        "POST /api/bots",
+        "GET /api/bots/{id}",
+        "PATCH /api/bots/{id}",
+        "DELETE /api/bots/{id}",
+        "POST /api/bots/{id}/tasks",
+        "PATCH /api/bots/{id}/tasks/{thread}",
+        "POST /api/bots/{id}/tasks/{thread}",
+        "DELETE /api/bots/{id}/tasks/{thread}",
+        "POST /api/bots/{id}/tasks/delete",
+        "POST /api/bots/{id}/tasks/{thread}/forks",
+        "POST /api/bots/{id}/messages",
+        "POST /api/bots/{id}/interrupt",
+        "GET /api/events",
+        "GET /api/notifications",
+        "POST /api/notifications/read-all",
+        "POST /api/notifications/{id}/read"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_OPENRUSTBOT_SERVER"
+    }
+  ],
+  "kind": "http",
+  "routes": [
+    "GET /api/health",
+    "GET /api/edition",
+    "GET /api/bots",
+    "POST /api/bots",
+    "POST /api/auth/pair",
+    "POST /api/stop-line",
+    "GET /api/seats",
+    "GET /api/web-panels",
+    "GET /api/search",
+    "GET /api/this-route-does-not-exist",
+    "GET /api/notifications",
+    "PATCH /api/bots/BOT_ID",
+    "PATCH /api/bots/BOT_ID/tasks/THREAD_ID",
+    "POST /api/live/session",
+    "GET /api/live/call",
+    "POST /api/live/call/end",
+    "GET /api/threads/THREAD_ID/messages"
+  ]
+}

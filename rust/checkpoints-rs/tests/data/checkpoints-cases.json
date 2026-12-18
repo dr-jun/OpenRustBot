@@ -1,0 +1,2332 @@
+{
+ "source": "OpenMausBot v0.1.177 (f02fb41): server/checkpoints.ts, server/job-slots.ts, node:path, node:fs",
+ "platform": "darwin",
+ "caseInsensitive": true,
+ "baseEnv": {
+  "PATH": "/usr/bin:/bin",
+  "HOME": "/home/recorded",
+  "LANG": "C",
+  "EMPTY": "",
+  "UNICODE_한글": "값 😀",
+  "git_lowercase": "kept",
+  "GITHUB_TOKEN": "kept: not in the GIT_ namespace",
+  "GIT": "kept: no underscore",
+  "GIT_DIR": "/evil/.git",
+  "GIT_WORK_TREE": "/evil",
+  "GIT_INDEX_FILE": "/evil/index",
+  "GIT_COMMON_DIR": "/evil/common",
+  "GIT_CONFIG_COUNT": "1",
+  "GIT_CONFIG_KEY_0": "core.hooksPath",
+  "GIT_CONFIG_VALUE_0": "/evil/hooks",
+  "GIT_AUTHOR_DATE": "1500000000 +0000",
+  "GIT_SSH_COMMAND": "evil",
+  "GIT_": "cleared too"
+ },
+ "constants": {
+  "CHECKPOINTS_DIR": "/omb-record-data/checkpoints",
+  "GC_EVERY_COMMITS": 25,
+  "FAILURES_BEFORE_OFF": 3,
+  "EXCLUDES": "# OpenMausBot checkpoint excludes — never snapshotted\n.git/\n.svn/\n.hg/\n.openmausbot-secrets/\nnode_modules/\nbower_components/\n.pnpm-store/\n.venv/\nvenv/\n.direnv/\n__pycache__/\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n.tox/\n.gradle/\nPods/\ndist/\nbuild/\nout/\n.next/\n.nuxt/\n.output/\n.svelte-kit/\ntarget/\ncoverage/\n.cache/\n.parcel-cache/\n.turbo/\n.vite/\n.terraform/\n*.log\nlogs/\n*.tmp\n*.swp\n.DS_Store\nThumbs.db\n*.env*\n.env\n.env.*\n*.pem\n*.key\n*.jpg\n*.jpeg\n*.png\n*.gif\n*.bmp\n*.tiff\n*.webp\n*.ico\n*.icns\n*.psd\n*.mp3\n*.wav\n*.flac\n*.ogg\n*.mp4\n*.mov\n*.avi\n*.mkv\n*.webm\n*.zip\n*.tar\n*.gz\n*.tgz\n*.bz2\n*.xz\n*.7z\n*.rar\n*.jar\n*.iso\n*.dmg\n*.sqlite\n*.sqlite3\n*.db\n*.parquet\n*.onnx\n*.safetensors\n*.gguf\n",
+  "GITCONFIG": "[commit]\n\tgpgsign = false\n[core]\n\tautocrlf = false\n[gc]\n\tauto = 0\n",
+  "GIT_TIMEOUT_MS": 120000,
+  "GC_LOOSE_OBJECTS": 6700,
+  "GC_NEW_DATA_KIB": 262144,
+  "STALE_LOCK_MS": 5000,
+  "SHORT_LOCKS": [
+   "HEAD.lock",
+   "packed-refs.lock",
+   "config.lock",
+   "gc.pid.lock",
+   "refs/heads/main.lock"
+  ],
+  "LIVE_REFS": "refs/omb-live/",
+  "INDEX_POINTER": "omb-index",
+  "COLLECTING": "omb-collecting",
+  "CACHE_TAG": "CACHEDIR.TAG",
+  "TAG_LISTING": [
+   "ls-files",
+   "--cached",
+   "--others",
+   "--exclude-standard",
+   "-z",
+   "--",
+   "**/CACHEDIR.TAG"
+  ],
+  "STAGED_LISTING": [
+   "ls-files",
+   "--stage",
+   "-z"
+  ],
+  "IGNORED_LISTING": [
+   "ls-files",
+   "--cached",
+   "--ignored",
+   "--exclude-standard",
+   "-z"
+  ],
+  "WHOLE_PROJECT": {
+   "GIT_CONFIG_COUNT": "1",
+   "GIT_CONFIG_KEY_0": "core.bigFileThreshold",
+   "GIT_CONFIG_VALUE_0": "1"
+  },
+  "checkpointGitSlots": 4
+ },
+ "pathCases": {
+  "resolve": [
+   {
+    "args": [
+     "/a/b/../c/./d/"
+    ],
+    "out": "/a/c/d"
+   },
+   {
+    "args": [
+     "/a",
+     "/b",
+     "c"
+    ],
+    "out": "/b/c"
+   },
+   {
+    "args": [
+     "/"
+    ],
+    "out": "/"
+   },
+   {
+    "args": [
+     "/.."
+    ],
+    "out": "/"
+   },
+   {
+    "args": [
+     "/a//b///c"
+    ],
+    "out": "/a/b/c"
+   },
+   {
+    "args": [
+     "/a/b/c/../../.."
+    ],
+    "out": "/"
+   },
+   {
+    "args": [
+     "/a/..."
+    ],
+    "out": "/a/..."
+   },
+   {
+    "args": [
+     "/a/.../b"
+    ],
+    "out": "/a/.../b"
+   },
+   {
+    "args": [
+     "/a/b/.hidden/../x"
+    ],
+    "out": "/a/b/x"
+   },
+   {
+    "args": [
+     "/한글/😀/../é"
+    ],
+    "out": "/한글/é"
+   },
+   {
+    "args": [
+     "/a",
+     "",
+     "b"
+    ],
+    "out": "/a/b"
+   },
+   {
+    "args": [
+     "/a/",
+     "../..",
+     "c"
+    ],
+    "out": "/c"
+   },
+   {
+    "args": [
+     "/a/b",
+     "./c/"
+    ],
+    "out": "/a/b/c"
+   },
+   {
+    "args": [
+     "/ a /b "
+    ],
+    "out": "/ a /b "
+   },
+   {
+    "args": [
+     "/a/..b/..c/.."
+    ],
+    "out": "/a/..b"
+   },
+   {
+    "args": [
+     "/a/b/..",
+     ".."
+    ],
+    "out": "/"
+   }
+  ],
+  "join": [
+   {
+    "args": [
+     "/a",
+     "b",
+     "../c"
+    ],
+    "out": "/a/c"
+   },
+   {
+    "args": [
+     "/a",
+     "",
+     "b/"
+    ],
+    "out": "/a/b/"
+   },
+   {
+    "args": [
+     "",
+     ""
+    ],
+    "out": "."
+   },
+   {
+    "args": [
+     "a",
+     "..",
+     ".."
+    ],
+    "out": ".."
+   },
+   {
+    "args": [
+     "/a/",
+     "/b/"
+    ],
+    "out": "/a/b/"
+   },
+   {
+    "args": [
+     "/",
+     ".git"
+    ],
+    "out": "/.git"
+   },
+   {
+    "args": [
+     "/x",
+     "refs/omb-live/"
+    ],
+    "out": "/x/refs/omb-live/"
+   },
+   {
+    "args": [
+     "/x",
+     "refs/omb-live/",
+     "a.lock"
+    ],
+    "out": "/x/refs/omb-live/a.lock"
+   },
+   {
+    "args": [
+     "/x",
+     "sub/cache/",
+     "CACHEDIR.TAG"
+    ],
+    "out": "/x/sub/cache/CACHEDIR.TAG"
+   },
+   {
+    "args": [
+     "/x",
+     "",
+     "CACHEDIR.TAG"
+    ],
+    "out": "/x/CACHEDIR.TAG"
+   },
+   {
+    "args": [
+     "/a",
+     "..",
+     "..",
+     "b"
+    ],
+    "out": "/b"
+   },
+   {
+    "args": [
+     "./a",
+     "b"
+    ],
+    "out": "a/b"
+   },
+   {
+    "args": [
+     "a/",
+     ""
+    ],
+    "out": "a/"
+   },
+   {
+    "args": [
+     "/x",
+     "../../y",
+     "k"
+    ],
+    "out": "/y/k"
+   }
+  ],
+  "dirname": [
+   {
+    "arg": "/a/b/c",
+    "out": "/a/b"
+   },
+   {
+    "arg": "/a",
+    "out": "/"
+   },
+   {
+    "arg": "a",
+    "out": "."
+   },
+   {
+    "arg": "/a/b/",
+    "out": "/a"
+   },
+   {
+    "arg": "/",
+    "out": "/"
+   },
+   {
+    "arg": "",
+    "out": "."
+   },
+   {
+    "arg": "//a",
+    "out": "//"
+   },
+   {
+    "arg": "/a//b",
+    "out": "/a/"
+   },
+   {
+    "arg": "a/b",
+    "out": "a"
+   },
+   {
+    "arg": "/a/b///",
+    "out": "/a"
+   }
+  ],
+  "normalize": [
+   {
+    "arg": "",
+    "out": "."
+   },
+   {
+    "arg": "/",
+    "out": "/"
+   },
+   {
+    "arg": "a/../..",
+    "out": ".."
+   },
+   {
+    "arg": "/a/./b/",
+    "out": "/a/b/"
+   },
+   {
+    "arg": "./",
+    "out": "./"
+   },
+   {
+    "arg": "a//b/",
+    "out": "a/b/"
+   },
+   {
+    "arg": "/..",
+    "out": "/"
+   },
+   {
+    "arg": "../a/..",
+    "out": ".."
+   }
+  ],
+  "isAbsolute": [
+   {
+    "arg": "",
+    "out": false
+   },
+   {
+    "arg": "/",
+    "out": true
+   },
+   {
+    "arg": "a",
+    "out": false
+   },
+   {
+    "arg": "./a",
+    "out": false
+   },
+   {
+    "arg": "/a",
+    "out": true
+   },
+   {
+    "arg": "~",
+    "out": false
+   },
+   {
+    "arg": "C:\\a",
+    "out": false
+   }
+  ]
+ },
+ "shadowDirCases": [
+  {
+   "bot": "bot-a",
+   "cwd": "/work/proj",
+   "out": "/omb-record-data/checkpoints/bot-a/277ae841cc3b5609"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/work/proj/",
+   "out": "/omb-record-data/checkpoints/bot-a/277ae841cc3b5609"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/work/proj/../proj",
+   "out": "/omb-record-data/checkpoints/bot-a/277ae841cc3b5609"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/work//proj",
+   "out": "/omb-record-data/checkpoints/bot-a/277ae841cc3b5609"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/work/Proj",
+   "out": "/omb-record-data/checkpoints/bot-a/be5c9ba4fb7824d8"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/",
+   "out": "/omb-record-data/checkpoints/bot-a/8a5edab282632443"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/한글 폴더/😀",
+   "out": "/omb-record-data/checkpoints/bot-a/be18ac2796fe1bf5"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/a b/c#d",
+   "out": "/omb-record-data/checkpoints/bot-a/e1b4432a3fb8352d"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/work/proj/.",
+   "out": "/omb-record-data/checkpoints/bot-a/277ae841cc3b5609"
+  },
+  {
+   "bot": "bot-a",
+   "cwd": "/x/../../y",
+   "out": "/omb-record-data/checkpoints/bot-a/3c46b5381c05ed09"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/work/proj",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/277ae841cc3b5609"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/work/proj/",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/277ae841cc3b5609"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/work/proj/../proj",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/277ae841cc3b5609"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/work//proj",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/277ae841cc3b5609"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/work/Proj",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/be5c9ba4fb7824d8"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/8a5edab282632443"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/한글 폴더/😀",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/be18ac2796fe1bf5"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/a b/c#d",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/e1b4432a3fb8352d"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/work/proj/.",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/277ae841cc3b5609"
+  },
+  {
+   "bot": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "cwd": "/x/../../y",
+   "out": "/omb-record-data/checkpoints/0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01/3c46b5381c05ed09"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/work/proj",
+   "out": "/omb-record-data/checkpoints/한글/277ae841cc3b5609"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/work/proj/",
+   "out": "/omb-record-data/checkpoints/한글/277ae841cc3b5609"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/work/proj/../proj",
+   "out": "/omb-record-data/checkpoints/한글/277ae841cc3b5609"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/work//proj",
+   "out": "/omb-record-data/checkpoints/한글/277ae841cc3b5609"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/work/Proj",
+   "out": "/omb-record-data/checkpoints/한글/be5c9ba4fb7824d8"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/",
+   "out": "/omb-record-data/checkpoints/한글/8a5edab282632443"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/한글 폴더/😀",
+   "out": "/omb-record-data/checkpoints/한글/be18ac2796fe1bf5"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/a b/c#d",
+   "out": "/omb-record-data/checkpoints/한글/e1b4432a3fb8352d"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/work/proj/.",
+   "out": "/omb-record-data/checkpoints/한글/277ae841cc3b5609"
+  },
+  {
+   "bot": "한글",
+   "cwd": "/x/../../y",
+   "out": "/omb-record-data/checkpoints/한글/3c46b5381c05ed09"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/work/proj",
+   "out": "/omb-record-data/checkpoints/a b/277ae841cc3b5609"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/work/proj/",
+   "out": "/omb-record-data/checkpoints/a b/277ae841cc3b5609"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/work/proj/../proj",
+   "out": "/omb-record-data/checkpoints/a b/277ae841cc3b5609"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/work//proj",
+   "out": "/omb-record-data/checkpoints/a b/277ae841cc3b5609"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/work/Proj",
+   "out": "/omb-record-data/checkpoints/a b/be5c9ba4fb7824d8"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/",
+   "out": "/omb-record-data/checkpoints/a b/8a5edab282632443"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/한글 폴더/😀",
+   "out": "/omb-record-data/checkpoints/a b/be18ac2796fe1bf5"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/a b/c#d",
+   "out": "/omb-record-data/checkpoints/a b/e1b4432a3fb8352d"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/work/proj/.",
+   "out": "/omb-record-data/checkpoints/a b/277ae841cc3b5609"
+  },
+  {
+   "bot": "a b",
+   "cwd": "/x/../../y",
+   "out": "/omb-record-data/checkpoints/a b/3c46b5381c05ed09"
+  }
+ ],
+ "liveRefCases": [
+  {
+   "pin": "",
+   "out": "refs/omb-live/e3b0c44298fc1c14"
+  },
+  {
+   "pin": "p1",
+   "out": "refs/omb-live/f64551fcd6f07823"
+  },
+  {
+   "pin": "drain",
+   "out": "refs/omb-live/510345478efc1edf"
+  },
+  {
+   "pin": "0d9f6a4e-1c2b-4f7a-9e3d-5b6c7d8e9f01",
+   "out": "refs/omb-live/012ca65802bbfeb2"
+  },
+  {
+   "pin": "한글 😀",
+   "out": "refs/omb-live/292f57f5d19d8ac2"
+  },
+  {
+   "pin": "a\nb",
+   "out": "refs/omb-live/7e18f737311b2dc3"
+  },
+  {
+   "pin": " ",
+   "out": "refs/omb-live/36a9e7f1c95b82ff"
+  }
+ ],
+ "commitHashCases": [
+  {
+   "text": "0123456789abcdef0123456789abcdef01234567",
+   "out": true
+  },
+  {
+   "text": "0123456789ABCDEF0123456789ABCDEF01234567",
+   "out": false
+  },
+  {
+   "text": "0123456789abcdef0123456789abcdef0123456",
+   "out": false
+  },
+  {
+   "text": "0123456789abcdef0123456789abcdef012345678",
+   "out": false
+  },
+  {
+   "text": "0123456789abcdef0123456789abcdef01234567\n",
+   "out": false
+  },
+  {
+   "text": "\n0123456789abcdef0123456789abcdef01234567",
+   "out": false
+  },
+  {
+   "text": " 0123456789abcdef0123456789abcdef01234567",
+   "out": false
+  },
+  {
+   "text": "HEAD",
+   "out": false
+  },
+  {
+   "text": "HEAD~3",
+   "out": false
+  },
+  {
+   "text": "main@{u}",
+   "out": false
+  },
+  {
+   "text": "",
+   "out": false
+  },
+  {
+   "text": "g123456789abcdef0123456789abcdef01234567",
+   "out": false
+  },
+  {
+   "text": "０123456789abcdef0123456789abcdef01234567",
+   "out": false
+  },
+  {
+   "text": "0123456789abcdef0123456789abcdef0123456é",
+   "out": false
+  }
+ ],
+ "indexNameCases": [
+  {
+   "text": "index",
+   "out": true
+  },
+  {
+   "text": "index-a",
+   "out": true
+  },
+  {
+   "text": "index-0123456789abcdef",
+   "out": true
+  },
+  {
+   "text": "index-0123456789abcdefg",
+   "out": false
+  },
+  {
+   "text": "index-",
+   "out": false
+  },
+  {
+   "text": "index-A",
+   "out": false
+  },
+  {
+   "text": "index-a_b",
+   "out": false
+  },
+  {
+   "text": "Index",
+   "out": false
+  },
+  {
+   "text": "index\n",
+   "out": false
+  },
+  {
+   "text": "index-a\n",
+   "out": false
+  },
+  {
+   "text": "xindex",
+   "out": false
+  },
+  {
+   "text": "indexx",
+   "out": false
+  },
+  {
+   "text": "",
+   "out": false
+  },
+  {
+   "text": "index-é",
+   "out": false
+  },
+  {
+   "text": "index--a",
+   "out": false
+  },
+  {
+   "text": "index-mijszhmv",
+   "out": true
+  }
+ ],
+ "gitEnvCases": [
+  {
+   "shadow": "/data/checkpoints/bot-a/0123456789abcdef",
+   "cwd": "/work/proj",
+   "out": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/home/recorded",
+    "LANG": "C",
+    "EMPTY": "",
+    "UNICODE_한글": "값 😀",
+    "git_lowercase": "kept",
+    "GITHUB_TOKEN": "kept: not in the GIT_ namespace",
+    "GIT": "kept: no underscore",
+    "GIT_DIR": "/data/checkpoints/bot-a/0123456789abcdef/.git",
+    "GIT_WORK_TREE": "/work/proj",
+    "GIT_INDEX_FILE": "/data/checkpoints/bot-a/0123456789abcdef/.git/index",
+    "GIT_CONFIG_GLOBAL": "/data/checkpoints/bot-a/0123456789abcdef/gitconfig",
+    "GIT_CONFIG_SYSTEM": "/data/checkpoints/bot-a/0123456789abcdef/gitconfig_empty",
+    "GIT_AUTHOR_NAME": "OpenMausBot Checkpoint",
+    "GIT_AUTHOR_EMAIL": "checkpoint@openmausbot.local",
+    "GIT_COMMITTER_NAME": "OpenMausBot Checkpoint",
+    "GIT_COMMITTER_EMAIL": "checkpoint@openmausbot.local"
+   }
+  },
+  {
+   "shadow": "/data/checkpoints/bot-a/0123456789abcdef.4242.new",
+   "cwd": "/work/proj/../proj/",
+   "out": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/home/recorded",
+    "LANG": "C",
+    "EMPTY": "",
+    "UNICODE_한글": "값 😀",
+    "git_lowercase": "kept",
+    "GITHUB_TOKEN": "kept: not in the GIT_ namespace",
+    "GIT": "kept: no underscore",
+    "GIT_DIR": "/data/checkpoints/bot-a/0123456789abcdef.4242.new/.git",
+    "GIT_WORK_TREE": "/work/proj",
+    "GIT_INDEX_FILE": "/data/checkpoints/bot-a/0123456789abcdef.4242.new/.git/index",
+    "GIT_CONFIG_GLOBAL": "/data/checkpoints/bot-a/0123456789abcdef.4242.new/gitconfig",
+    "GIT_CONFIG_SYSTEM": "/data/checkpoints/bot-a/0123456789abcdef.4242.new/gitconfig_empty",
+    "GIT_AUTHOR_NAME": "OpenMausBot Checkpoint",
+    "GIT_AUTHOR_EMAIL": "checkpoint@openmausbot.local",
+    "GIT_COMMITTER_NAME": "OpenMausBot Checkpoint",
+    "GIT_COMMITTER_EMAIL": "checkpoint@openmausbot.local"
+   }
+  },
+  {
+   "shadow": "/s p/한글",
+   "cwd": "/",
+   "out": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/home/recorded",
+    "LANG": "C",
+    "EMPTY": "",
+    "UNICODE_한글": "값 😀",
+    "git_lowercase": "kept",
+    "GITHUB_TOKEN": "kept: not in the GIT_ namespace",
+    "GIT": "kept: no underscore",
+    "GIT_DIR": "/s p/한글/.git",
+    "GIT_WORK_TREE": "/",
+    "GIT_INDEX_FILE": "/s p/한글/.git/index",
+    "GIT_CONFIG_GLOBAL": "/s p/한글/gitconfig",
+    "GIT_CONFIG_SYSTEM": "/s p/한글/gitconfig_empty",
+    "GIT_AUTHOR_NAME": "OpenMausBot Checkpoint",
+    "GIT_AUTHOR_EMAIL": "checkpoint@openmausbot.local",
+    "GIT_COMMITTER_NAME": "OpenMausBot Checkpoint",
+    "GIT_COMMITTER_EMAIL": "checkpoint@openmausbot.local"
+   }
+  }
+ ],
+ "failureCases": [
+  {
+   "command": "add",
+   "err": {
+    "killed": true,
+    "name": "Error",
+    "message": "Command failed: git add -A\n"
+   },
+   "stderr": "",
+   "signal": "none",
+   "out": {
+    "timeout": true,
+    "message": "git add timed out after 120 s"
+   }
+  },
+  {
+   "command": "add",
+   "err": {
+    "killed": true,
+    "name": "Error",
+    "message": "Command failed: git add -A\n"
+   },
+   "stderr": "",
+   "signal": "live",
+   "out": {
+    "timeout": true,
+    "message": "git add timed out after 120 s"
+   }
+  },
+  {
+   "command": "add",
+   "err": {
+    "killed": true,
+    "name": "Error",
+    "message": "Command failed: git add -A\n"
+   },
+   "stderr": "",
+   "signal": "aborted",
+   "out": {
+    "timeout": false,
+    "message": "git add: Command failed: git add -A"
+   }
+  },
+  {
+   "command": "gc",
+   "err": {
+    "killed": true,
+    "name": "AbortError",
+    "message": "The operation was aborted"
+   },
+   "stderr": "",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git gc: The operation was aborted"
+   }
+  },
+  {
+   "command": "ls-files",
+   "err": {
+    "killed": true,
+    "name": "RangeError",
+    "message": "git wrote more than 16777216 bytes"
+   },
+   "stderr": "",
+   "signal": "none",
+   "out": {
+    "timeout": true,
+    "message": "git ls-files timed out after 120 s"
+   }
+  },
+  {
+   "command": "ls-files",
+   "err": {
+    "killed": true,
+    "name": "RangeError",
+    "message": "git wrote more than 16777216 bytes"
+   },
+   "stderr": "partial",
+   "signal": "aborted",
+   "out": {
+    "timeout": false,
+    "message": "git ls-files: partial"
+   }
+  },
+  {
+   "command": "log",
+   "err": {
+    "name": "Error",
+    "message": "Command failed: git log -2 --format=%H %T %P HEAD\nfatal: bad revision\n"
+   },
+   "stderr": "fatal: bad revision\n",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git log: fatal: bad revision"
+   }
+  },
+  {
+   "command": "log",
+   "err": {
+    "killed": false,
+    "name": "Error",
+    "message": "Command failed: git log -2 --format=%H %T %P HEAD\n"
+   },
+   "stderr": "",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git log: Command failed: git log -2 --format=%H %T %P HEAD"
+   }
+  },
+  {
+   "command": "init",
+   "err": {
+    "name": "Error",
+    "message": "spawn git ENOENT"
+   },
+   "stderr": "",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git init: spawn git ENOENT"
+   }
+  },
+  {
+   "command": "commit",
+   "err": {
+    "name": "Error",
+    "message": "m"
+   },
+   "stderr": "\n\t  fatal:   spaced ﻿ \n ",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git commit: fatal:   spaced"
+   }
+  },
+  {
+   "command": "commit",
+   "err": {
+    "name": "Error",
+    "message": "m"
+   },
+   "stderr": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  {
+   "command": "commit",
+   "err": {
+    "name": "Error",
+    "message": "m"
+   },
+   "stderr": "  ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀tail",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git commit: ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé�"
+   }
+  },
+  {
+   "command": "commit",
+   "err": {
+    "name": "Error",
+    "message": "m"
+   },
+   "stderr": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀😀",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"
+   }
+  },
+  {
+   "command": "commit",
+   "err": {
+    "name": "Error",
+    "message": "   "
+   },
+   "stderr": "",
+   "signal": "none",
+   "out": {
+    "timeout": false,
+    "message": "git commit: "
+   }
+  }
+ ],
+ "slotLimitCases": [
+  {
+   "raw": null,
+   "out": 4
+  },
+  {
+   "raw": "",
+   "out": 4
+  },
+  {
+   "raw": " ",
+   "out": 4
+  },
+  {
+   "raw": "4",
+   "out": 4
+  },
+  {
+   "raw": " 8 ",
+   "out": 8
+  },
+  {
+   "raw": "1",
+   "out": 1
+  },
+  {
+   "raw": "0",
+   "out": 4
+  },
+  {
+   "raw": "64",
+   "out": 64
+  },
+  {
+   "raw": "65",
+   "out": 4
+  },
+  {
+   "raw": "-1",
+   "out": 4
+  },
+  {
+   "raw": "3.0",
+   "out": 3
+  },
+  {
+   "raw": "3.5",
+   "out": 4
+  },
+  {
+   "raw": "1e1",
+   "out": 10
+  },
+  {
+   "raw": "1E1",
+   "out": 10
+  },
+  {
+   "raw": "0x10",
+   "out": 16
+  },
+  {
+   "raw": "0X10",
+   "out": 16
+  },
+  {
+   "raw": "0o7",
+   "out": 7
+  },
+  {
+   "raw": "0b101",
+   "out": 5
+  },
+  {
+   "raw": "+5",
+   "out": 5
+  },
+  {
+   "raw": "-0",
+   "out": 4
+  },
+  {
+   "raw": "5.",
+   "out": 5
+  },
+  {
+   "raw": ".5",
+   "out": 4
+  },
+  {
+   "raw": "08",
+   "out": 8
+  },
+  {
+   "raw": "1_0",
+   "out": 4
+  },
+  {
+   "raw": "Infinity",
+   "out": 4
+  },
+  {
+   "raw": "NaN",
+   "out": 4
+  },
+  {
+   "raw": "four",
+   "out": 4
+  },
+  {
+   "raw": "4 4",
+   "out": 4
+  },
+  {
+   "raw": "\t16\n",
+   "out": 16
+  },
+  {
+   "raw": " 12 ",
+   "out": 12
+  },
+  {
+   "raw": "﻿7",
+   "out": 7
+  },
+  {
+   "raw": "1e",
+   "out": 4
+  },
+  {
+   "raw": "0x",
+   "out": 4
+  },
+  {
+   "raw": "-0x10",
+   "out": 4
+  },
+  {
+   "raw": "6e0",
+   "out": 6
+  },
+  {
+   "raw": "64.0000000000000001",
+   "out": 64
+  },
+  {
+   "raw": "１２",
+   "out": 4
+  }
+ ],
+ "headCases": [
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb \n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\ncccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddd \n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": "cccccccccccccccccccccccccccccccccccccccc"
+    }
+   }
+  },
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\ncccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddd eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": null
+    }
+   }
+  },
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddd\ncccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddd \n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": null
+    }
+   }
+  },
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": null
+    }
+   }
+  },
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  {
+   "canned": "\n\n  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc  \n\ncccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddd\n",
+   "out": {
+    "head": {
+     "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base": "cccccccccccccccccccccccccccccccccccccccc"
+    }
+   }
+  },
+  {
+   "canned": "",
+   "out": {
+    "error": "git log: unexpected output \"\""
+   }
+  },
+  {
+   "canned": "\n",
+   "out": {
+    "error": "git log: unexpected output \"\\n\""
+   }
+  },
+  {
+   "canned": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+   "out": {
+    "error": "git log: unexpected output \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n\""
+   }
+  },
+  {
+   "canned": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n",
+   "out": {
+    "error": "git log: unexpected output \" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\n\""
+   }
+  },
+  {
+   "canned": "fatal? no: just words\n",
+   "out": {
+    "head": {
+     "hash": "fatal?",
+     "tree": "no:",
+     "base": null
+    }
+   }
+  },
+  {
+   "canned": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+   "out": {
+    "error": "git log: unexpected output \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\""
+   }
+  },
+  {
+   "canned": "\"quoted\" \\ back\tslash\u0001 한글 😀\n",
+   "out": {
+    "head": {
+     "hash": "\"quoted\"",
+     "tree": "\\",
+     "base": null
+    }
+   }
+  }
+ ],
+ "fixture": [
+  [
+   "dir",
+   "home/Desktop/sub"
+  ],
+  [
+   "dir",
+   "home/Downloads"
+  ],
+  [
+   "dir",
+   "docs-real"
+  ],
+  [
+   "link",
+   "home/Documents",
+   "../docs-real"
+  ],
+  [
+   "link",
+   "homelink",
+   "home"
+  ],
+  [
+   "dir",
+   "work/proj/src/a"
+  ],
+  [
+   "file",
+   "work/proj/file.txt",
+   "780a",
+   null
+  ],
+  [
+   "file",
+   "work/proj/src/a/Deep.txt",
+   "646565700a",
+   null
+  ],
+  [
+   "file",
+   "work/proj/한글/파일.txt",
+   "ed959ceab8800a",
+   null
+  ],
+  [
+   "file",
+   "work/proj/nfd/café.txt",
+   "6e66640a",
+   null
+  ],
+  [
+   "link",
+   "work/proj-link",
+   "proj"
+  ],
+  [
+   "link",
+   "work/abs-link",
+   "{ROOT}/work/proj/src"
+  ],
+  [
+   "link",
+   "work/chain",
+   "abs-link/a"
+  ],
+  [
+   "link",
+   "work/dangling",
+   "nowhere"
+  ],
+  [
+   "link",
+   "work/loop-a",
+   "loop-b"
+  ],
+  [
+   "link",
+   "work/loop-b",
+   "loop-a"
+  ],
+  [
+   "link",
+   "work/proj/src/up",
+   ".."
+  ],
+  [
+   "file",
+   "tags/valid/CACHEDIR.TAG",
+   "5369676e61747572653a2038613437376635393764323864313732373839663036383836383036626335350a2320636f6d6d656e740a",
+   null
+  ],
+  [
+   "file",
+   "tags/bare/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "tags/wrong/CACHEDIR.TAG",
+   "5369676e61747572653a20386134373766353937643238643137323738396630363838363830366263350a",
+   null
+  ],
+  [
+   "file",
+   "tags/late/CACHEDIR.TAG",
+   "205369676e61747572653a2038613437376635393764323864313732373839663036383836383036626335350a",
+   null
+  ],
+  [
+   "file",
+   "tags/empty/CACHEDIR.TAG",
+   "",
+   null
+  ],
+  [
+   "file",
+   "tags/limit/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+   null
+  ],
+  [
+   "file",
+   "tags/over/CACHEDIR.TAG",
+   "5369676e61747572653a20386134373766353937643238643137323738396630363838363830366263353578787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+   null
+  ],
+  [
+   "dir",
+   "tags/isdir/CACHEDIR.TAG"
+  ],
+  [
+   "link",
+   "tags/linked/CACHEDIR.TAG",
+   "../valid/CACHEDIR.TAG"
+  ],
+  [
+   "file",
+   "tags/sp ace #x!/[c]*?/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "tags/😀/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "tags/ｆ/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "tags/a/b/c/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "tags/nl\nx/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "tags/CACHEDIR.TAG",
+   "5369676e61747572653a203861343737663539376432386431373237383966303638383638303662633535",
+   null
+  ],
+  [
+   "file",
+   "case/Readme.md",
+   "720a",
+   null
+  ],
+  [
+   "file",
+   "case/Src/Main.rs",
+   "6d0a",
+   null
+  ],
+  [
+   "file",
+   "case/Src/sub/x.txt",
+   "780a",
+   null
+  ],
+  [
+   "file",
+   "case/한글/Straße.txt",
+   "730a",
+   null
+  ],
+  [
+   "file",
+   "case/nfd/café.txt",
+   "630a",
+   null
+  ],
+  [
+   "dir",
+   "rebuild/nested/.git"
+  ],
+  [
+   "dir",
+   "rebuild/plain/deep"
+  ],
+  [
+   "file",
+   "rebuild/gitfile/.git",
+   "6769746469723a20656c736577686572650a",
+   null
+  ],
+  [
+   "file",
+   "rebuild/Top.txt",
+   "740a",
+   null
+  ],
+  [
+   "file",
+   "index/usual",
+   "070707070707070707070707070707070707070707070707070707070707070707070707070707070102030405060708090a0b0c0d0e0f1011121314",
+   null
+  ],
+  [
+   "file",
+   "index/zero",
+   "070707070707070707070707070707070707070707070707070707070707070707070707070707070000000000000000000000000000000000000000",
+   null
+  ],
+  [
+   "file",
+   "index/short",
+   "09090909090909090909090909090909090909090909090909090909090909",
+   null
+  ],
+  [
+   "file",
+   "index/least",
+   "abababababababababababababababababababababababababababababababab",
+   null
+  ],
+  [
+   "file",
+   "index/empty",
+   "",
+   null
+  ],
+  [
+   "dir",
+   "index/folder"
+  ],
+  [
+   "dir",
+   "pointers/0/.git"
+  ],
+  [
+   "file",
+   "pointers/0/.git/omb-index",
+   "696e6465782d6162630a696e6465780a",
+   null
+  ],
+  [
+   "dir",
+   "pointers/1/.git"
+  ],
+  [
+   "file",
+   "pointers/1/.git/omb-index",
+   "696e6465780a",
+   null
+  ],
+  [
+   "dir",
+   "pointers/2/.git"
+  ],
+  [
+   "file",
+   "pointers/2/.git/omb-index",
+   "",
+   null
+  ],
+  [
+   "dir",
+   "pointers/3/.git"
+  ],
+  [
+   "file",
+   "pointers/3/.git/omb-index",
+   "696e6465782d4142430a696e6465780a",
+   null
+  ],
+  [
+   "dir",
+   "pointers/4/.git"
+  ],
+  [
+   "file",
+   "pointers/4/.git/omb-index",
+   "696e6465782d30313233343536373839616263646566670a",
+   null
+  ],
+  [
+   "dir",
+   "pointers/5/.git"
+  ],
+  [
+   "file",
+   "pointers/5/.git/omb-index",
+   "67617262616765",
+   null
+  ],
+  [
+   "dir",
+   "pointers/6/.git"
+  ],
+  [
+   "file",
+   "pointers/6/.git/omb-index",
+   "696e6465782d61",
+   null
+  ],
+  [
+   "dir",
+   "pointers/7/.git"
+  ],
+  [
+   "file",
+   "pointers/7/.git/omb-index",
+   "0a696e6465782d610a",
+   null
+  ],
+  [
+   "dir",
+   "pointers/8/.git"
+  ],
+  [
+   "file",
+   "pointers/8/.git/omb-index",
+   "696e6465782d610d0a696e6465780d0a",
+   null
+  ],
+  [
+   "dir",
+   "pointers/9/.git"
+  ]
+ ],
+ "refusalCases": [
+  {
+   "cwd": "work/proj",
+   "out": "the working folder must be an absolute path"
+  },
+  {
+   "cwd": "",
+   "out": "the working folder must be an absolute path"
+  },
+  {
+   "cwd": "{ROOT}/nope",
+   "out": "the working folder does not exist"
+  },
+  {
+   "cwd": "{ROOT}/work/proj/file.txt",
+   "out": "the working folder is not a folder"
+  },
+  {
+   "cwd": "/",
+   "out": "checkpoints are not taken at the filesystem root"
+  },
+  {
+   "cwd": "/private/var/../..",
+   "out": "checkpoints are not taken at the filesystem root"
+  },
+  {
+   "cwd": "{ROOT}/home",
+   "out": "checkpoints are not taken in the home folder"
+  },
+  {
+   "cwd": "{ROOT}/home/",
+   "out": "checkpoints are not taken in the home folder"
+  },
+  {
+   "cwd": "{ROOT}/home/../home",
+   "out": "checkpoints are not taken in the home folder"
+  },
+  {
+   "cwd": "{ROOT}/homelink",
+   "out": "checkpoints are not taken in the home folder"
+  },
+  {
+   "cwd": "{ROOT}/home/Desktop",
+   "out": "checkpoints are not taken in the Desktop folder"
+  },
+  {
+   "cwd": "{ROOT}/home/Desktop/",
+   "out": "checkpoints are not taken in the Desktop folder"
+  },
+  {
+   "cwd": "{ROOT}/home/Documents",
+   "out": "checkpoints are not taken in the Documents folder"
+  },
+  {
+   "cwd": "{ROOT}/docs-real",
+   "out": "checkpoints are not taken in the Documents folder"
+  },
+  {
+   "cwd": "{ROOT}/home/Downloads",
+   "out": "checkpoints are not taken in the Downloads folder"
+  },
+  {
+   "cwd": "{ROOT}/home/Desktop/sub",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work/proj",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work/proj//",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work/proj-link",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work/dangling",
+   "out": "the working folder does not exist"
+  },
+  {
+   "cwd": "{ROOT}/work/loop-a",
+   "out": "the working folder does not exist"
+  },
+  {
+   "cwd": "{ROOT}/work/chain",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work/proj/src/up",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work/proj/src/up/..",
+   "out": null
+  },
+  {
+   "cwd": "{ROOT}/work",
+   "out": null
+  }
+ ],
+ "realpathCases": [
+  {
+   "arg": "{ROOT}/work/proj",
+   "js": "{ROOT}/work/proj",
+   "native": "{ROOT}/work/proj"
+  },
+  {
+   "arg": "{ROOT}/work/proj/",
+   "js": "{ROOT}/work/proj",
+   "native": "{ROOT}/work/proj"
+  },
+  {
+   "arg": "{ROOT}/work/proj-link",
+   "js": "{ROOT}/work/proj",
+   "native": "{ROOT}/work/proj"
+  },
+  {
+   "arg": "{ROOT}/work/proj-link/src/a/Deep.txt",
+   "js": "{ROOT}/work/proj/src/a/Deep.txt",
+   "native": "{ROOT}/work/proj/src/a/Deep.txt"
+  },
+  {
+   "arg": "{ROOT}/work/abs-link",
+   "js": "{ROOT}/work/proj/src",
+   "native": "{ROOT}/work/proj/src"
+  },
+  {
+   "arg": "{ROOT}/work/chain",
+   "js": "{ROOT}/work/proj/src/a",
+   "native": "{ROOT}/work/proj/src/a"
+  },
+  {
+   "arg": "{ROOT}/work/chain/Deep.txt",
+   "js": "{ROOT}/work/proj/src/a/Deep.txt",
+   "native": "{ROOT}/work/proj/src/a/Deep.txt"
+  },
+  {
+   "arg": "{ROOT}/work/proj/src/up",
+   "js": "{ROOT}/work/proj",
+   "native": "{ROOT}/work/proj"
+  },
+  {
+   "arg": "{ROOT}/work/proj/src/up/src/up/file.txt",
+   "js": "{ROOT}/work/proj/file.txt",
+   "native": "{ROOT}/work/proj/file.txt"
+  },
+  {
+   "arg": "{ROOT}/work/../work/proj",
+   "js": "{ROOT}/work/proj",
+   "native": "{ROOT}/work/proj"
+  },
+  {
+   "arg": "{ROOT}/work/dangling",
+   "js": {
+    "error": "ENOENT"
+   },
+   "native": {
+    "error": "ENOENT"
+   }
+  },
+  {
+   "arg": "{ROOT}/work/loop-a",
+   "js": {
+    "error": "ELOOP"
+   },
+   "native": {
+    "error": "ELOOP"
+   }
+  },
+  {
+   "arg": "{ROOT}/nope/deeper",
+   "js": {
+    "error": "ENOENT"
+   },
+   "native": {
+    "error": "ENOENT"
+   }
+  },
+  {
+   "arg": "{ROOT}/work/proj/file.txt/under",
+   "js": {
+    "error": "ENOTDIR"
+   },
+   "native": {
+    "error": "ENOTDIR"
+   }
+  },
+  {
+   "arg": "{ROOT}/work/proj/한글/파일.txt",
+   "js": "{ROOT}/work/proj/한글/파일.txt",
+   "native": "{ROOT}/work/proj/한글/파일.txt"
+  },
+  {
+   "arg": "{ROOT}/work/proj/nfd/café.txt",
+   "js": "{ROOT}/work/proj/nfd/café.txt",
+   "native": "{ROOT}/work/proj/nfd/café.txt"
+  },
+  {
+   "arg": "{ROOT}/WORK/PROJ",
+   "js": "{ROOT}/WORK/PROJ",
+   "native": "{ROOT}/work/proj"
+  },
+  {
+   "arg": "{ROOT}/work/PROJ-LINK/SRC",
+   "js": "{ROOT}/work/proj/SRC",
+   "native": "{ROOT}/work/proj/src"
+  },
+  {
+   "arg": "{ROOT}/work/proj/src/a/deep.txt",
+   "js": "{ROOT}/work/proj/src/a/deep.txt",
+   "native": "{ROOT}/work/proj/src/a/Deep.txt"
+  },
+  {
+   "arg": "{ROOT}/work/proj/nfd/café.txt",
+   "js": "{ROOT}/work/proj/nfd/café.txt",
+   "native": "{ROOT}/work/proj/nfd/café.txt"
+  }
+ ],
+ "cacheTaggedCases": [
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "valid/",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "valid",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "bare/",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "wrong/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "late/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "empty/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "limit/",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "over/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "isdir/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "linked/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "missing/",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "a/b/c/",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "😀/",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "directory": "nl\nx/",
+   "out": true
+  }
+ ],
+ "cacheDirsCases": [
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "valid/CACHEDIR.TAG\u0000bare/CACHEDIR.TAG\u0000wrong/CACHEDIR.TAG\u0000over/CACHEDIR.TAG\u0000limit/CACHEDIR.TAG\u0000",
+   "out": [
+    "bare/",
+    "limit/",
+    "valid/"
+   ]
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "ｆ/CACHEDIR.TAG\u0000😀/CACHEDIR.TAG\u0000valid/CACHEDIR.TAG\u0000a/b/c/CACHEDIR.TAG\u0000sp ace #x!/[c]*?/CACHEDIR.TAG\u0000valid/CACHEDIR.TAG\u0000",
+   "out": [
+    "a/b/c/",
+    "sp ace #x!/[c]*?/",
+    "valid/",
+    "😀/",
+    "ｆ/"
+   ]
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "CACHEDIR.TAG\u0000nl\nx/CACHEDIR.TAG\u0000linked/CACHEDIR.TAG\u0000isdir/CACHEDIR.TAG\u0000missing/CACHEDIR.TAG\u0000",
+   "out": []
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "",
+   "out": []
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "\u0000\u0000",
+   "out": []
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "valid/CACHEDIR.TAG",
+   "out": [
+    "valid/"
+   ]
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "valid/cachedir.tag\u0000",
+   "out": [
+    "valid/"
+   ]
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "valid/x\u0000",
+   "out": [
+    ""
+   ]
+  },
+  {
+   "cwd": "{ROOT}/tags",
+   "listing": "valid/CACHEDIR.TAG\u0000bare/CACHEDIR.TAG",
+   "out": [
+    "bare/",
+    "valid/"
+   ]
+  }
+ ],
+ "caseRenamedCases": [
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "Readme.md"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "readme.md"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "README.MD"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "missing.md"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "Src/Main.rs"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "src/Main.rs"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "Src/main.rs"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "SRC/sub/x.txt"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "Src/sub/x.txt",
+    "Readme.md"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "Src/gone/x.txt"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "src/gone/x.txt"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "한글/Straße.txt"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "한글/STRASSE.txt"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "한글/straße.txt"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "nfd/café.txt"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "nfd/CAFÉ.txt"
+   ],
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "nfd/café.txt"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "/Readme.md"
+   ],
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/case",
+   "paths": [
+    "Src//Main.rs"
+   ],
+   "out": false
+  }
+ ],
+ "rebuildCases": [
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": null,
+   "ignored": "",
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "",
+   "ignored": null,
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "",
+   "ignored": "x\u0000",
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tTop.txt\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tplain/deep/x\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tnested/x\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "160000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tnested\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "160000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tplain\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "160000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tgitfile\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tgitfile/x\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\ttop.txt\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": true
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tplain/nested/x\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "no tab here\u0000",
+   "ignored": "",
+   "platform": "darwin",
+   "out": false
+  },
+  {
+   "cwd": "{ROOT}/rebuild",
+   "staged": "100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tTop.txt\u0000",
+   "ignored": "Top.txt\u0000",
+   "platform": "darwin",
+   "out": true
+  }
+ ],
+ "checksumCases": [
+  {
+   "file": "{ROOT}/index/usual",
+   "out": "0102030405060708090a0b0c0d0e0f1011121314"
+  },
+  {
+   "file": "{ROOT}/index/zero",
+   "out": null
+  },
+  {
+   "file": "{ROOT}/index/short",
+   "out": null
+  },
+  {
+   "file": "{ROOT}/index/least",
+   "out": "abababababababababababababababababababab"
+  },
+  {
+   "file": "{ROOT}/index/empty",
+   "out": null
+  },
+  {
+   "file": "{ROOT}/index/folder",
+   "out": null
+  },
+  {
+   "file": "{ROOT}/index/missing",
+   "out": null
+  }
+ ],
+ "pointerCases": [
+  {
+   "shadow": "{ROOT}/pointers/0",
+   "content": "index-abc\nindex\n",
+   "out": "index-abc"
+  },
+  {
+   "shadow": "{ROOT}/pointers/1",
+   "content": "index\n",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/2",
+   "content": "",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/3",
+   "content": "index-ABC\nindex\n",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/4",
+   "content": "index-0123456789abcdefg\n",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/5",
+   "content": "garbage",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/6",
+   "content": "index-a",
+   "out": "index-a"
+  },
+  {
+   "shadow": "{ROOT}/pointers/7",
+   "content": "\nindex-a\n",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/8",
+   "content": "index-a\r\nindex\r\n",
+   "out": "index"
+  },
+  {
+   "shadow": "{ROOT}/pointers/9",
+   "content": null,
+   "out": "index"
+  }
+ ]
+}

@@ -1,0 +1,1823 @@
+[
+ {
+  "name": "Bash",
+  "input": {
+   "command": "echo hi"
+  },
+  "summary": "echo hi",
+  "preview": "{\n  \"command\": \"echo hi\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "echo hi"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "ls -la"
+  },
+  "summary": "ls -la",
+  "preview": "{\n  \"command\": \"ls -la\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "ls",
+   "detail": "ls -la"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "ls"
+  },
+  "summary": "ls",
+  "preview": "{\n  \"command\": \"ls\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "ls"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "pwd"
+  },
+  "summary": "pwd",
+  "preview": "{\n  \"command\": \"pwd\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "pwd"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "git status"
+  },
+  "summary": "git status",
+  "preview": "{\n  \"command\": \"git status\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "git status"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "git -C /repo/path log --oneline -n 5"
+  },
+  "summary": "git -C /repo/path log --oneline -n 5",
+  "preview": "{\n  \"command\": \"git -C /repo/path log --oneline -n 5\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "git log",
+   "detail": "git -C /repo/path log --oneline -n 5"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "git commit -m 'fix: the thing'"
+  },
+  "summary": "git commit -m 'fix: the thing'",
+  "preview": "{\n  \"command\": \"git commit -m 'fix: the thing'\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "git commit",
+   "detail": "git commit -m 'fix: the thing'"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /tmp/work && npm test"
+  },
+  "summary": "cd /tmp/work && npm test",
+  "preview": "{\n  \"command\": \"cd /tmp/work && npm test\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "npm test",
+   "detail": "cd /tmp/work && npm test"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd src; ls; cat file.txt | grep needle"
+  },
+  "summary": "cd src; ls; cat file.txt | grep needle",
+  "preview": "{\n  \"command\": \"cd src; ls; cat file.txt | grep needle\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "ls",
+   "detail": "cd src; ls; cat file.txt | grep needle"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "pnpm run build"
+  },
+  "summary": "pnpm run build",
+  "preview": "{\n  \"command\": \"pnpm run build\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "pnpm run build"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "pnpm test -- --watch"
+  },
+  "summary": "pnpm test -- --watch",
+  "preview": "{\n  \"command\": \"pnpm test -- --watch\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "pnpm test",
+   "detail": "pnpm test -- --watch"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "npm run lint -- --fix"
+  },
+  "summary": "npm run lint -- --fix",
+  "preview": "{\n  \"command\": \"npm run lint -- --fix\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "npm run lint",
+   "detail": "npm run lint -- --fix"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "yarn dlx create-thing my-app"
+  },
+  "summary": "yarn dlx create-thing my-app",
+  "preview": "{\n  \"command\": \"yarn dlx create-thing my-app\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "yarn dlx create-thing",
+   "detail": "yarn dlx create-thing my-app"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "uv run pytest tests/test_api.py -k slow"
+  },
+  "summary": "uv run pytest tests/test_api.py -k slow",
+  "preview": "{\n  \"command\": \"uv run pytest tests/test_api.py -k slow\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "uv run pytest",
+   "detail": "uv run pytest tests/test_api.py -k slow"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python3 scrape.py --out data.json"
+  },
+  "summary": "python3 scrape.py --out data.json",
+  "preview": "{\n  \"command\": \"python3 scrape.py --out data.json\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "scrape.py",
+   "detail": "python3 scrape.py --out data.json"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -m http.server 8000"
+  },
+  "summary": "python -m http.server 8000",
+  "preview": "{\n  \"command\": \"python -m http.server 8000\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "http.server",
+   "detail": "python -m http.server 8000"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c 'print(1)'"
+  },
+  "summary": "python -c 'print(1)'",
+  "preview": "{\n  \"command\": \"python -c 'print(1)'\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "python",
+   "detail": "python -c 'print(1)'"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "node -e \"console.log(1)\""
+  },
+  "summary": "node -e \"console.log(1)\"",
+  "preview": "{\n  \"command\": \"node -e \\\"console.log(1)\\\"\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "node",
+   "detail": "node -e \"console.log(1)\""
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "node scripts/build.mjs --prod"
+  },
+  "summary": "node scripts/build.mjs --prod",
+  "preview": "{\n  \"command\": \"node scripts/build.mjs --prod\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "build.mjs",
+   "detail": "node scripts/build.mjs --prod"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "bun run dev"
+  },
+  "summary": "bun run dev",
+  "preview": "{\n  \"command\": \"bun run dev\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "bun run dev"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "bun test"
+  },
+  "summary": "bun test",
+  "preview": "{\n  \"command\": \"bun test\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "bun test"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "bun scripts/x.ts"
+  },
+  "summary": "bun scripts/x.ts",
+  "preview": "{\n  \"command\": \"bun scripts/x.ts\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "x.ts",
+   "detail": "bun scripts/x.ts"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "deno run -A main.ts"
+  },
+  "summary": "deno run -A main.ts",
+  "preview": "{\n  \"command\": \"deno run -A main.ts\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "main.ts",
+   "detail": "deno run -A main.ts"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "deno task start"
+  },
+  "summary": "deno task start",
+  "preview": "{\n  \"command\": \"deno task start\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "deno task start"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "bash -c 'cd /x && make all'"
+  },
+  "summary": "bash -c 'cd /x && make all'",
+  "preview": "{\n  \"command\": \"bash -c 'cd /x && make all'\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "make all",
+   "detail": "bash -c 'cd /x && make all'"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "sh -lc \"cargo build --release\""
+  },
+  "summary": "sh -lc \"cargo build --release\"",
+  "preview": "{\n  \"command\": \"sh -lc \\\"cargo build --release\\\"\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "cargo build",
+   "detail": "sh -lc \"cargo build --release\""
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "zsh script.sh arg"
+  },
+  "summary": "zsh script.sh arg",
+  "preview": "{\n  \"command\": \"zsh script.sh arg\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "script.sh",
+   "detail": "zsh script.sh arg"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "java -jar /opt/app/server.jar --port 80"
+  },
+  "summary": "java -jar /opt/app/server.jar --port 80",
+  "preview": "{\n  \"command\": \"java -jar /opt/app/server.jar --port 80\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "server.jar",
+   "detail": "java -jar /opt/app/server.jar --port 80"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "ruby -W0 tool.rb"
+  },
+  "summary": "ruby -W0 tool.rb",
+  "preview": "{\n  \"command\": \"ruby -W0 tool.rb\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "tool.rb",
+   "detail": "ruby -W0 tool.rb"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "pwsh -Command Get-ChildItem"
+  },
+  "summary": "pwsh -Command Get-ChildItem",
+  "preview": "{\n  \"command\": \"pwsh -Command Get-ChildItem\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "Get-ChildItem",
+   "detail": "pwsh -Command Get-ChildItem"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cmd /c dir"
+  },
+  "summary": "cmd /c dir",
+  "preview": "{\n  \"command\": \"cmd /c dir\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "dir",
+   "detail": "cmd /c dir"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "perl -e 'print 1'"
+  },
+  "summary": "perl -e 'print 1'",
+  "preview": "{\n  \"command\": \"perl -e 'print 1'\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "perl",
+   "detail": "perl -e 'print 1'"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "sudo -u www-data systemctl restart nginx"
+  },
+  "summary": "sudo -u www-data systemctl restart nginx",
+  "preview": "{\n  \"command\": \"sudo -u www-data systemctl restart nginx\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "systemctl restart",
+   "detail": "sudo -u www-data systemctl restart nginx"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "env FOO=bar BAZ=qux make install"
+  },
+  "summary": "env FOO=bar BAZ=qux make install",
+  "preview": "{\n  \"command\": \"env FOO=bar BAZ=qux make install\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "make install",
+   "detail": "env FOO=… BAZ=… make install"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "FOO=bar make test"
+  },
+  "summary": "FOO=bar make test",
+  "preview": "{\n  \"command\": \"FOO=bar make test\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "make test",
+   "detail": "FOO=… make test"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "API_KEY=sk-ant-abcdefghijklmnop1234 curl https://api.example.com/v1/x"
+  },
+  "summary": "API_KEY=«redacted 27 chars» curl https://api.example.com/v1/x",
+  "preview": "{\n  \"command\": \"API_KEY=«redacted 27 chars» curl https://api.example.com/v1/x\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "curl api.example.com",
+   "detail": "API_KEY=… curl https://api.example.com/v1/x"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "timeout 30s curl -sS https://www.example.com/path?q=1"
+  },
+  "summary": "timeout 30s curl -sS https://www.example.com/path?q=1",
+  "preview": "{\n  \"command\": \"timeout 30s curl -sS https://www.example.com/path?q=1\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "curl example.com",
+   "detail": "timeout 30s curl -sS https://www.example.com/path?q=1"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "nohup ./server --port 8080 &"
+  },
+  "summary": "nohup ./server --port 8080 &",
+  "preview": "{\n  \"command\": \"nohup ./server --port 8080 &\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "server 8080",
+   "detail": "nohup ./server --port 8080 &"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "nice -n 10 ffmpeg -i in.mp4 out.webm"
+  },
+  "summary": "nice -n 10 ffmpeg -i in.mp4 out.webm",
+  "preview": "{\n  \"command\": \"nice -n 10 ffmpeg -i in.mp4 out.webm\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "ffmpeg in.mp4",
+   "detail": "nice -n 10 ffmpeg -i in.mp4 out.webm"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "time cargo test --workspace"
+  },
+  "summary": "time cargo test --workspace",
+  "preview": "{\n  \"command\": \"time cargo test --workspace\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "cargo test",
+   "detail": "time cargo test --workspace"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "curl --token abcdef123 https://example.com"
+  },
+  "summary": "curl --token «redacted 9 chars» https://example.com",
+  "preview": "{\n  \"command\": \"curl --token «redacted 9 chars» https://example.com\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "curl example.com",
+   "detail": "curl --token «redacted 9 chars» https://example.com"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "curl -H 'Authorization: Bearer abcdefghijklmnop' https://api.github.com/user"
+  },
+  "summary": "curl -H 'Authorization: Bearer «redacted 16 chars»' https://api.github.com/user",
+  "preview": "{\n  \"command\": \"curl -H 'Authorization: Bearer «redacted 16 chars»' https://api.github.com/user\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "curl api.github.com",
+   "detail": "curl -H 'Authorization: Bearer «redacted 16 chars»' https://api.github.com/user"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "wget http://files.example.org/a.zip"
+  },
+  "summary": "wget http://files.example.org/a.zip",
+  "preview": "{\n  \"command\": \"wget http://files.example.org/a.zip\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "wget files.example.org",
+   "detail": "wget http://files.example.org/a.zip"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "export PATH=/x:$PATH && which node"
+  },
+  "summary": "export PATH=/x:$PATH && which node",
+  "preview": "{\n  \"command\": \"export PATH=/x:$PATH && which node\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "which node",
+   "detail": "export PATH=… && which node"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "mkdir -p out && touch out/.keep"
+  },
+  "summary": "mkdir -p out && touch out/.keep",
+  "preview": "{\n  \"command\": \"mkdir -p out && touch out/.keep\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "mkdir out",
+   "detail": "mkdir -p out && touch out/.keep"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "sleep 5"
+  },
+  "summary": "sleep 5",
+  "preview": "{\n  \"command\": \"sleep 5\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "sleep 5"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "true"
+  },
+  "summary": "true",
+  "preview": "{\n  \"command\": \"true\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "true"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": ""
+  },
+  "summary": "",
+  "preview": "{\n  \"command\": \"\"\n}",
+  "step": null
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "   "
+  },
+  "summary": "",
+  "preview": "{\n  \"command\": \"   \"\n}",
+  "step": null
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "# just a comment"
+  },
+  "summary": "# just a comment",
+  "preview": "{\n  \"command\": \"# just a comment\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "# just",
+   "detail": "# just a comment"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "(cd sub && make) || echo failed"
+  },
+  "summary": "(cd sub && make) || echo failed",
+  "preview": "{\n  \"command\": \"(cd sub && make) || echo failed\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "echo failed",
+   "detail": "(cd sub && make) || echo failed"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cat <<'EOF' > file.txt\nline one\nline two\nEOF"
+  },
+  "summary": "cat <<'EOF' > file.txt line one line two EOF",
+  "preview": "{\n  \"command\": \"cat <<'EOF' > file.txt\\nline one\\nline two\\nEOF\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "cat <<EOF",
+   "detail": "cat <<'EOF' > file.txt line one line two EOF"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "make -j 8 all 2>&1 | tee build.log"
+  },
+  "summary": "make -j 8 all 2>&1 | tee build.log",
+  "preview": "{\n  \"command\": \"make -j 8 all 2>&1 | tee build.log\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "make all",
+   "detail": "make -j 8 all 2>&1 | tee build.log"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "docker compose up -d --build"
+  },
+  "summary": "docker compose up -d --build",
+  "preview": "{\n  \"command\": \"docker compose up -d --build\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "docker compose",
+   "detail": "docker compose up -d --build"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "kubectl get pods -n kube-system"
+  },
+  "summary": "kubectl get pods -n kube-system",
+  "preview": "{\n  \"command\": \"kubectl get pods -n kube-system\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "kubectl get",
+   "detail": "kubectl get pods -n kube-system"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "psql -h db.internal -U app -c 'select 1'"
+  },
+  "summary": "psql -h db.internal -U app -c 'select 1'",
+  "preview": "{\n  \"command\": \"psql -h db.internal -U app -c 'select 1'\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "psql db.internal",
+   "detail": "psql -h db.internal -U app -c 'select 1'"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "ssh user@host 'uptime'"
+  },
+  "summary": "ssh user@host 'uptime'",
+  "preview": "{\n  \"command\": \"ssh user@host 'uptime'\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "ssh user@host",
+   "detail": "ssh user@host 'uptime'"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "rsync -avz ./dist/ user@host:/var/www/"
+  },
+  "summary": "rsync -avz ./dist/ user@host:/var/www/",
+  "preview": "{\n  \"command\": \"rsync -avz ./dist/ user@host:/var/www/\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "rsync dist",
+   "detail": "rsync -avz ./dist/ user@host:/var/www/"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "./run.sh --fast"
+  },
+  "summary": "./run.sh --fast",
+  "preview": "{\n  \"command\": \"./run.sh --fast\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "run.sh",
+   "detail": "./run.sh --fast"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "/usr/local/bin/tool.exe /S"
+  },
+  "summary": "/usr/local/bin/tool.exe /S",
+  "preview": "{\n  \"command\": \"/usr/local/bin/tool.exe /S\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "tool S",
+   "detail": "/usr/local/bin/tool.exe /S"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "C:\\\\tools\\\\app.exe --flag"
+  },
+  "summary": "C:\\\\tools\\\\app.exe --flag",
+  "preview": "{\n  \"command\": \"C:\\\\\\\\tools\\\\\\\\app.exe --flag\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "app",
+   "detail": "C:\\\\tools\\\\app.exe --flag"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "scripts\\\\build.ps1"
+  },
+  "summary": "scripts\\\\build.ps1",
+  "preview": "{\n  \"command\": \"scripts\\\\\\\\build.ps1\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "build.ps1",
+   "detail": "scripts\\\\build.ps1"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "xvfb-run -a pytest"
+  },
+  "summary": "xvfb-run -a pytest",
+  "preview": "{\n  \"command\": \"xvfb-run -a pytest\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "pytest",
+   "detail": "xvfb-run -a pytest"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "command -v rg"
+  },
+  "summary": "command -v rg",
+  "preview": "{\n  \"command\": \"command -v rg\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "rg",
+   "detail": "command -v rg"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "grep -rn \"needle in a haystack\" src/ | head -20"
+  },
+  "summary": "grep -rn \"needle in a haystack\" src/ | head -20",
+  "preview": "{\n  \"command\": \"grep -rn \\\"needle in a haystack\\\" src/ | head -20\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "grep needle in a haystack",
+   "detail": "grep -rn \"needle in a haystack\" src/ | head -20"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "find . -name '*.rs' -newer Cargo.toml"
+  },
+  "summary": "find . -name '*.rs' -newer Cargo.toml",
+  "preview": "{\n  \"command\": \"find . -name '*.rs' -newer Cargo.toml\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "find .",
+   "detail": "find . -name '*.rs' -newer Cargo.toml"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "rg --files | wc -l"
+  },
+  "summary": "rg --files | wc -l",
+  "preview": "{\n  \"command\": \"rg --files | wc -l\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "rg",
+   "detail": "rg --files | wc -l"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "tar -xzf archive.tar.gz -C /tmp"
+  },
+  "summary": "tar -xzf archive.tar.gz -C /tmp",
+  "preview": "{\n  \"command\": \"tar -xzf archive.tar.gz -C /tmp\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "tar archive.tar.gz",
+   "detail": "tar -xzf archive.tar.gz -C /tmp"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "line one\nline two\r\n  line three"
+  },
+  "summary": "line one line two line three",
+  "preview": "{\n  \"command\": \"line one\\nline two\\r\\n  line three\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "line one",
+   "detail": "line one line two line three"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "summary": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "preview": "{\n  \"command\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+   "detail": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "run xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx tail"
+  },
+  "summary": "run xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx tail",
+  "preview": "{\n  \"command\": \"run xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx tail\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "run xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+   "detail": "run xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx tail"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "open https://www.example.com/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+  },
+  "summary": "open https://www.example.com/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+  "preview": "{\n  \"command\": \"open https://www.example.com/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "open example.com",
+   "detail": "open https://www.example.com/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "서울역 --옵션 값"
+  },
+  "summary": "서울역 --옵션 값",
+  "preview": "{\n  \"command\": \"서울역 --옵션 값\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "서울역 값",
+   "detail": "서울역 --옵션 값"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "echo 🚇 metro && ./deploy 🚀"
+  },
+  "summary": "echo 🚇 metro && ./deploy 🚀",
+  "preview": "{\n  \"command\": \"echo 🚇 metro && ./deploy 🚀\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "deploy 🚀",
+   "detail": "echo 🚇 metro && ./deploy 🚀"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "password=hunter2hunter2 ./login"
+  },
+  "summary": "password=«redacted 14 chars» ./login",
+  "preview": "{\n  \"command\": \"password=«redacted 14 chars» ./login\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "login",
+   "detail": "password=… ./login"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "TOKEN=«redacted 12 chars» ./x"
+  },
+  "summary": "TOKEN=«redacted 12 chars» ./x",
+  "preview": "{\n  \"command\": \"TOKEN=«redacted 12 chars» ./x\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "x",
+   "detail": "TOKEN=… ./x"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "X=\"a b\" Y='c d' Z=e ./prog arg"
+  },
+  "summary": "X=\"a b\" Y='c d' Z=e ./prog arg",
+  "preview": "{\n  \"command\": \"X=\\\"a b\\\" Y='c d' Z=e ./prog arg\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "prog arg",
+   "detail": "X=… Y=… Z=… ./prog arg"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "git push origin main; git status"
+  },
+  "summary": "git push origin main; git status",
+  "preview": "{\n  \"command\": \"git push origin main; git status\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "git push",
+   "detail": "git push origin main; git status"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "npm install && npm run build && npm test"
+  },
+  "summary": "npm install && npm run build && npm test",
+  "preview": "{\n  \"command\": \"npm install && npm run build && npm test\"\n}",
+  "step": {
+   "activity": "command",
+   "target": "npm install",
+   "detail": "npm install && npm run build && npm test"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": 5
+  },
+  "summary": null,
+  "preview": "{\n  \"command\": 5\n}",
+  "step": null
+ },
+ {
+  "name": "Bash",
+  "input": {},
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "Bash",
+  "input": "ls -la",
+  "summary": null,
+  "preview": "ls -la",
+  "step": null
+ },
+ {
+  "name": "Bash",
+  "input": null,
+  "summary": null,
+  "preview": "null",
+  "step": null
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "ls",
+   "description": "List files",
+   "timeout": 1000
+  },
+  "summary": "ls",
+  "preview": "{\n  \"command\": \"ls\",\n  \"description\": \"List files\",\n  \"timeout\": 1000\n}",
+  "step": {
+   "activity": "command",
+   "target": "ls"
+  }
+ },
+ {
+  "name": "Read",
+  "input": {
+   "file_path": "/Users/me/project/src/main.rs"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/Users/me/project/src/main.rs\"\n}",
+  "step": {
+   "activity": "read",
+   "target": "main.rs"
+  }
+ },
+ {
+  "name": "Read",
+  "input": {
+   "file_path": "C:\\\\dir\\\\file.txt"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"C:\\\\\\\\dir\\\\\\\\file.txt\"\n}",
+  "step": {
+   "activity": "read",
+   "target": "file.txt"
+  }
+ },
+ {
+  "name": "Read",
+  "input": {
+   "path": "relative/notes.md",
+   "limit": 20
+  },
+  "summary": null,
+  "preview": "{\n  \"path\": \"relative/notes.md\",\n  \"limit\": 20\n}",
+  "step": {
+   "activity": "read",
+   "target": "notes.md"
+  }
+ },
+ {
+  "name": "Read",
+  "input": {},
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "Write",
+  "input": {
+   "file_path": "/tmp/out/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt",
+   "content": "hello"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/tmp/out/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt\",\n  \"content\": \"hello\"\n}",
+  "step": {
+   "activity": "write",
+   "target": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn…"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "file_path": "/a/b/c.ts",
+   "old_string": "x",
+   "new_string": "y"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/a/b/c.ts\",\n  \"old_string\": \"x\",\n  \"new_string\": \"y\"\n}",
+  "step": {
+   "activity": "edit",
+   "target": "c.ts"
+  }
+ },
+ {
+  "name": "MultiEdit",
+  "input": {
+   "file_path": "/a/b.py",
+   "edits": []
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/a/b.py\",\n  \"edits\": []\n}",
+  "step": {
+   "activity": "edit",
+   "target": "b.py"
+  }
+ },
+ {
+  "name": "NotebookEdit",
+  "input": {
+   "notebook_path": "/n/analysis.ipynb"
+  },
+  "summary": null,
+  "preview": "{\n  \"notebook_path\": \"/n/analysis.ipynb\"\n}",
+  "step": {
+   "activity": "edit",
+   "target": "analysis.ipynb"
+  }
+ },
+ {
+  "name": "apply_patch",
+  "input": {
+   "path": "src/lib.rs"
+  },
+  "summary": null,
+  "preview": "{\n  \"path\": \"src/lib.rs\"\n}",
+  "step": {
+   "activity": "edit",
+   "target": "lib.rs"
+  }
+ },
+ {
+  "name": "str_replace",
+  "input": {
+   "path": "a.txt"
+  },
+  "summary": null,
+  "preview": "{\n  \"path\": \"a.txt\"\n}",
+  "step": {
+   "activity": "edit",
+   "target": "a.txt"
+  }
+ },
+ {
+  "name": "view",
+  "input": {
+   "path": "/x/y/"
+  },
+  "summary": null,
+  "preview": "{\n  \"path\": \"/x/y/\"\n}",
+  "step": {
+   "activity": "read",
+   "target": "y"
+  }
+ },
+ {
+  "name": "create_file",
+  "input": {
+   "file": "new.md"
+  },
+  "summary": null,
+  "preview": "{\n  \"file\": \"new.md\"\n}",
+  "step": {
+   "activity": "write",
+   "target": "new.md"
+  }
+ },
+ {
+  "name": "WebSearch",
+  "input": {
+   "query": "best ramen in Seoul 서울 라멘"
+  },
+  "summary": null,
+  "preview": "{\n  \"query\": \"best ramen in Seoul 서울 라멘\"\n}",
+  "step": {
+   "activity": "web",
+   "target": "best ramen in Seoul 서울 라멘"
+  }
+ },
+ {
+  "name": "web_search",
+  "input": {
+   "q": "rust async"
+  },
+  "summary": null,
+  "preview": "{\n  \"q\": \"rust async\"\n}",
+  "step": {
+   "activity": "web",
+   "target": "rust async"
+  }
+ },
+ {
+  "name": "mcp__brave__brave_search",
+  "input": {
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "summary": null,
+  "preview": "{\n  \"query\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+  "step": {
+   "activity": "web",
+   "target": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+   "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ },
+ {
+  "name": "WebSearch",
+  "input": {},
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "WebSearch",
+  "input": "plain query string",
+  "summary": null,
+  "preview": "plain query string",
+  "step": {
+   "activity": "web",
+   "target": "plain query string"
+  }
+ },
+ {
+  "name": "WebFetch",
+  "input": {
+   "url": "https://www.example.com/docs/page?x=1",
+   "prompt": "summarize"
+  },
+  "summary": null,
+  "preview": "{\n  \"url\": \"https://www.example.com/docs/page?x=1\",\n  \"prompt\": \"summarize\"\n}",
+  "step": {
+   "activity": "fetch",
+   "target": "example.com",
+   "detail": "example.com/docs/page"
+  }
+ },
+ {
+  "name": "WebFetch",
+  "input": {
+   "url": "https://example.com/"
+  },
+  "summary": null,
+  "preview": "{\n  \"url\": \"https://example.com/\"\n}",
+  "step": {
+   "activity": "fetch",
+   "target": "example.com"
+  }
+ },
+ {
+  "name": "fetch",
+  "input": {
+   "url": "not a url"
+  },
+  "summary": null,
+  "preview": "{\n  \"url\": \"not a url\"\n}",
+  "step": null
+ },
+ {
+  "name": "mcp__web__read_page",
+  "input": {
+   "href": "http://sub.example.org:8080/a/b"
+  },
+  "summary": null,
+  "preview": "{\n  \"href\": \"http://sub.example.org:8080/a/b\"\n}",
+  "step": {
+   "activity": "fetch",
+   "target": "sub.example.org",
+   "detail": "sub.example.org/a/b"
+  }
+ },
+ {
+  "name": "Glob",
+  "input": {
+   "pattern": "**/*.rs"
+  },
+  "summary": null,
+  "preview": "{\n  \"pattern\": \"**/*.rs\"\n}",
+  "step": null
+ },
+ {
+  "name": "Grep",
+  "input": {
+   "pattern": "needle",
+   "path": "src"
+  },
+  "summary": null,
+  "preview": "{\n  \"pattern\": \"needle\",\n  \"path\": \"src\"\n}",
+  "step": null
+ },
+ {
+  "name": "Task",
+  "input": {
+   "description": "explore",
+   "prompt": "look around"
+  },
+  "summary": null,
+  "preview": "{\n  \"description\": \"explore\",\n  \"prompt\": \"look around\"\n}",
+  "step": null
+ },
+ {
+  "name": "TodoWrite",
+  "input": {
+   "todos": [
+    {
+     "content": "a",
+     "status": "pending"
+    }
+   ]
+  },
+  "summary": null,
+  "preview": "{\n  \"todos\": [\n    {\n      \"content\": \"a\",\n      \"status\": \"pending\"\n    }\n  ]\n}",
+  "step": null
+ },
+ {
+  "name": "mcp__agents__ask_bot",
+  "input": {
+   "bot": "Ada",
+   "message": "hello"
+  },
+  "summary": null,
+  "preview": "{\n  \"bot\": \"Ada\",\n  \"message\": \"hello\"\n}",
+  "step": null
+ },
+ {
+  "name": "mcp__data__query",
+  "input": {
+   "sql": "select * from t where token = 'abc'"
+  },
+  "summary": null,
+  "preview": "{\n  \"sql\": \"select * from t where token = 'abc'\"\n}",
+  "step": null
+ },
+ {
+  "name": "edit",
+  "input": [
+   {
+    "path": "/a/one.txt",
+    "kind": {
+     "type": "add"
+    }
+   },
+   {
+    "path": "/a/two.txt",
+    "kind": {
+     "type": "add"
+    }
+   }
+  ],
+  "summary": null,
+  "preview": "[\n  {\n    \"path\": \"/a/one.txt\",\n    \"kind\": {\n      \"type\": \"add\"\n    }\n  },\n  {\n    \"path\": \"/a/two.txt\",\n    \"kind\": {\n      \"type\": \"add\"\n    }\n  }\n]",
+  "step": {
+   "activity": "write",
+   "target": "one.txt"
+  }
+ },
+ {
+  "name": "edit",
+  "input": [
+   {
+    "path": "/a/one.txt",
+    "kind": {
+     "type": "update"
+    }
+   }
+  ],
+  "summary": null,
+  "preview": "[\n  {\n    \"path\": \"/a/one.txt\",\n    \"kind\": {\n      \"type\": \"update\"\n    }\n  }\n]",
+  "step": {
+   "activity": "edit",
+   "target": "one.txt"
+  }
+ },
+ {
+  "name": "Unknown",
+  "input": {
+   "anything": true
+  },
+  "summary": null,
+  "preview": "{\n  \"anything\": true\n}",
+  "step": null
+ },
+ {
+  "name": "",
+  "input": {},
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "mcp__server__Read",
+  "input": {
+   "file_path": "/z/q.txt"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/z/q.txt\"\n}",
+  "step": {
+   "activity": "read",
+   "target": "q.txt"
+  }
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "token": "abc",
+   "api_key": "k",
+   "apiKey": "k2",
+   "api-key": "k3",
+   "password": "p",
+   "Authorization": "Bearer x",
+   "cookie": "c",
+   "keys": [
+    "a"
+   ],
+   "my_key": "v",
+   "monkey": "kept",
+   "data": "QUJD",
+   "blob": "x",
+   "base64": "y",
+   "nested": {
+    "secret": "s",
+    "plain": "ok"
+   }
+  },
+  "summary": null,
+  "preview": "{\n  \"token\": \"«redacted 10 chars»\",\n  \"api_key\": \"«redacted 10 chars»\",\n  \"apiKey\": \"«redacted 10 chars»\",\n  \"api-key\": \"«redacted 10 chars»\",\n  \"password\": \"«redacted 10 chars»\",\n  \"Authorization\": \"«redacted 10 chars»\",\n  \"cookie\": \"[redacted]\",\n  \"keys\": \"«redacted 10 chars»\",\n  \"my_key\": \"«redacted 10 chars»\",\n  \"monkey\": \"kept\",\n  \"data\": \"[binary content omitted]\",\n  \"blob\": \"[binary content omitted]\",\n  \"base64\": \"[binary content omitted]\",\n  \"nested\": {\n    \"secret\": \"«redacted 10 chars»\",\n    \"plain\": \"ok\"\n  }\n}",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "text": "the key is sk-ant-abcdefghijklmnop1234",
+   "env": [
+    {
+     "name": "API_TOKEN",
+     "value": "abcd"
+    },
+    {
+     "name": "PLAIN",
+     "value": "password=hunter2hunter2"
+    }
+   ]
+  },
+  "summary": null,
+  "preview": "{\n  \"text\": \"the key is «redacted 27 chars»\",\n  \"env\": [\n    {\n      \"name\": \"API_TOKEN\",\n      \"value\": \"«redacted 4 chars»\"\n    },\n    {\n      \"name\": \"PLAIN\",\n      \"value\": \"password=«redacted 14 chars»\"\n    }\n  ]\n}",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "json": "{\"inner\":{\"token\":\"t\",\"n\":1}}",
+   "list": "[1,2,3]",
+   "notjson": "{oops",
+   "image": "data:image/png;base64,AAAA",
+   "big": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  },
+  "summary": null,
+  "preview": "{\n  \"json\": {\n    \"inner\": {\n      \"token\": \"«redacted 10 chars»\",\n      \"n\": 1\n    }\n  },\n  \"list\": [\n    1,\n    2,\n    3\n  ],\n  \"notjson\": \"{oops\",\n  \"image\": \"[binary content omitted]\",\n  \"big\": \"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n[… preview shortened]",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "many": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "deep": {
+    "a": {
+     "b": {
+      "c": {
+       "d": {
+        "e": {
+         "f": {
+          "g": {
+           "h": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "summary": null,
+  "preview": "{\n  \"many\": [\n    0,\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7,\n    8,\n    9,\n    10,\n    11,\n    12,\n    13,\n    14,\n    15,\n    16,\n    17,\n    18,\n    19,\n    20,\n    21,\n    22,\n    23,\n    24,\n    25,\n    26,\n    27,\n    28,\n    29,\n    30,\n    31,\n    32,\n    33,\n    34,\n    35,\n    36,\n    37,\n    38,\n    39,\n    \"[additional items omitted]\"\n  ],\n  \"deep\": {\n    \"a\": {\n      \"b\": {\n        \"c\": {\n          \"d\": {\n            \"e\": {\n              \"f\": \"[additional data omitted]\"\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "field0": 0,
+   "field1": 1,
+   "field2": 2,
+   "field3": 3,
+   "field4": 4,
+   "field5": 5,
+   "field6": 6,
+   "field7": 7,
+   "field8": 8,
+   "field9": 9,
+   "field10": 10,
+   "field11": 11,
+   "field12": 12,
+   "field13": 13,
+   "field14": 14,
+   "field15": 15,
+   "field16": 16,
+   "field17": 17,
+   "field18": 18,
+   "field19": 19,
+   "field20": 20,
+   "field21": 21,
+   "field22": 22,
+   "field23": 23,
+   "field24": 24,
+   "field25": 25,
+   "field26": 26,
+   "field27": 27,
+   "field28": 28,
+   "field29": 29,
+   "field30": 30,
+   "field31": 31,
+   "field32": 32,
+   "field33": 33,
+   "field34": 34,
+   "field35": 35,
+   "field36": 36,
+   "field37": 37,
+   "field38": 38,
+   "field39": 39,
+   "field40": 40,
+   "field41": 41,
+   "field42": 42,
+   "field43": 43,
+   "field44": 44
+  },
+  "summary": null,
+  "preview": "{\n  \"field0\": 0,\n  \"field1\": 1,\n  \"field2\": 2,\n  \"field3\": 3,\n  \"field4\": 4,\n  \"field5\": 5,\n  \"field6\": 6,\n  \"field7\": 7,\n  \"field8\": 8,\n  \"field9\": 9,\n  \"field10\": 10,\n  \"field11\": 11,\n  \"field12\": 12,\n  \"field13\": 13,\n  \"field14\": 14,\n  \"field15\": 15,\n  \"field16\": 16,\n  \"field17\": 17,\n  \"field18\": 18,\n  \"field19\": 19,\n  \"field20\": 20,\n  \"field21\": 21,\n  \"field22\": 22,\n  \"field23\": 23,\n  \"field24\": 24,\n  \"field25\": 25,\n  \"field26\": 26,\n  \"field27\": 27,\n  \"field28\": 28,\n  \"field29\": 29,\n  \"field30\": 30,\n  \"field31\": 31,\n  \"field32\": 32,\n  \"field33\": 33,\n  \"field34\": 34,\n  \"field35\": 35,\n  \"field36\": 36,\n  \"field37\": 37,\n  \"field38\": 38,\n  \"field39\": 39,\n  \"…\": \"[additional fields omitted]\"\n}",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "empty": {},
+   "none": null,
+   "flag": false,
+   "n": 1.5,
+   "s": ""
+  },
+  "summary": null,
+  "preview": "{\n  \"empty\": {},\n  \"none\": null,\n  \"flag\": false,\n  \"n\": 1.5,\n  \"s\": \"\"\n}",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": [],
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": "",
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": "   ",
+  "summary": null,
+  "preview": null,
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": 42,
+  "summary": null,
+  "preview": "42",
+  "step": null
+ },
+ {
+  "name": "Tool",
+  "input": "plain text input",
+  "summary": null,
+  "preview": "plain text input",
+  "step": null
+ },
+ {
+  "name": "web🙂search",
+  "input": {
+   "query": "q"
+  },
+  "summary": null,
+  "preview": "{\n  \"query\": \"q\"\n}",
+  "step": null
+ },
+ {
+  "name": "web·search",
+  "input": {
+   "query": "q"
+  },
+  "summary": null,
+  "preview": "{\n  \"query\": \"q\"\n}",
+  "step": {
+   "activity": "web",
+   "target": "q"
+  }
+ },
+ {
+  "name": "read🙂file",
+  "input": {
+   "file_path": "/a/b.txt"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/a/b.txt\"\n}",
+  "step": null
+ },
+ {
+  "name": "write𝟛file",
+  "input": {
+   "file_path": "/a/b.txt"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/a/b.txt\"\n}",
+  "step": null
+ },
+ {
+  "name": "multi🙂edit",
+  "input": {
+   "file_path": "/a/b.txt"
+  },
+  "summary": null,
+  "preview": "{\n  \"file_path\": \"/a/b.txt\"\n}",
+  "step": null
+ },
+ {
+  "name": "get🙂page",
+  "input": {
+   "url": "https://example.com/x"
+  },
+  "summary": null,
+  "preview": "{\n  \"url\": \"https://example.com/x\"\n}",
+  "step": null
+ },
+ {
+  "name": "get한page",
+  "input": {
+   "url": "https://example.com/x"
+  },
+  "summary": null,
+  "preview": "{\n  \"url\": \"https://example.com/x\"\n}",
+  "step": {
+   "activity": "fetch",
+   "target": "example.com",
+   "detail": "example.com/x"
+  }
+ },
+ {
+  "name": "Tool",
+  "input": {
+   "api🙂key": "shown",
+   "api한key": "hidden",
+   "apiſkey": "hidden",
+   "toKen": "shown"
+  },
+  "summary": null,
+  "preview": "{\n  \"api🙂key\": \"shown\",\n  \"api한key\": \"[redacted]\",\n  \"apiſkey\": \"[redacted]\",\n  \"toKen\": \"«redacted 5 chars»\"\n}",
+  "step": null
+ },
+ {
+  "output": "ok",
+  "preview": "ok"
+ },
+ {
+  "output": "",
+  "preview": null
+ },
+ {
+  "output": "   ",
+  "preview": null
+ },
+ {
+  "output": [
+   {
+    "type": "text",
+    "text": "hi"
+   }
+  ],
+  "preview": "[\n  {\n    \"type\": \"text\",\n    \"text\": \"hi\"\n  }\n]"
+ },
+ {
+  "output": [
+   {
+    "type": "text",
+    "text": "the key is sk-ant-abcdefghijklmnop1234"
+   }
+  ],
+  "preview": "[\n  {\n    \"type\": \"text\",\n    \"text\": \"the key is «redacted 27 chars»\"\n  }\n]"
+ },
+ {
+  "output": {
+   "stdout": "done\n",
+   "stderr": "",
+   "token": "x"
+  },
+  "preview": "{\n  \"stdout\": \"done\\n\",\n  \"stderr\": \"\",\n  \"token\": \"«redacted 10 chars»\"\n}"
+ },
+ {
+  "output": "{\"a\":1}",
+  "preview": "{\n  \"a\": 1\n}"
+ },
+ {
+  "output": "[\"x\"]",
+  "preview": "[\n  \"x\"\n]"
+ },
+ {
+  "output": "line\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n",
+  "preview": "line\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n\n[… preview shortened]"
+ },
+ {
+  "output": null,
+  "preview": "null"
+ },
+ {
+  "output": 7,
+  "preview": "7"
+ },
+ {
+  "output": true,
+  "preview": "true"
+ },
+ {
+  "output": [
+   {
+    "type": "image",
+    "source": {
+     "type": "base64",
+     "data": "QUJD"
+    }
+   }
+  ],
+  "preview": "[\n  {\n    \"type\": \"image\",\n    \"source\": {\n      \"type\": \"base64\",\n      \"data\": \"[binary content omitted]\"\n    }\n  }\n]"
+ },
+ {
+  "output": "data:text/plain;base64,QUJD",
+  "preview": "[binary content omitted]"
+ }
+]

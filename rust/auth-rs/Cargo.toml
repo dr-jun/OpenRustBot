@@ -1,0 +1,26 @@
+[package]
+name = "auth-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "The session registry and request authentication of OpenMausBot v0.1.177 (f02fb41, `server/sessions.ts` and `server/request-auth.ts`) in Rust: pairing codes, sessions kept by digest in `sessions.json`, stream tickets, the lockouts, team and sign-in membership, request authentication, allowlists, body checks, and the seat count of `server/routes/seats.ts`"
+
+[dependencies]
+base64 = "0.22"
+gethostname = "1"
+getrandom = "0.4"
+indexmap = "2"
+pairing-code-rs = { path = "../pairing-code-rs" }
+regex = "1"
+ryu-js = "1"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.10"
+url = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
