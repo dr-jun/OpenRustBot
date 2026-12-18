@@ -12,17 +12,17 @@
 **The 100% Pure Rust AI Agent Operating System & Native Metal GPU Desktop App.**  
 **Zero Electron. Zero Node.js. Zero WebView. Zero JavaScript.**
 
-[![Pure Rust](https://img.shields.io/badge/100%25%20Pure%20Rust-227k%20LOC%20%C2%B7%2013%20Crates-ea580c?style=for-the-badge&logo=rust&logoColor=white)](#architecture)
-[![Server Speed](https://img.shields.io/badge/Server-145%20ms%20%C2%B7%2012.4%20MiB%20RSS-0f172a?style=for-the-badge)](#why-pure-rust)
-[![GPU Native](https://img.shields.io/badge/Desktop%20UI-Metal%20%2F%20wgpu%20%C2%B7%20iced%200.14-2563eb?style=for-the-badge)](#live-demo)
-[![Verified](https://img.shields.io/badge/Verified-0.0%25%20Fallback%20%C2%B7%200%20Warnings-10b981?style=for-the-badge)](#verification--benchmarks)
+[![Pure Rust](https://img.shields.io/badge/100%25%20Pure%20Rust-227k%20LOC%20%C2%B7%2013%20Crates-ea580c?style=for-the-badge&logo=rust&logoColor=white)](#-architecture)
+[![Server Speed](https://img.shields.io/badge/Server-145%20ms%20%C2%B7%2012.4%20MiB%20RSS-0f172a?style=for-the-badge)](#-why-pure-rust)
+[![GPU Native](https://img.shields.io/badge/Desktop%20UI-Metal%20%2F%20wgpu%20%C2%B7%20iced%200.14-2563eb?style=for-the-badge)](#-live-demo)
+[![Verified](https://img.shields.io/badge/Verified-0.0%25%20Fallback%20%C2%B7%200%20Warnings-10b981?style=for-the-badge)](#-verification--benchmarks)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)](LICENSE)
 
 <br />
 
 **English** · [한국어](README.ko.md)
 
-[Live Demo](#-live-demo) · [Agent Styles](#-built-in-gpu-bot-styles) · [Why Pure Rust](#-why-pure-rust) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Verification](#-verification--benchmarks) · [Roadmap](#-v020-alpha-whats-new--roadmap)
+[Live Demo](#-live-demo) · [Why Pure Rust](#-why-pure-rust) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Verification](#-verification--benchmarks) · [Roadmap](#-v020-alpha-whats-new--roadmap)
 
 </div>
 
@@ -36,7 +36,7 @@
     </td>
     <td width="25%" valign="top">
       <strong>⚡ Native Metal GPU Desktop (12 MB)</strong><br/><br/>
-      Built on <code>iced 0.14</code> + <code>wgpu</code> + HarfBuzz shaping. Pure-Rust GPU bot characters (<strong>Soft</strong> &amp; <strong>Swift</strong> modes), 13 skins, native charts, SQL workbench, and a zero-WebView HTML frame.
+      Built on <code>iced 0.14</code> + <code>wgpu</code> + HarfBuzz shaping. GPU-rendered characters, 13 native skins, native charts, SQL workbench, and a zero-WebView HTML frame.
     </td>
     <td width="25%" valign="top">
       <strong>🛡️ Memory-Safe Autonomous Runtime</strong><br/><br/>
@@ -51,7 +51,7 @@
 
 ---
 
-## 🖥️ Live Demo
+## 🖥 Live Demo
 
 > Every screenshot below is an **authentic `2760×1764` Retina capture** of `openmausbot-desktop` running natively on Apple Silicon Metal (`wgpu`), connected over loopback HTTP + live SSE to the standalone zero-Node `openrustbot` server. *(The `10 MB` memory chart shown inside the sample chat bubble is illustrative sample data; see [Why Pure Rust](#-why-pure-rust) for measured hardware benchmarks.)*
 
@@ -86,31 +86,10 @@
       Orchestrate specialized agents (<code>Anvil</code>, <code>Quarry</code>, <code>Prism</code>, <code>Loom</code>, <code>Vesper</code>, <code>Drift</code>) with isolated workspaces, per-agent <code>SOUL.md</code> personas, and tiered approval policies.
     </td>
     <td width="50%" valign="top">
-      <a href="docs/assets/demo-settings.png"><img src="docs/assets/demo-settings.png" alt="13 Curated Native Skins and Soft/Swift Bot Style Switcher" width="100%" /></a>
+      <a href="docs/assets/demo-settings.png"><img src="docs/assets/demo-settings.png" alt="Settings with native theme previews" width="100%" /></a>
       <br/>
-      <strong>13 Curated Native Skins + Soft / Swift Bot Styles</strong><br/>
-      Instant hardware-accelerated palette switching across 7 dark and 6 light themes, plus live switching between <strong>Soft</strong> and <strong>Swift</strong> GPU-rendered bot character styles.
-    </td>
-  </tr>
-</table>
-
----
-
-## ✨ Built-In GPU Bot Styles
-
-All companion characters and navigation icons are drawn directly in pure Rust (`rust/desktop-ui/src/characters.rs`, `#![forbid(unsafe_code)]`) with anti-aliased Metal `wgpu` paths — zero bundled PNG sprites or SVGs at runtime. Switch between **Soft** (default) and **Swift** live inside **Settings → Appearance**.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="docs/assets/team-soft.png"><img src="docs/assets/team-soft.png" alt="OpenRustBot Soft Character Style — Anvil, Quarry, Prism, Loom, Vesper, Drift" width="100%" /></a>
-      <br/>
-      <strong>Soft Mode (Default)</strong> — Warm, expressive sculptural silhouettes with distinct per-agent eyes for relaxed day-to-day collaboration.
-    </td>
-    <td width="50%" valign="top">
-      <a href="docs/assets/team-swift.png"><img src="docs/assets/team-swift.png" alt="OpenRustBot Swift Character Style — Six Agile Bots" width="100%" /></a>
-      <br/>
-      <strong>Swift Mode</strong> — Sleek, forward-leaning aerodynamic silhouettes built to echo Rust's speed and agility.
+      <strong>13 Native Skins</strong><br/>
+      Preview 7 dark and 6 light themes in Settings and apply a new palette without restarting the app.
     </td>
   </tr>
 </table>
@@ -163,7 +142,7 @@ target/release/openrustbot:
 
 ---
 
-## 🏗️ Architecture
+## 🏗 Architecture
 
 <p align="center">
   <img src="docs/assets/bare-metal-stack.png" alt="OpenRustBot Bare-Metal Architecture — Metal GPU UI, Agent Runtime, Local Memory, Single Binary" width="100%" />
@@ -171,7 +150,7 @@ target/release/openrustbot:
 
 ```mermaid
 flowchart LR
-    UI["openmausbot-desktop (12 MB)<br/>iced 0.14 · Metal wgpu · HarfBuzz<br/>Soft/Swift Bots · 13 Skins · GPU Charts · HTML Frame"]
+    UI["openmausbot-desktop (12 MB)<br/>iced 0.14 · Metal wgpu · HarfBuzz<br/>13 Skins · GPU Charts · HTML Frame"]
     API["openrustbot Front Door (23 MB)<br/>Axum · Auth Gate · Webhook Ingress"]
     SRV["server-rs Turn Runtime<br/>Live Steering · Queue · Approvals · Vault"]
     MCP["Streamable HTTP MCP<br/>agents (16 tools) · data · state"]
@@ -194,7 +173,7 @@ flowchart LR
 | --- | ---: | :---: | --- |
 | `rust/server-rs` | 176,763 | ✓ | Full HTTP API, turn runtime, live steering/queueing, Streamable HTTP MCP servers, approvals, hooks, vault, routines, webhooks, secret redaction |
 | `rust/auth-rs` | 10,428 | ✓ | Session registry, loopback/origin/proxy auth enforcement, device pairing |
-| `rust/desktop-ui` | 9,690 | ✓ | `openmausbot-desktop` native Metal GPU app, Soft/Swift GPU characters, 13 skins, GPU charts, zero-WebView HTML frame, SQL sheet, PNG screen viewer |
+| `rust/desktop-ui` | 9,690 | ✓ | `openmausbot-desktop` native Metal GPU app, 13 skins, GPU charts, zero-WebView HTML frame, SQL sheet, PNG screen viewer |
 | `rust/app` | 8,362 | — | `openrustbot` standalone binary, Axum router, auth gate, webhook receiver, graceful shutdown |
 | `rust/checkpoints-rs` | 4,483 | ✓ | Shadow-Git workspace snapshots, turn diffs, and file digests |
 | `rust/storage-rs` | 4,212 | ✓ | SQLite + FTS5 message transcripts, thread state, and follow-up persistence |
@@ -277,7 +256,6 @@ Full verification evidence is published in [`docs/RELEASE-STATUS.md`](docs/RELEA
 
 ### Shipped in `v0.2.0-alpha`
 - **Original Pure-Rust Desktop UI Overhaul**: New slim vector navigation rail, clean agent roster (`Anvil`, `Quarry`, `Prism`, `Loom`, `Vesper`, `Drift`), warm matte dark palette, refined typography, and single-line floating pill composer.
-- **GPU-Rendered Companion Characters (`Soft` & `Swift`)**: Pure-Rust `#![forbid(unsafe_code)]` Metal `wgpu` character renderer (`characters.rs`) with distinct per-agent expressions and live style switching in **Settings → Appearance**.
 - **Upgraded Native GPU Charts & Workspace Polish**: Clean integer Y-axis ticks, direct bar value callouts, highlight-series contrast, zero-clipping approval cards, and unified polish across Chat, Apps & HTML, Data & SQL, Team Map, and Settings.
 - **Original Brand Identity & App Icon**: New agile Rust-orange companion icon (`AppIcon.icns`) and reproducible M4 Max server benchmark evidence (`145 ms · 12.4 MiB RSS`).
 

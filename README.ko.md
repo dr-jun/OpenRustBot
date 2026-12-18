@@ -12,9 +12,9 @@
 **100% 순수 Rust 기반 AI 에이전트 OS & 네이티브 Metal GPU 데스크톱 앱.**  
 **Zero Electron. Zero Node.js. Zero WebView. Zero JavaScript.**
 
-[![Pure Rust](https://img.shields.io/badge/100%25%20Pure%20Rust-227k%20LOC%20%C2%B7%2013%20Crates-ea580c?style=for-the-badge&logo=rust&logoColor=white)](README.md#architecture)
-[![Server Speed](https://img.shields.io/badge/Server-145%20ms%20%C2%B7%2012.4%20MiB%20RSS-0f172a?style=for-the-badge)](README.md#why-pure-rust)
-[![GPU Native](https://img.shields.io/badge/Desktop%20UI-Metal%20%2F%20wgpu%20%C2%B7%20iced%200.14-2563eb?style=for-the-badge)](README.md#live-demo)
+[![Pure Rust](https://img.shields.io/badge/100%25%20Pure%20Rust-227k%20LOC%20%C2%B7%2013%20Crates-ea580c?style=for-the-badge&logo=rust&logoColor=white)](README.md#-architecture)
+[![Server Speed](https://img.shields.io/badge/Server-145%20ms%20%C2%B7%2012.4%20MiB%20RSS-0f172a?style=for-the-badge)](README.md#-why-pure-rust)
+[![GPU Native](https://img.shields.io/badge/Desktop%20UI-Metal%20%2F%20wgpu%20%C2%B7%20iced%200.14-2563eb?style=for-the-badge)](README.md#-live-demo)
 [![Verified](https://img.shields.io/badge/Verified-0.0%25%20Fallback%20%C2%B7%200%20Warnings-10b981?style=for-the-badge)](docs/RELEASE-STATUS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)](LICENSE)
 
@@ -82,28 +82,9 @@
       <code>Anvil</code>, <code>Quarry</code>, <code>Prism</code>, <code>Loom</code>, <code>Vesper</code>, <code>Drift</code> 6종 에이전트의 작업 공간·SOUL 프로필·승인 등급을 한눈에 제어합니다.
     </td>
     <td width="50%" valign="top">
-      <img src="docs/assets/demo-settings.png" alt="13 Native Skins and Bot Styles" width="100%" /><br/>
-      <strong>13종 네이티브 스킨 + Soft / Swift 봇 스타일 전환</strong><br/>
-      다크 7종·라이트 6종 테마와 GPU 캐릭터 스타일(<code>Soft</code> / <code>Swift</code>)을 지연 없이 즉시 전환합니다.
-    </td>
-  </tr>
-</table>
-
----
-
-## 내장 GPU 봇 스타일 (Soft / Swift)
-
-모든 캐릭터와 좌측 벡터 아이콘은 외부 PNG/SVG 없이 순수 Rust(`characters.rs`, `#![forbid(unsafe_code)]`)로 Metal GPU에 직접 그립니다.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/assets/team-soft.png" alt="Soft Mode Characters" width="100%" /><br/>
-      <strong>Soft 모드 (기본)</strong> — 부드러운 조형과 역할별 개성 있는 눈빛
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/assets/team-swift.png" alt="Swift Mode Characters" width="100%" /><br/>
-      <strong>Swift 모드</strong> — Rust 특유의 빠르고 날렵한 속도감을 강조한 실루엣
+      <img src="docs/assets/demo-settings.png" alt="설정 화면의 테마 미리보기" width="100%" /><br/>
+      <strong>13종 네이티브 스킨</strong><br/>
+      설정에서 다크 테마 7종과 라이트 테마 6종을 미리 보고 앱을 재시작하지 않고 바로 적용할 수 있습니다.
     </td>
   </tr>
 </table>
