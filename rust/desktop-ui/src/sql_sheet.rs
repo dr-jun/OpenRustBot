@@ -8,7 +8,7 @@
 //! - One-click **Plot as Native Chart** feeding result columns directly into `crate::charts`
 
 use iced::widget::{
-    Column, Row, button, column, container, pick_list, row, scrollable, text, text_editor,
+    Column, Row, button, column, container, pick_list, row, scrollable, space, text, text_editor,
     text_input,
 };
 use iced::{Alignment, Background, Border, Element, Fill, Font, Length};
@@ -56,7 +56,7 @@ pub struct SqlSheetState {
 impl Default for SqlSheetState {
     fn default() -> Self {
         let tables = sample_tables();
-        let initial_sql = "SELECT day, turns, cost_usd, latency_ms\nFROM bot_metrics\nORDER BY cost_usd DESC\nLIMIT 20;";
+        let initial_sql = "SELECT day, turns\nFROM bot_metrics\nLIMIT 7;";
         let mut s = Self {
             tables,
             selected_table: 0,
@@ -69,7 +69,7 @@ impl Default for SqlSheetState {
             show_chart: true,
             chart_kind: ChartKind::Bar,
             chart_cache: None,
-            status: "Native Rust SQL workbench ready".into(),
+            status: "Ready".into(),
         };
         s.run_current_query();
         s
@@ -149,11 +149,7 @@ impl SqlSheetState {
         let res = execute_local_sql(&sql, &self.tables);
         match &res {
             Ok(tbl) => {
-                self.status = format!(
-                    "Query OK — {} row(s), {} col(s)",
-                    tbl.rows.len(),
-                    tbl.columns.len()
-                );
+                self.status = format!("{} rows  ·  {} columns", tbl.rows.len(), tbl.columns.len());
                 self.page = 0;
                 self.sort_col = None;
             }
@@ -218,21 +214,34 @@ impl SqlSheetState {
             return;
         }
         self.chart_cache = Some(ChartSpec {
-            title: format!("{} — Native Visualization", tbl.name),
+            title: if series.len() == 1 {
+                let mut name = series[0].name.clone();
+                if let Some(initial) = name.get_mut(..1) {
+                    initial.make_ascii_uppercase();
+                }
+                format!("{name} by {}", tbl.columns[0])
+            } else {
+                tbl.name.trim_start_matches("query:").to_owned()
+            },
             kind: self.chart_kind,
             labels,
             series,
             unit: String::new(),
+            highlight: None,
         });
     }
 
     pub fn view(&self, p: SkinPalette) -> Element<'_, SqlEvent> {
         // Left table list
-        let mut table_nav = Column::new().spacing(6);
+        let mut table_nav = Column::new().spacing(14);
         table_nav = table_nav.push(
             row![
-                text("Tables").size(13).color(p.muted),
-                button(text("Reload").size(11.5))
+                text("Tables")
+                    .size(15)
+                    .font(crate::SEMIBOLD)
+                    .color(p.ink)
+                    .width(Fill),
+                button(text("Reload").size(12))
                     .style(p.subtle_button_style())
                     .on_press(SqlEvent::ReloadFromServer),
             ]
@@ -240,7 +249,7 @@ impl SqlSheetState {
             .align_y(Alignment::Center),
         );
         for (idx, tbl) in self.tables.iter().enumerate() {
-            let active = idx == self.selected_table && self.query_result.is_none();
+            let active = idx == self.selected_table;
             table_nav = table_nav.push(
                 button(
                     column![
@@ -255,26 +264,28 @@ impl SqlSheetState {
                         .size(11)
                         .color(p.tertiary),
                     ]
-                    .spacing(2),
+                    .spacing(5),
                 )
                 .width(Fill)
+                .padding([11, 10])
                 .style(p.nav_button_style(active))
                 .on_press(SqlEvent::SelectTable(idx)),
             );
         }
 
         let left_pane = container(scrollable(table_nav).height(Fill))
-            .width(Length::Fixed(190.0))
+            .width(Length::Fixed(202.0))
             .height(Fill)
-            .padding(10)
+            .padding(14)
             .style(p.card_style());
 
         // Top SQL editor bar
         let sql_toolbar = row![
-            button(text("▶ Run SQL").size(12.5))
+            button(text("Run query").size(13).font(crate::SEMIBOLD))
+                .padding([8, 16])
                 .style(p.primary_button_style())
                 .on_press(SqlEvent::RunQuery),
-            button(text("All Rows").size(11.5))
+            button(text("All rows").size(11.5))
                 .style(p.subtle_button_style())
                 .on_press(SqlEvent::ApplyPreset("SELECT * FROM bot_metrics LIMIT 50;")),
             button(text("COUNT(*)").size(11.5))
@@ -282,9 +293,9 @@ impl SqlSheetState {
                 .on_press(SqlEvent::ApplyPreset("SELECT COUNT(*) FROM bot_metrics;")),
             button(
                 text(if self.show_chart {
-                    "Hide Chart"
+                    "Hide chart"
                 } else {
-                    "Plot Chart"
+                    "Show chart"
                 })
                 .size(12)
             )
@@ -297,21 +308,19 @@ impl SqlSheetState {
             )
             .text_size(12)
             .style(p.pick_list_style()),
-            text(&self.status).size(11.5).color(p.muted),
+            space().width(Fill),
+            text(&self.status).size(12).color(p.muted),
         ]
         .spacing(8)
         .align_y(Alignment::Center);
 
-        let editor_box = container(
-            text_editor(&self.editor)
-                .font(Font::MONOSPACE)
-                .size(13)
-                .height(Length::Fixed(96.0))
-                .on_action(SqlEvent::EditorAction),
-        )
-        .padding(6)
-        .width(Fill)
-        .style(p.inset_style());
+        let editor_box = text_editor(&self.editor)
+            .style(p.editor_style())
+            .padding(14)
+            .font(Font::MONOSPACE)
+            .size(13)
+            .height(Length::Fixed(84.0))
+            .on_action(SqlEvent::EditorAction);
 
         // Grid view
         let grid_el: Element<'_, SqlEvent> = match &self.query_result {
@@ -323,16 +332,16 @@ impl SqlSheetState {
             _ => self.render_grid(p),
         };
 
-        let mut right_col = column![sql_toolbar, editor_box].spacing(10).width(Fill);
+        let mut right_col = column![sql_toolbar, editor_box].spacing(14).width(Fill);
         if self.show_chart
             && let Some(spec) = &self.chart_cache
         {
-            right_col = right_col.push(chart_widget(spec, p, 220.0));
+            right_col = right_col.push(chart_widget(spec, p, 210.0));
         }
         right_col = right_col.push(grid_el);
 
         row![left_pane, container(right_col).width(Fill).height(Fill)]
-            .spacing(12)
+            .spacing(18)
             .height(Fill)
             .into()
     }
@@ -382,8 +391,9 @@ impl SqlSheetState {
                 .padding([6, 10])
                 .style(p.input_style())
                 .width(Length::Fixed(220.0)),
+            space().width(Fill),
             text(format!(
-                "Showing {}-{} of {} rows (page {}/{})",
+                "{}–{} of {}   ·   Page {} of {}",
                 if total == 0 { 0 } else { start + 1 },
                 end,
                 total,
@@ -392,12 +402,12 @@ impl SqlSheetState {
             ))
             .size(11.5)
             .color(p.muted),
-            button(text("← Prev").size(11.5))
+            button(text("Previous").size(11.5))
                 .style(p.subtle_button_style())
-                .on_press(SqlEvent::PagePrev),
-            button(text("Next →").size(11.5))
+                .on_press_maybe((page > 0).then_some(SqlEvent::PagePrev)),
+            button(text("Next").size(11.5))
                 .style(p.subtle_button_style())
-                .on_press(SqlEvent::PageNext),
+                .on_press_maybe((page < max_page).then_some(SqlEvent::PageNext)),
         ]
         .spacing(8)
         .align_y(Alignment::Center);
@@ -412,6 +422,7 @@ impl SqlSheetState {
             hdr = hdr.push(
                 button(text(format!("{col}{arrow}")).size(12).color(p.accent_text))
                     .width(Length::FillPortion(1))
+                    .padding([6, 10])
                     .style(p.nav_button_style(false))
                     .on_press(SqlEvent::SortColumn(c_idx)),
             );
@@ -423,7 +434,7 @@ impl SqlSheetState {
             for c_idx in 0..tbl.columns.len() {
                 let cell = r.get(c_idx).map(String::as_str).unwrap_or("");
                 row_w = row_w.push(
-                    container(text(cell).size(12.5).color(p.ink))
+                    container(text(cell).size(13).color(p.ink))
                         .width(Length::FillPortion(1))
                         .padding([5, 8]),
                 );
@@ -436,7 +447,7 @@ impl SqlSheetState {
                         background: Some(Background::Color(bg)),
                         border: Border {
                             color: p.border,
-                            width: 0.5,
+                            width: 0.0,
                             radius: 3.0.into(),
                         },
                         ..Default::default()
@@ -451,7 +462,7 @@ impl SqlSheetState {
                     background: Some(Background::Color(p.raised)),
                     border: Border {
                         color: p.border,
-                        width: 1.0,
+                        width: 0.0,
                         radius: 4.0.into(),
                     },
                     ..Default::default()
@@ -737,21 +748,21 @@ fn sample_tables() -> Vec<DataTable> {
             rows: vec![
                 vec![
                     "Morning Brief".into(),
-                    "Chief".into(),
+                    "Drift".into(),
                     "14".into(),
                     "2.3".into(),
                     "ok".into(),
                 ],
                 vec![
                     "PR Watch".into(),
-                    "DevOps".into(),
+                    "Anvil".into(),
                     "28".into(),
                     "4.1".into(),
                     "ok".into(),
                 ],
                 vec![
                     "Nightly Backup".into(),
-                    "Archive".into(),
+                    "Quarry".into(),
                     "7".into(),
                     "1.2".into(),
                     "ok".into(),

@@ -7,8 +7,7 @@
 use std::collections::HashMap;
 
 use iced::widget::{
-    Column, Row, button, checkbox, column, container, progress_bar, row, rule, scrollable, text,
-    text_input,
+    Column, Row, button, checkbox, column, container, progress_bar, row, rule, text, text_input,
 };
 use iced::{Alignment, Background, Border, Element, Fill, Length};
 
@@ -291,9 +290,7 @@ pub fn view_html_frame<'a>(
             root = root.push(el);
         }
     }
-    scrollable(container(root).padding(12).width(Fill))
-        .height(Fill)
-        .into()
+    root.into()
 }
 
 fn render_node<'a>(
@@ -340,7 +337,9 @@ fn render_node<'a>(
                     }
                     r.into()
                 } else {
-                    let mut col = Column::new().spacing(8).width(Fill);
+                    let mut col = Column::new()
+                        .spacing(if tag == "main" { 16 } else { 9 })
+                        .width(Fill);
                     for c in children {
                         if let Some(el) = render_node(c, state, p, depth + 1) {
                             col = col.push(el);
@@ -350,13 +349,30 @@ fn render_node<'a>(
                 };
 
                 if is_card {
-                    Some(container(content).padding(12).style(p.card_style()).into())
+                    Some(
+                        container(content)
+                            .padding([16, 20])
+                            .style(p.inset_style())
+                            .into(),
+                    )
                 } else {
                     Some(content)
                 }
             }
-            "h1" => Some(text(inner_text(children)).size(24).color(p.ink).into()),
-            "h2" => Some(text(inner_text(children)).size(19).color(p.ink).into()),
+            "h1" => Some(
+                text(inner_text(children))
+                    .size(22)
+                    .font(crate::SEMIBOLD)
+                    .color(p.ink)
+                    .into(),
+            ),
+            "h2" => Some(
+                text(inner_text(children))
+                    .size(17)
+                    .font(crate::SEMIBOLD)
+                    .color(p.ink)
+                    .into(),
+            ),
             "h3" | "h4" => Some(text(inner_text(children)).size(16).color(p.ink).into()),
             "h5" | "h6" => Some(text(inner_text(children)).size(14).color(p.muted).into()),
             "p" => Some(text(inner_text(children)).size(14).color(p.ink).into()),
@@ -474,7 +490,7 @@ fn render_node<'a>(
                                         .color(if ctag == "th" { p.accent_text } else { p.ink }),
                                 )
                                 .width(Length::FillPortion(1))
-                                .padding([5, 8]),
+                                .padding([7, 12]),
                             );
                         }
                     }
@@ -490,19 +506,13 @@ fn render_node<'a>(
                             background: Some(Background::Color(bg)),
                             border: Border {
                                 color: p.border,
-                                width: 0.5,
+                                width: 0.0,
                                 radius: 3.0.into(),
                             },
                             ..Default::default()
                         }));
                 }
-                Some(
-                    container(rows_out)
-                        .padding(6)
-                        .width(Fill)
-                        .style(p.card_style())
-                        .into(),
-                )
+                Some(container(rows_out).padding(0).width(Fill).into())
             }
             "button" | "a" => {
                 let label = inner_text(children);
@@ -521,11 +531,13 @@ fn render_node<'a>(
                     .cloned()
                     .unwrap_or_else(|| label_out.clone());
                 let class = attrs.get("class").map(String::as_str).unwrap_or("");
-                let primary = class.contains("primary") || tag == "button";
-                let btn = button(text(label_out.clone()).size(13)).on_press(HtmlEvent::Action {
-                    action,
-                    label: label_out,
-                });
+                let primary = class.contains("primary");
+                let btn = button(text(label_out.clone()).size(13))
+                    .padding([8, 14])
+                    .on_press(HtmlEvent::Action {
+                        action,
+                        label: label_out,
+                    });
                 Some(if primary {
                     btn.style(p.primary_button_style()).into()
                 } else {
@@ -555,6 +567,8 @@ fn render_node<'a>(
                         .unwrap_or_else(|| name.clone());
                     Some(
                         checkbox(checked)
+                            .size(16)
+                            .text_size(13)
                             .label(label)
                             .on_toggle(move |v| HtmlEvent::CheckboxToggled {
                                 name: name.clone(),
@@ -598,7 +612,7 @@ fn render_node<'a>(
                     .unwrap_or(100.0);
                 Some(
                     progress_bar(0.0..=max, value.clamp(0.0, max))
-                        .girth(8.0)
+                        .girth(5.0)
                         .style(p.progress_style())
                         .into(),
                 )
@@ -655,36 +669,26 @@ fn collect_trs<'a>(nodes: &'a [DomNode], out: &mut Vec<&'a [DomNode]>) {
 /// Sample interactive OpenMausBot App HTML demonstrating native pure-Rust DOM rendering.
 pub fn sample_app_html() -> &'static str {
     r#"<main>
-  <h1>OpenRustBot Live App Frame</h1>
-  <p>Rendered natively in <strong>100% Pure Rust (iced 0.14)</strong> — zero WebView, zero Electron, zero JavaScript.</p>
-  <div class="row">
-    <article class="card">
-      <h3>Active Bots</h3>
-      <p><strong>4</strong> <span class="badge success">Online</span></p>
-      <progress value="82" max="100"></progress>
-    </article>
-    <article class="card">
-      <h3>Rust Server Parity</h3>
-      <p><strong>100%</strong> <span class="badge">Zero Fallback</span></p>
-      <progress value="100" max="100"></progress>
-    </article>
-  </div>
-  <h2>Interactive Controls</h2>
-  <div class="row">
-    <input name="filter" placeholder="Filter workspace items..." />
-    <input type="checkbox" name="auto_refresh" checked aria-label="Auto Refresh" />
-    <button class="primary" data-action="sync_now">Run Sync</button>
-    <button data-action="export_report">Export Summary</button>
-  </div>
-  <h2>Recent Automation Runs</h2>
-  <table>
-    <thead><tr><th>Routine</th><th>Bot</th><th>Status</th><th>Duration</th></tr></thead>
-    <tbody>
-      <tr><td>Morning Brief</td><td>Chief</td><td>OK</td><td>1.4s</td></tr>
-      <tr><td>Inbox Triage</td><td>Ops</td><td>OK</td><td>2.1s</td></tr>
-      <tr><td>Daily Backup</td><td>Archive</td><td>OK</td><td>0.8s</td></tr>
-    </tbody>
-  </table>
+    <div class="row"><h1>Weekly overview</h1><span class="badge">Sample app</span></div>
+    <div class="row">
+        <article><small>Tasks completed</small><h1>42 of 48</h1><progress value="42" max="48"></progress></article>
+        <article><small>Active agents</small><h1>5 of 6</h1><progress value="5" max="6"></progress></article>
+        <article><small>Weekly budget</small><h1>$20.40 of $30</h1><progress value="20.4" max="30"></progress></article>
+    </div>
+    <h2>Recent runs</h2>
+    <table>
+        <thead><tr><th>Routine</th><th>Agent</th><th>Status</th><th>Duration</th></tr></thead>
+        <tbody>
+            <tr><td>Build check</td><td>Anvil</td><td>Complete</td><td>18.4 s</td></tr>
+            <tr><td>Search index</td><td>Quarry</td><td>Complete</td><td>2.1 s</td></tr>
+            <tr><td>Release notes</td><td>Loom</td><td>In review</td><td>4.8 s</td></tr>
+        </tbody>
+    </table>
+    <div class="row">
+        <input name="note" placeholder="Add a note to the weekly report…" />
+        <input type="checkbox" name="details" checked aria-label="Include details" />
+        <button class="primary" data-action="preview">Preview report</button>
+    </div>
 </main>"#
 }
 

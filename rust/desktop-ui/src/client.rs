@@ -661,7 +661,7 @@ impl BackendClient {
             .map_err(|e| e.to_string())?;
         response
             .error_for_status()
-            .map_err(|e| format!("검색 요청 실패 ({:?})", e.status()))?
+            .map_err(|e| format!("Search failed ({:?})", e.status()))?
             .json::<Results>()
             .await
             .map(|r| r.hits)
@@ -682,7 +682,7 @@ impl BackendClient {
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
         {
-            return Err("대화 식별자를 읽을 수 없습니다.".into());
+            return Err("Invalid conversation ID.".into());
         }
         let response = self
             .http
@@ -692,11 +692,11 @@ impl BackendClient {
             .await
             .map_err(|e| e.to_string())?;
         if response.status() == reqwest::StatusCode::NOT_FOUND {
-            return Err("메시지 또는 대화가 사라졌습니다.".into());
+            return Err("Message or conversation unavailable.".into());
         }
         response
             .error_for_status()
-            .map_err(|e| format!("메시지 조회 실패 ({:?})", e.status()))?
+            .map_err(|e| format!("Could not load messages ({:?})", e.status()))?
             .json::<Page>()
             .await
             .map(|p| p.messages)

@@ -7,7 +7,7 @@ use iced::advanced::layout::{self, Layout};
 use iced::advanced::renderer::{self, Quad};
 use iced::advanced::text::{self, Renderer as TextRenderer};
 use iced::advanced::widget::Tree;
-use iced::advanced::{Clipboard, Shell, Widget};
+use iced::advanced::{Clipboard, Renderer as _, Shell, Widget};
 use iced::{
     Alignment, Background, Border, Color, Element, Event, Font, Length, Pixels, Point, Rectangle,
     Shadow, Size, Theme, alignment, mouse,
@@ -74,6 +74,9 @@ pub struct ChartSpec {
     pub series: Vec<ChartSeries>,
     #[serde(default)]
     pub unit: String,
+    /// Optional category to emphasize in a single-series bar chart.
+    #[serde(default)]
+    pub highlight: Option<String>,
 }
 
 impl ChartSpec {
@@ -85,7 +88,7 @@ impl ChartSpec {
 
     pub fn sample_spend_chart() -> Self {
         Self {
-            title: "Daily AI Spend & Token Volume".to_string(),
+            title: "Daily spend by model".to_string(),
             kind: ChartKind::Bar,
             labels: vec![
                 "Mon".into(),
@@ -107,6 +110,7 @@ impl ChartSpec {
                 },
             ],
             unit: "$".into(),
+            highlight: None,
         }
     }
 }
@@ -195,8 +199,17 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
         let state = tree.state.downcast_ref::<ChartState>();
         let p = self.palette;
 
+        if bounds.width < 120. || bounds.height < 100. {
+            return;
+        }
+        let single = self.spec.kind == ChartKind::Bar && self.spec.series.len() == 1;
+        let focus = self
+            .spec
+            .highlight
+            .as_ref()
+            .filter(|name| single && self.spec.labels.contains(name));
         // Outer card background
-        fill_rect(renderer, bounds, p.card, p.border, 1.0, p.radius_lg);
+        fill_rect(renderer, bounds, p.inset, p.border, 0.8, p.radius_lg);
 
         // Title & legend header
         let pad = 18.0;
@@ -214,6 +227,9 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
         let mut legend_x = bounds.x + pad;
         let legend_y = bounds.y + 36.0;
         for (idx, series) in self.spec.series.iter().enumerate() {
+            if single {
+                break;
+            }
             let color = p.series_color(idx);
             fill_rect(
                 renderer,
@@ -240,20 +256,20 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
             }
         }
 
+        let top = if single { 54. } else { 67. };
         let plot = Rectangle::new(
-            Point::new(bounds.x + 70.0, bounds.y + 62.0),
+            Point::new(bounds.x + 55.0, bounds.y + top),
             Size::new(
-                (bounds.width - 92.0).max(60.0),
-                (bounds.height - 96.0).max(40.0),
+                (bounds.width - 81.0).max(32.0),
+                (bounds.height - top - 34.0).max(10.0),
             ),
         );
 
-        let (min_val, max_val) = value_range(self.spec);
+        let (min_val, max_val, ticks) = value_range(self.spec);
         let span = (max_val - min_val).max(1e-6);
 
         // Draw horizontal gridlines + Y ticks (except Pie / Heatmap)
         if !matches!(self.spec.kind, ChartKind::Pie | ChartKind::Heatmap) {
-            let ticks = 4usize;
             for t in 0..=ticks {
                 let frac = t as f32 / ticks as f32;
                 let y = plot.y + plot.height - frac * plot.height;
@@ -261,15 +277,15 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
                     renderer,
                     Rectangle::new(Point::new(plot.x, y), Size::new(plot.width, 1.0)),
                     Color {
-                        a: if t == 0 { 0.45 } else { 0.18 },
-                        ..p.border
+                        a: if t == 0 { 0.19 } else { 0.069 },
+                        ..p.ink
                     },
                     Color::TRANSPARENT,
                     0.0,
                     0.0,
                 );
-                let val = min_val + (frac as f64) * span;
-                let lbl = format_metric(val, &self.spec.unit);
+                let val = min_val + t as f64 * span / ticks as f64;
+                let lbl = axis_label(val, span / ticks as f64, &self.spec.unit);
                 draw_text(
                     renderer,
                     &lbl,
@@ -294,24 +310,49 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
                 if cols > 0 {
                     let s_count = self.spec.series.len().max(1);
                     let group_w = plot.width / cols as f32;
-                    let inner_pad = if self.spec.kind == ChartKind::Histogram {
-                        2.0
+                    let bar_w = if self.spec.kind == ChartKind::Histogram {
+                        group_w
                     } else {
-                        (group_w * 0.16).clamp(3.0, 14.0)
-                    };
-                    let usable = (group_w - inner_pad * 2.0).max(4.0);
-                    let bar_w = (usable / s_count as f32).max(2.0);
+                        (group_w * 0.60).min(98.)
+                    } / s_count as f32;
+                    let inset = (group_w - bar_w * s_count as f32) * 0.5;
+                    let zero = plot.y + plot.height * (max_val / span) as f32;
                     for c in 0..cols {
                         for (s_idx, series) in self.spec.series.iter().enumerate() {
-                            let val = series.values.get(c).copied().unwrap_or(0.0);
-                            let h = (((val - min_val) / span).clamp(0.0, 1.0) as f32) * plot.height;
-                            let bx = plot.x + c as f32 * group_w + inner_pad + s_idx as f32 * bar_w;
-                            let by = plot.y + plot.height - h;
+                            let Some(&val) = series.values.get(c) else {
+                                continue;
+                            };
+                            let y = plot.y
+                                + plot.height * ((max_val - val) / span).clamp(0., 1.) as f32;
+                            let bx = plot.x + group_w * c as f32 + inset + s_idx as f32 * bar_w;
+                            let h = (zero - y).abs();
                             let bar = Rectangle::new(
-                                Point::new(bx + 2.0, by),
-                                Size::new((bar_w - 6.0).max(3.0), h.max(3.0)),
+                                Point::new(bx + 1., y.min(zero)),
+                                Size::new((bar_w - 2.).max(0.5), h),
                             );
-                            let mut color = p.series_color(s_idx);
+                            let featured = focus.is_some() && focus == self.spec.labels.get(c);
+                            let mut color = if featured {
+                                Color::from_rgb8(249, 115, 22)
+                            } else if focus.is_some() {
+                                Color::from_rgb8(114, 128, 149)
+                            } else {
+                                p.series_color(s_idx)
+                            };
+                            if single && group_w >= 70. {
+                                let label = format_metric(val, &self.spec.unit);
+                                if label.chars().count() as f32 * 7. < group_w {
+                                    draw_text(
+                                        renderer,
+                                        &label,
+                                        Point::new(bx + bar_w * 0.5, bar.y - 19.),
+                                        Size::new(group_w, 18.),
+                                        12.,
+                                        if featured { p.accent_text } else { p.ink },
+                                        Alignment::Center,
+                                        bounds,
+                                    );
+                                }
+                            }
                             if hover_abs.is_some_and(|hp| bar.contains(hp)) {
                                 color = brighten(color, 0.15);
                                 let cat =
@@ -325,9 +366,29 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
                                     ),
                                 ));
                             }
-                            fill_rect(renderer, bar, color, Color::TRANSPARENT, 0.0, 5.0);
+                            if h > 0. {
+                                let radius = (h * 0.5).min(5.);
+                                renderer.fill_quad(
+                                    Quad {
+                                        bounds: bar,
+                                        border: Border {
+                                            radius: if val > 0. {
+                                                iced::border::top(radius)
+                                            } else {
+                                                iced::border::bottom(radius)
+                                            },
+                                            ..Default::default()
+                                        },
+                                        snap: false,
+                                        ..Default::default()
+                                    },
+                                    color,
+                                );
+                            }
                         }
-                        if let Some(lbl) = self.spec.labels.get(c) {
+                        if let Some(lbl) = self.spec.labels.get(c)
+                            && c % (60. / group_w).ceil().max(1.) as usize == 0
+                        {
                             draw_text(
                                 renderer,
                                 lbl,
@@ -460,7 +521,7 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
                         draw_text(
                             renderer,
                             lbl,
-                            Point::new(x - 24.0, plot.y + plot.height + 6.0),
+                            Point::new(x, plot.y + plot.height + 6.0),
                             Size::new(48.0, 16.0),
                             10.5,
                             p.tertiary,
@@ -611,7 +672,7 @@ impl<'a, Message> Widget<Message, Theme, iced::Renderer> for NativeChart<'a> {
             draw_text(
                 renderer,
                 &tip,
-                Point::new(tx + 8.0, ty + 5.0),
+                Point::new(tx + tip_w * 0.5, ty + 5.0),
                 Size::new(tip_w - 16.0, 16.0),
                 11.5,
                 p.ink,
@@ -632,7 +693,7 @@ fn col_count(spec: &ChartSpec) -> usize {
     spec.labels.len().max(max_series)
 }
 
-fn value_range(spec: &ChartSpec) -> (f64, f64) {
+fn value_range(spec: &ChartSpec) -> (f64, f64, usize) {
     let mut min_v = f64::INFINITY;
     let mut max_v = f64::NEG_INFINITY;
     for s in &spec.series {
@@ -644,19 +705,52 @@ fn value_range(spec: &ChartSpec) -> (f64, f64) {
         }
     }
     if !min_v.is_finite() || !max_v.is_finite() {
-        return (0.0, 1.0);
+        return (0.0, 1.0, 4);
     }
     if matches!(
         spec.kind,
         ChartKind::Bar | ChartKind::Histogram | ChartKind::Area
     ) {
         min_v = min_v.min(0.0);
+        max_v = max_v.max(0.0);
     }
-    if (max_v - min_v).abs() < 1e-9 {
-        (min_v.min(0.0), max_v + 1.0)
-    } else {
-        (min_v, max_v * 1.08)
+    if min_v == max_v {
+        let extra = if min_v == 0. { 1. } else { min_v.abs() * 0.1 };
+        if min_v < 0. {
+            min_v -= extra
+        } else {
+            max_v += extra
+        }
     }
+    let ideal = (max_v - min_v) / 4.;
+    let scale = 10f64.powf(ideal.log10().floor());
+    if !scale.is_finite() || scale == 0. {
+        return (0., 1., 4);
+    }
+    let step = [1., 1.5, 2., 2.5, 3., 4., 5., 6., 8., 10.]
+        .into_iter()
+        .find(|x| x * scale >= ideal)
+        .unwrap_or(10.)
+        * scale;
+    let lo = (min_v / step).floor();
+    let hi = (max_v / step).ceil();
+    (lo * step, hi * step, ((hi - lo) as usize).clamp(1, 6))
+}
+
+fn axis_label(value: f64, step: f64, unit: &str) -> String {
+    let v = if value.abs() < step * 1e-6 { 0. } else { value };
+    let prefix = if unit == "$" { "$" } else { "" };
+    if v.abs() >= 10000. {
+        return format_metric(v, prefix);
+    }
+    if step < 0.001 && v != 0. {
+        return format!("{prefix}{v:.1e}");
+    }
+    let body = format!("{v:.4}");
+    format!(
+        "{prefix}{}",
+        body.trim_end_matches('0').trim_end_matches('.')
+    )
 }
 
 fn format_metric(v: f64, unit: &str) -> String {
@@ -671,6 +765,8 @@ fn format_metric(v: f64, unit: &str) -> String {
     };
     if unit == "$" {
         format!("${body}")
+    } else if unit == "MB" || unit == "GB" || unit == "KB" {
+        format!("{body} {unit}")
     } else if unit.is_empty() {
         body
     } else {
@@ -766,12 +862,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn comparison_ticks_and_signed_values() {
+        let mut spec = ChartSpec::sample_spend_chart();
+        spec.series.truncate(1);
+        spec.series[0].values = vec![380., 145., 10.];
+        assert_eq!(value_range(&spec), (0., 400., 4));
+        assert_eq!(format_metric(10., "MB"), "10 MB");
+        assert_eq!(axis_label(300., 100., "MB"), "300");
+        for values in [vec![-3., -2.], vec![0.], vec![-1., 3.5], vec![0.003, 0.004]] {
+            spec.series[0].values = values;
+            let (lo, hi, ticks) = value_range(&spec);
+            assert!(lo <= 0. && hi >= 0. && hi > lo && ticks > 0);
+            assert!(spec.series[0].values.iter().all(|v| (lo..=hi).contains(v)));
+        }
+    }
+    #[test]
     fn parses_chart_json_spec_and_computes_bounds() {
         let raw = r#"{"title":"Latency","kind":"line","labels":["t1","t2"],"series":[{"name":"p95","values":[12.5, 44.0]}],"unit":"ms"}"#;
         let spec = ChartSpec::from_json_str(raw).expect("valid chart JSON");
         assert_eq!(spec.kind, ChartKind::Line);
         assert_eq!(col_count(&spec), 2);
-        let (min_v, max_v) = value_range(&spec);
+        let (min_v, max_v, _) = value_range(&spec);
         assert!(min_v <= 12.5 && max_v >= 44.0);
         assert_eq!(format_metric(1250.0, "ms"), "1.2k ms".replace(" ", ""));
         assert_eq!(format_metric(2.5, "$"), "$2.50");

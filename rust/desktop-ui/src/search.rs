@@ -134,7 +134,7 @@ impl Search {
                     if rows.iter().any(|row| row.id == preview.hit.message_id) {
                         Ok(rows)
                     } else {
-                        Err("선택한 메시지를 찾을 수 없습니다.".into())
+                        Err("Selected message not found.".into())
                     }
                 }));
             }
@@ -145,11 +145,11 @@ impl Search {
     }
 
     pub fn input(&self, p: SkinPalette) -> Element<'_, Event> {
-        text_input("Search messages…", &self.query)
+        text_input("Search messages", &self.query)
             .on_input(Event::Query)
             .size(13)
-            .padding([8, 12])
-            .style(p.input_style())
+            .padding([2, 2])
+            .style(p.borderless_input_style())
             .into()
     }
 
@@ -157,7 +157,7 @@ impl Search {
         if let Some(preview) = &self.preview {
             let mut rows = Column::new().spacing(8);
             match &preview.context {
-                None => rows = rows.push(text("메시지를 불러오는 중…")),
+                None => rows = rows.push(text("Loading messages…")),
                 Some(Err(err)) => rows = rows.push(text(err).color(palette.danger)),
                 Some(Ok(context)) => {
                     for msg in context {
@@ -168,30 +168,37 @@ impl Search {
                             .unwrap_or(&msg.kind);
                         let selected = msg.id == preview.hit.message_id;
                         let role = if selected {
-                            format!("검색한 메시지 · {}", msg.role)
+                            format!("Match · {}", msg.role)
                         } else {
                             msg.role.clone()
                         };
                         rows = rows.push(column![
-                            text(role).size(12).color(palette.accent),
-                            text(body).size(14)
+                            text(role).size(12).color(palette.accent_text),
+                            text(body).size(13.5).color(palette.ink)
                         ]);
                     }
                 }
             }
             return column![
-                button("검색 결과로").on_press(Event::Back),
-                text(&preview.hit.name),
+                button(text("← Back").size(12))
+                    .style(palette.ghost_button_style())
+                    .on_press(Event::Back),
+                text(&preview.hit.name).size(13).color(palette.muted),
                 scrollable(rows).height(Fill)
             ]
             .spacing(8)
             .into();
         }
         let Some(result) = &self.hits else {
-            return text("검색 중…").into();
+            return text("Searching…").size(12.5).color(palette.muted).into();
         };
         let hits = match result {
-            Ok(hits) if hits.is_empty() => return text("일치하는 메시지가 없습니다.").into(),
+            Ok(hits) if hits.is_empty() => {
+                return text("No matching messages.")
+                    .size(12.5)
+                    .color(palette.muted)
+                    .into();
+            }
             Ok(hits) => hits,
             Err(err) => return text(err).color(palette.danger).into(),
         };
@@ -203,7 +210,7 @@ impl Search {
                 header.push_str(&format!(" · {task}"));
             }
             if !hit.on_active_path {
-                header.push_str(" · 다른 분기");
+                header.push_str(" · Another branch");
             }
             let snippet = rich_text([
                 span::<(), _>(before),
@@ -212,14 +219,16 @@ impl Search {
             ])
             .size(13);
             rows = rows.push(
-                button(column![text(header).size(12), snippet])
+                button(column![text(header).size(12), snippet].spacing(5))
+                    .padding(10)
+                    .style(palette.nav_button_style(false))
                     .on_press(Event::Open(hit.clone()))
                     .width(Fill),
             );
         }
         let suffix = if hits.len() == 40 { "+" } else { "" };
         column![
-            text(format!("메시지 {}{suffix}건", hits.len())),
+            text(format!("Matches · {}{suffix}", hits.len())),
             scrollable(container(rows).width(Fill)).height(Fill)
         ]
         .spacing(6)

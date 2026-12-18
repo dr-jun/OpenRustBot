@@ -93,33 +93,33 @@ impl SkinId {
         )
     }
 
-    /// Exact tokens from `11_ui/skin-tokens.json`.
+    /// Based on `11_ui/skin-tokens.json`.
     pub fn palette(self) -> SkinPalette {
         match self {
             SkinId::Midnight => SkinPalette {
-                app: hex(0x090b10),
-                panel: hex(0x0d1017),
-                raised: hex(0x161b26),
-                raised_hover: hex(0x1e2534),
-                card: hex(0x11151f),
-                inset: hex(0x0b0e15),
-                control: hex(0x151a25),
-                composer: hex(0x131722),
-                border: hex_alpha(0xffffff, 0.08),
-                ink: hex(0xf3f5f9),
-                muted: hex(0x94a3b8),
-                tertiary: hex(0x64748b),
-                accent: hex(0xea580c),
+                app: hex(0x171718),
+                panel: hex(0x121213),
+                raised: hex(0x2A2A2C),
+                raised_hover: hex(0x343436),
+                card: hex(0x222223),
+                inset: hex(0x1B1B1C),
+                control: hex(0x252526),
+                composer: hex(0x242425),
+                border: hex_alpha(0xffffff, 0.07),
+                ink: hex(0xF6F4EF),
+                muted: hex(0xB6B4B2),
+                tertiary: hex(0x929295),
+                accent: hex(0xFF873F),
                 accent_border: hex(0xf97316),
                 accent_text: hex(0xfdba74),
-                accent_ink: hex(0xffffff),
-                bubble_user: hex(0x1b2130),
-                bubble_user_ink: hex(0xf8fafc),
-                success: hex(0x22c55e),
+                accent_ink: hex(0x29150B),
+                bubble_user: hex(0xF5E7D6),
+                bubble_user_ink: hex(0x291F18),
+                success: hex(0x34d399),
                 danger: hex(0xef4444),
                 warning: hex(0xf59e0b),
                 radius_md: 10.0,
-                radius_lg: 14.0,
+                radius_lg: 16.0,
                 radius_xl: 20.0,
                 identity: DARK_IDENTITY,
             },
@@ -496,14 +496,6 @@ pub struct SkinPalette {
 }
 
 impl SkinPalette {
-    /// Deterministic identity color for a bot or chart series.
-    pub fn identity_for(&self, key: &str) -> Color {
-        let hash = key.bytes().fold(2166136261u32, |acc, b| {
-            acc.wrapping_mul(16777619) ^ (b as u32)
-        });
-        self.identity[(hash as usize) % self.identity.len()]
-    }
-
     pub fn series_color(&self, idx: usize) -> Color {
         self.identity[idx % self.identity.len()]
     }
@@ -517,8 +509,8 @@ impl SkinPalette {
                 radius: self.radius_lg.into(),
             },
             shadow: Shadow {
-                color: Color::from_rgba(0.0, 0.0, 0.0, 0.24),
-                offset: Vector::new(0.0, 4.0),
+                color: Color::from_rgba(0.0, 0.0, 0.0, 0.13),
+                offset: Vector::new(0.0, 3.0),
                 blur_radius: 16.0,
             },
             ..Default::default()
@@ -541,8 +533,8 @@ impl SkinPalette {
         move |_| container::Style {
             background: Some(Background::Color(self.panel)),
             border: Border {
-                color: self.border,
-                width: 1.0,
+                color: Color::TRANSPARENT,
+                width: 0.0,
                 radius: 0.0.into(),
             },
             ..Default::default()
@@ -554,18 +546,158 @@ impl SkinPalette {
             background: Some(Background::Color(self.composer)),
             border: Border {
                 color: Color {
-                    a: (self.border.a * 1.4).min(0.24),
+                    a: (self.border.a * 1.9).min(0.18),
                     ..self.ink
                 },
                 width: 1.0,
-                radius: self.radius_xl.into(),
+                radius: 18.0.into(),
             },
             shadow: Shadow {
-                color: Color::from_rgba(0.0, 0.0, 0.0, 0.36),
-                offset: Vector::new(0.0, 8.0),
-                blur_radius: 28.0,
+                color: Color::from_rgba(0.0, 0.0, 0.0, 0.22),
+                offset: Vector::new(0.0, 6.0),
+                blur_radius: 24.0,
             },
             ..Default::default()
+        }
+    }
+
+    pub fn floating_pill_style(self) -> impl Fn(&Theme) -> container::Style {
+        move |_| container::Style {
+            background: Some(Background::Color(self.inset)),
+            border: Border {
+                color: self.border,
+                width: 1.0,
+                radius: self.radius_xl.into(),
+            },
+            ..Default::default()
+        }
+    }
+
+    pub fn bot_bubble_style(self) -> impl Fn(&Theme) -> container::Style {
+        move |_| container::Style {
+            background: Some(Background::Color(self.card)),
+            border: Border {
+                color: Color::TRANSPARENT,
+                width: 0.0,
+                radius: iced::border::radius(16).top_left(5),
+            },
+            ..Default::default()
+        }
+    }
+
+    pub fn rail_style(self) -> impl Fn(&Theme) -> container::Style {
+        move |_| container::Style {
+            background: Some(Background::Color(Color {
+                r: (self.panel.r * 0.85).max(0.0),
+                g: (self.panel.g * 0.85).max(0.0),
+                b: (self.panel.b * 0.85).max(0.0),
+                a: 1.0,
+            })),
+            border: Border {
+                color: Color::TRANSPARENT,
+                width: 0.0,
+                radius: 0.0.into(),
+            },
+            ..Default::default()
+        }
+    }
+
+    pub fn divider_style(self) -> impl Fn(&Theme) -> container::Style {
+        move |_| container::Style {
+            background: Some(Background::Color(self.border)),
+            ..Default::default()
+        }
+    }
+
+    pub fn rail_button_style(
+        self,
+        active: bool,
+    ) -> impl Fn(&Theme, button::Status) -> button::Style {
+        move |_, status| {
+            let bg = if active {
+                Color {
+                    a: 0.14,
+                    ..self.accent
+                }
+            } else {
+                match status {
+                    button::Status::Hovered | button::Status::Pressed => Color {
+                        a: 0.55,
+                        ..Color {
+                            a: 0.14,
+                            ..self.accent
+                        }
+                    },
+                    _ => Color::TRANSPARENT,
+                }
+            };
+            button::Style {
+                background: Some(Background::Color(bg)),
+                text_color: if active { self.ink } else { self.tertiary },
+                border: Border {
+                    color: Color::TRANSPARENT,
+                    width: 0.0,
+                    radius: 10.0.into(),
+                },
+                ..Default::default()
+            }
+        }
+    }
+
+    pub fn pinned_bot_style(
+        self,
+        active: bool,
+    ) -> impl Fn(&Theme, button::Status) -> button::Style {
+        move |_, status| {
+            let bg = if active {
+                Color {
+                    a: 0.085,
+                    ..self.accent_border
+                }
+            } else {
+                match status {
+                    button::Status::Hovered | button::Status::Pressed => Color {
+                        a: 0.55,
+                        ..Color {
+                            a: 0.085,
+                            ..self.accent_border
+                        }
+                    },
+                    _ => Color::TRANSPARENT,
+                }
+            };
+            button::Style {
+                background: Some(Background::Color(bg)),
+                text_color: if active { self.ink } else { self.muted },
+                border: Border {
+                    color: Color {
+                        a: 0.24,
+                        ..self.accent_border
+                    },
+                    width: if active { 1.0 } else { 0.0 },
+                    radius: 14.0.into(),
+                },
+                ..Default::default()
+            }
+        }
+    }
+
+    pub fn circle_icon_button_style(self) -> impl Fn(&Theme, button::Status) -> button::Style {
+        move |_, status| {
+            let bg = match status {
+                button::Status::Hovered | button::Status::Pressed => self.raised_hover,
+                _ => self.raised,
+            };
+            button::Style {
+                background: Some(Background::Color(bg)),
+                text_color: self.muted,
+                border: Border {
+                    color: self.border,
+                    width: 1.0,
+                    radius: self.radius_xl.into(),
+                },
+                ..Default::default()
+            }
         }
     }
 
@@ -573,9 +705,9 @@ impl SkinPalette {
         move |_| container::Style {
             background: Some(Background::Color(self.bubble_user)),
             border: Border {
-                color: self.border,
-                width: 1.0,
-                radius: self.radius_xl.into(),
+                color: Color::TRANSPARENT,
+                width: 0.0,
+                radius: iced::border::radius(16).bottom_right(5),
             },
             ..Default::default()
         }
@@ -587,24 +719,26 @@ impl SkinPalette {
             border: Border {
                 color: Color { a: 0.32, ..fill },
                 width: 1.0,
-                radius: 999.0.into(),
+                radius: self.radius_xl.into(),
             },
             ..Default::default()
         }
     }
 
+    #[allow(dead_code)]
     pub fn avatar_style(self, fill: Color) -> impl Fn(&Theme) -> container::Style {
         move |_| container::Style {
             background: Some(Background::Color(Color { a: 0.20, ..fill })),
             border: Border {
                 color: Color { a: 0.48, ..fill },
                 width: 1.0,
-                radius: 999.0.into(),
+                radius: self.radius_xl.into(),
             },
             ..Default::default()
         }
     }
 
+    #[allow(dead_code)]
     pub fn nav_button_style(
         self,
         active: bool,
@@ -644,12 +778,12 @@ impl SkinPalette {
     ) -> impl Fn(&Theme, button::Status) -> button::Style {
         move |_, status| {
             let bg = if active {
-                self.raised
+                self.raised_hover
             } else {
                 match status {
                     button::Status::Hovered | button::Status::Pressed => Color {
                         a: 0.5,
-                        ..self.raised
+                        ..self.raised_hover
                     },
                     _ => Color::TRANSPARENT,
                 }
@@ -664,7 +798,7 @@ impl SkinPalette {
                         Color::TRANSPARENT
                     },
                     width: if active { 1.0 } else { 0.0 },
-                    radius: 999.0.into(),
+                    radius: self.radius_xl.into(),
                 },
                 ..Default::default()
             }
@@ -707,7 +841,7 @@ impl SkinPalette {
                 border: Border {
                     color: Color::TRANSPARENT,
                     width: 0.0,
-                    radius: self.radius_md.into(),
+                    radius: 12.0.into(),
                 },
                 ..Default::default()
             }
@@ -805,6 +939,23 @@ impl SkinPalette {
         }
     }
 
+    pub fn editor_style(
+        self,
+    ) -> impl Fn(&Theme, iced::widget::text_editor::Status) -> iced::widget::text_editor::Style
+    {
+        move |theme, status| {
+            let mut style = iced::widget::text_editor::default(theme, status);
+            style.background = Background::Color(self.inset);
+            style.border = Border {
+                color: self.border,
+                width: 1.,
+                radius: self.radius_md.into(),
+            };
+            style.value = self.ink;
+            style
+        }
+    }
+
     pub fn borderless_input_style(
         self,
     ) -> impl Fn(&Theme, text_input::Status) -> text_input::Style {
@@ -852,7 +1003,7 @@ impl SkinPalette {
             border: Border {
                 color: Color::TRANSPARENT,
                 width: 0.0,
-                radius: 999.0.into(),
+                radius: self.radius_xl.into(),
             },
         }
     }

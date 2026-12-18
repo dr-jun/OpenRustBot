@@ -208,19 +208,36 @@ pub fn view_markdown<'a, Message: 'a>(
     ink_override: Option<iced::Color>,
 ) -> Element<'a, Message> {
     let ink = ink_override.unwrap_or(p.ink);
-    let mut col = Column::new().spacing(10).width(Fill);
+    let is_inverted = ink_override.is_some();
+    let needs_fill = blocks.iter().any(|b| {
+        matches!(
+            b,
+            MdBlock::Chart(_) | MdBlock::Code { .. } | MdBlock::Table { .. } | MdBlock::Rule
+        )
+    });
+    let mut col = Column::new()
+        .spacing(10)
+        .width(if needs_fill { Fill } else { Length::Shrink });
     for block in blocks {
         match block {
             MdBlock::Heading { level, text: t } => {
                 let sz = match level {
-                    1 => 20.0,
-                    2 => 17.5,
-                    _ => 15.5,
+                    1 => 19.0,
+                    2 => 16.5,
+                    _ => 15.0,
                 };
-                col = col.push(text(t).size(sz).color(ink));
+                col = col.push(
+                    text(t)
+                        .size(sz)
+                        .font(Font {
+                            weight: iced::font::Weight::Semibold,
+                            ..Font::DEFAULT
+                        })
+                        .color(ink),
+                );
             }
             MdBlock::Paragraph(body) => {
-                col = col.push(inline_rich_text(body, p, ink));
+                col = col.push(inline_rich_text(body, p, ink, is_inverted));
             }
             MdBlock::Code { lang, body } => {
                 let header = if lang.is_empty() {
@@ -259,7 +276,7 @@ pub fn view_markdown<'a, Message: 'a>(
                 );
             }
             MdBlock::Chart(spec) => {
-                col = col.push(chart_widget(spec, p, 248.0));
+                col = col.push(chart_widget(spec, p, 204.0));
             }
             MdBlock::Quote(body) => {
                 col = col.push(
@@ -278,18 +295,36 @@ pub fn view_markdown<'a, Message: 'a>(
                 );
             }
             MdBlock::List { ordered, items } => {
-                let mut list = Column::new().spacing(3).width(Fill);
+                let mut list =
+                    Column::new()
+                        .spacing(5)
+                        .width(if needs_fill { Fill } else { Length::Shrink });
                 for (idx, item) in items.iter().enumerate() {
-                    let marker = if *ordered {
+                    let checked = item
+                        .strip_prefix("[x] ")
+                        .or_else(|| item.strip_prefix("[X] "))
+                        .filter(|_| !*ordered);
+                    let marker = if checked.is_some() {
+                        "✓".to_owned()
+                    } else if *ordered {
                         format!("{}.", idx + 1)
                     } else {
                         "•".to_owned()
                     };
                     list = list.push(
                         Row::new()
-                            .spacing(6)
-                            .push(text(marker).size(13).color(p.accent_text))
-                            .push(inline_rich_text(item, p, ink)),
+                            .spacing(7)
+                            .push(text(marker).size(14).color(if checked.is_some() {
+                                p.success
+                            } else {
+                                p.muted
+                            }))
+                            .push(inline_rich_text(
+                                checked.unwrap_or(item),
+                                p,
+                                ink,
+                                is_inverted,
+                            )),
                     );
                 }
                 col = col.push(list);
@@ -337,6 +372,7 @@ fn inline_rich_text<'a, Message: 'a>(
     input: &'a str,
     p: SkinPalette,
     ink: iced::Color,
+    is_inverted: bool,
 ) -> Element<'a, Message> {
     let mut spans: Vec<iced::advanced::text::Span<'a, ()>> = Vec::new();
     let mut rest = input;
@@ -359,11 +395,19 @@ fn inline_rich_text<'a, Message: 'a>(
         if is_code {
             let after = &rest[idx + 1..];
             if let Some(end) = after.find('`') {
+                let code_bg = if is_inverted {
+                    iced::Color::from_rgba(0.0, 0.0, 0.0, 0.08)
+                } else {
+                    iced::Color { a: 0.095, ..p.ink }
+                };
                 spans.push(
-                    span(&after[..end])
+                    span(format!(" {} ", &after[..end]))
                         .font(Font::MONOSPACE)
-                        .color(p.accent_text)
-                        .background(p.inset),
+                        .size(13)
+                        .color(if is_inverted { ink } else { p.accent_text })
+                        .background(code_bg)
+                        .border(iced::border::rounded(5))
+                        .padding([0, 2]),
                 );
                 rest = &after[end + 1..];
             } else {
@@ -373,7 +417,14 @@ fn inline_rich_text<'a, Message: 'a>(
         } else {
             let after = &rest[idx + 2..];
             if let Some(end) = after.find("**") {
-                spans.push(span(&after[..end]).color(p.accent_text));
+                spans.push(
+                    span(&after[..end])
+                        .font(Font {
+                            weight: iced::font::Weight::Semibold,
+                            ..Font::DEFAULT
+                        })
+                        .color(ink),
+                );
                 rest = &after[end + 2..];
             } else {
                 spans.push(span(&rest[idx..]).color(ink));
@@ -384,7 +435,7 @@ fn inline_rich_text<'a, Message: 'a>(
     if spans.is_empty() {
         text("").size(14).into()
     } else {
-        rich_text(spans).size(14).into()
+        rich_text(spans).size(14.5).line_height(1.42).into()
     }
 }
 
