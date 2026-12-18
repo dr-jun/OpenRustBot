@@ -31,16 +31,22 @@
 대부분의 데스크톱 AI 에이전트 앱은 Electron(Chromium) + Node.js + 수백 MB의 `node_modules`를 함께 묶어 배포합니다. **OpenRustBot은 서버부터 Metal GPU 데스크톱 GUI까지 100% 순수 Rust 단일 워크스페이스(13개 크레이트, 227,638줄)로 구현했습니다.**
 
 <p align="center">
-  <img src="docs/assets/server-benchmark.png" alt="OpenRustBot 서버 실측 벤치마크 — Apple M4 Max 145 ms 기동 · 12.4 MiB 유휴 RSS" width="100%" />
+  <img src="docs/assets/local-server-comparison.png" alt="로컬 서버 실측 비교 — OpenRustBot 145 ms · 12.5 MiB RSS vs OpenMausBot 549 ms · 282.9 MiB RSS (Apple M4 Max, 6회 웜 스타트 중앙값)" width="100%" />
 </p>
 
-| 지표 | **OpenRustBot (100% 순수 Rust)** | 일반 Electron + Node.js 에이전트 앱 |
+<p align="center">
+  <img src="docs/assets/macos-app-size.png" alt="macOS 앱 번들 크기 비교 — OpenRustBot 36.3 MiB vs OpenMausBot 784.2 MiB vs OpenBot 651.7 MiB" width="100%" />
+</p>
+
+> OpenBot은 측정 당시 실행 중인 세션이라 서버 속도·메모리 비교에서 제외했습니다. 6회 비교(`12.5 MiB`)와 기존 5회 단독(`12.4 MiB`) 및 전체 측정 조건은 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)에 정리되어 있습니다.
+
+| 지표 | **OpenRustBot (100% 순수 Rust)** | **OpenMausBot (`0.1.181`, Node/Electron)** |
 | --- | --- | --- |
-| **서버 응답 준비 시간** | **`145 ms`** *(Apple M4 Max, 웜 스타트 5회 중앙값)* | ~1,500–4,000 ms |
-| **서버 유휴 메모리 (RSS)** | **`12.4 MiB`** *(Apple M4 Max, 5회 중앙값, 서버 단독)* | ~120–250 MB |
-| **독립 서버 바이너리** | **`23 MB`** (동적 라이브러리 `libSystem`, `libiconv` 2종만 링크) | ~180–350 MB |
-| **네이티브 GPU 데스크톱 앱** | **`12 MB`** (`iced 0.14` + macOS Metal `wgpu`) | ~220–300 MB |
-| **Node.js / Chromium 자식 프로세스** | **`0개`** (`pgrep -P` 검증 완료) | 4–8개 |
+| **서버 응답 준비 시간 (6회 비교)** | **`145 ms`** *(Apple M4 Max 웜 스타트 6회 중앙값)* | `549 ms` |
+| **서버 유휴 메모리 RSS (6회 비교)** | **`12.5 MiB`** *(기존 5회 단독 실측 `12.4 MiB`)* | `282.9 MiB` |
+| **macOS 앱 번들 크기 (비압축)** | **`36.3 MiB`** *(OpenBot `0.89.0`: `651.7 MiB`)* | `784.2 MiB` |
+| **독립 바이너리 크기** | **`23 MB`** 서버 + **`12 MB`** Metal GPU 앱 | Node + Chromium + `node_modules` |
+| **Node.js / Chromium 자식 프로세스** | **`0개`** (`ps` 검증 완료) | 멀티 프로세스 |
 | **메모리 안전성** | 핵심 크레이트 `#![forbid(unsafe_code)]`, LTO 최적화 | GC 멈춤 및 런타임 브리지 |
 | **검증 결과** | **Clippy 경고 0 · HTTP 폴백 0.0% · 비밀 가리기 10,000/10,000** | — |
 
